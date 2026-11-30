@@ -137,10 +137,10 @@ export function ExperienceWorkspace() {
         <ScrollReveal distance={18} once>
           <header className="workspace-intro">
             <div>
-              <p className="text-eyebrow">Professional experience</p>
+              <p className="text-eyebrow">Industry experience</p>
               <h2 className="text-h2" id={id + "-heading"}>Practical experience. <em>Thoughtful execution.</em></h2>
             </div>
-            <p className="text-lead">My work spans production interfaces, booking workflows and API integration. Explore the workspace behind each role.</p>
+            <p className="text-lead">Explore my work on live travel platforms, including hotel details, room availability and booking integrations.</p>
           </header>
         </ScrollReveal>
         <div className="workspace-layout">

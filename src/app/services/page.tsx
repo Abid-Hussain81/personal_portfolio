@@ -13,9 +13,9 @@ import {
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Web Development Services",
+  title: "Hotel Website & Booking Services",
   description:
-    "Explore Abid Hussain’s web development services, including booking interfaces, REST API integrations, Figma implementation, and PHP backend support.",
+    "Hotel website development, redesign, direct booking, reservation system integrations and ongoing website support for independent properties and resorts.",
   path: "/services",
 });
 
@@ -25,9 +25,9 @@ export default function ServicesPage() {
   return (
     <InteriorPage>
       <InteriorHero
-        title="The right support."
-        accent="Where it matters."
-        description="From responsive interfaces to connected workflows, practical development support for your product and the people who use it."
+        title="How I can help"
+        accent="your hotel."
+        description="Build a new hotel website, improve direct booking or get practical support for the site you already run."
       />
       <Container className="interior-content">
         <div className="services-detail-grid">
@@ -51,7 +51,7 @@ export default function ServicesPage() {
                   <p>{service.description}</p>
                   {service.id === "api-integrations" ? (
                     <Link href="/services/api-integration" className="action-text">
-                      Explore API integration services <ArrowUpRight size={16} aria-hidden="true" />
+                      Explore booking integrations <ArrowUpRight size={16} aria-hidden="true" />
                     </Link>
                   ) : (
                     <Link href="/contact" className="action-text" aria-label={"Discuss " + service.title}>
@@ -67,10 +67,9 @@ export default function ServicesPage() {
         <InteriorReveal>
           <InteriorPanel tone="sage" className="interior-cta">
             <div>
-              <h2>Have a specific scope in mind?</h2>
+              <h2>Have a hotel project in mind?</h2>
               <p>
-                Share what you need to build. We can work through your requirements,
-                define the deliverables and agree on the next steps.
+                Tell me what you want guests to find or do on your site. We can review your current setup and agree on the next steps.
               </p>
             </div>
             <Link href="/contact" className="action-primary">

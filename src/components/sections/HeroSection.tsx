@@ -6,10 +6,10 @@ import { PortraitFlip } from "@/components/animations/PortraitFlip";
 import { Container } from "@/components/layout/Container";
 import { HeroBadge } from "@/components/sections/hero-badge/HeroBadge";
 
-const specialties = ["TravelTech & Booking Systems", "Travel API Integrations", "Full-Stack Development"];
+const specialties = ["Hotel Websites", "Direct Booking", "Booking Integrations"];
 const badgeProfile = {
   name: profile.name,
-  title: "TravelTech & Full-Stack Developer",
+  title: profile.specialization,
   location: profile.location,
   // The fixed-size Next image URL uses the 2x candidate, sized for the badge texture.
   photoUrl: getImageProps({ src: "/Profile.jpg", alt: "", width: 192, height: 226 }).props.src,
@@ -25,20 +25,20 @@ export function HeroSection() {
           <div className="hero-copy">
             <p className="hero-availability">
               <span className="status-dot" aria-hidden="true" />
-              Available for work
+              Available for hotel website projects
             </p>
             <p className="hero-intro">Hi, I&apos;m {profile.name}.</p>
             <h1 id="hero-heading" className="text-display hero-heading">
-              <span>Building modern</span>{" "}
-              <span className="hero-heading-accent">travel platforms &amp; booking&nbsp;experiences.</span>
+              <span>Hotel websites built</span>{" "}
+              <span className="hero-heading-accent">for direct bookings.</span>
             </h1>
-            <p className="hero-description">Full-stack developer specializing in TravelTech, booking systems, API integrations and scalable web applications.</p>
+            <p className="hero-description">I help hotels and resorts showcase their properties with fast websites that make it easy for guests to book directly.</p>
             <div className="hero-actions">
-              <Link className="action-primary" href="/projects">
-                Explore My Work <ArrowUpRight size={15} aria-hidden="true" />
+              <Link className="action-primary" href="/contact#contact-form">
+                Get a Free Website Audit <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
-              <Link className="action-text hero-action-secondary" href="/contact">
-                Let&apos;s Connect <ArrowUpRight size={15} aria-hidden="true" />
+              <Link className="action-text hero-action-secondary" href="/projects">
+                Explore My Work <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>

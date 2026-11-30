@@ -1,8 +1,8 @@
 export const capabilityDemos = [
   {
     id: "booking",
-    title: "Multi-step booking engine",
-    description: "From availability to booking confirmation.",
+    title: "Hotel reservation flow",
+    description: "Choose travel dates, find a room and review a sample booking.",
     preview: "Stay booking",
     architecture: {
       flow: [
@@ -15,8 +15,8 @@ export const capabilityDemos = [
   },
   {
     id: "dashboard",
-    title: "REST API integrations",
-    description: "Connecting interfaces with reliable backend services.",
+    title: "Connected booking systems",
+    description: "See how a sample interface handles service data and errors.",
     preview: "Request console",
     architecture: {
       flow: [
@@ -29,8 +29,8 @@ export const capabilityDemos = [
   },
   {
     id: "design-system",
-    title: "Figma to Next.js",
-    description: "Turning designs into responsive, reusable interfaces.",
+    title: "Responsive website components",
+    description: "See how page components adapt across screen sizes.",
     preview: "Component library",
     architecture: {
       flow: [

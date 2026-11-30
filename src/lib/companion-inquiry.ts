@@ -43,8 +43,8 @@ export function companionWhatsAppHref(destination: string | undefined, topic?: I
     if (!number || !/^\d{7,15}$/.test(number)) return undefined;
 
     const message = topic
-      ? "Hi Aabi, I visited your portfolio and would like to discuss this inquiry: " + topics[topic] + "."
-      : "Hi Aabi, I visited your portfolio and would like to discuss a development project.";
+      ? "Hi Abid, I visited your portfolio and would like to discuss this inquiry: " + topics[topic] + "."
+      : "Hi Abid, I visited your portfolio and would like to discuss a development project.";
     return "https://wa.me/" + number + "?" + new URLSearchParams({ text: message });
   } catch {
     return undefined;

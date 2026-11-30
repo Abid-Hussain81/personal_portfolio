@@ -9,7 +9,7 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-start">
           <div>
             <p className="text-lg font-semibold sm:text-xl">{profile.name}</p>
-            <p className="mt-1 text-base text-muted">{profile.role}</p>
+            <p className="mt-1 text-base text-muted">{profile.tagline}</p>
           </div>
           <nav className="flex flex-wrap items-center gap-6 text-base text-muted-foreground" aria-label="Footer navigation">
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-primary">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>

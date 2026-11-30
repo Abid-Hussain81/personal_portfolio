@@ -6,9 +6,9 @@ import { useEffect, useRef } from "react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 const compactCards = [
-  { id: "figma-to-code", icon: "fa-pen-nib", title: "Design to code", summary: "Turn Figma files into responsive interfaces.", chips: ["Components", "Breakpoints"] },
-  { id: "backend-support", icon: "fa-wrench", title: "Backend support", summary: "Debug application logic and data issues.", chips: ["PHP", "CodeIgniter"] },
-  { id: "website-performance", icon: "fa-gauge-high", title: "Speed & performance", summary: "Trim assets and improve page load times.", chips: ["Images", "Caching"] },
+  { id: "figma-to-code", icon: "fa-pen-nib", title: "Hotel website redesign", summary: "Refresh room pages for guests on any device.", chips: ["Components", "Breakpoints"] },
+  { id: "backend-support", icon: "fa-wrench", title: "Website maintenance", summary: "Fix site issues and keep your pages running.", chips: ["PHP", "CodeIgniter"] },
+  { id: "website-performance", icon: "fa-gauge-high", title: "Website speed", summary: "Help room pages load faster on mobile.", chips: ["Images", "Caching"] },
 ] as const;
 
 const spring = { type: "spring", stiffness: 280, damping: 22 } satisfies Transition;
@@ -122,14 +122,14 @@ export function ExpertiseGrid() {
       <ScrollReveal className="expertise-card-entry expertise-entry-booking" distance={16}>
         <motion.article className="expertise-card expertise-card-booking" initial="rest" animate="rest" whileHover={hover}>
           <div className="expertise-feature-copy">
-            <span className="expertise-badge">Product interfaces</span>
-            <h3>Web apps &amp; booking platforms</h3>
-            <p>Build reusable interfaces and smooth reservations.</p>
+            <span className="expertise-badge">Direct booking</span>
+            <h3>Hotel websites &amp; direct bookings</h3>
+            <p>Showcase your rooms and make it easy to reserve a stay.</p>
           </div>
           <BookingVisual />
           <div className="expertise-feature-links">
-            <Link href="/services#web-applications">Web applications <i className="fa-solid fa-arrow-right" aria-hidden="true" /></Link>
-            <Link href="/services#booking-platforms">Booking platforms <i className="fa-solid fa-arrow-right" aria-hidden="true" /></Link>
+            <Link href="/services#web-applications">Hotel websites <i className="fa-solid fa-arrow-right" aria-hidden="true" /></Link>
+            <Link href="/services#booking-platforms">Direct booking <i className="fa-solid fa-arrow-right" aria-hidden="true" /></Link>
           </div>
         </motion.article>
       </ScrollReveal>
@@ -137,8 +137,8 @@ export function ExpertiseGrid() {
         <Link className="expertise-card expertise-card-api" href="/services/api-integration">
           <div className="expertise-feature-copy">
             <span className="expertise-badge">Connected systems</span>
-            <h3>API integrations</h3>
-            <p>Connect REST and GraphQL APIs to your product.</p>
+            <h3>Booking system integrations</h3>
+            <p>Connect your site to reservation and availability services.</p>
           </div>
           <ApiVisual reducedMotion={reduceMotion} />
           <i className="expertise-arrow fa-solid fa-arrow-right" aria-hidden="true" />

@@ -78,7 +78,7 @@ export function CompanionPanel({ view, heading, muted, whatsapp, onView, onDesti
     href: companionWhatsAppHref(whatsapp, topic), external: true, event: "mascot_whatsapp_click", category: topic,
   };
   const contact: Destination = {
-    id: "contact", label: step === "project-contact" ? "Contact form" : "Contact Aabi", Icon: Mail,
+    id: "contact", label: step === "project-contact" ? "Contact form" : "Contact Abid", Icon: Mail,
     href: companionContactHref(topic), event: "mascot_contact_click", category: topic,
   };
   const link = (destination: Destination) => <DestinationLink key={destination.id} destination={destination} onChoose={onDestination} />;
@@ -98,7 +98,7 @@ export function CompanionPanel({ view, heading, muted, whatsapp, onView, onDesti
         <div className="bit-options">
           {step === "home" && <>
             <Choice Icon={MessageCircle} label="Discuss a project" onClick={() => onView({ step: "project" })} />
-            <Choice Icon={BriefcaseBusiness} label="Hire Aabi" onClick={() => onView({ step: "hire" })} />
+            <Choice Icon={BriefcaseBusiness} label="Hire Abid" onClick={() => onView({ step: "hire" })} />
             <Choice Icon={Compass} label="Explore the portfolio" onClick={() => onView({ step: "explore" })} />
             {link(whatsappDestination)}
           </>}

@@ -194,7 +194,7 @@ export function PortfolioCompanion({ whatsapp }: { whatsapp?: string }) {
           type="button"
           className="bit-launcher"
           data-bit-launcher
-          aria-label="Bit, Aabi’s digital companion"
+          aria-label="Bit, Abid’s digital companion"
           aria-expanded={Boolean(view)}
           aria-controls={view ? "bit-panel" : undefined}
           aria-haspopup="dialog"

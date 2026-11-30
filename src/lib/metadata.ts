@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { profile } from "@/data/profile";
 
 export const siteDescription =
-  "Abid Hussain is a full-stack developer in Lahore, Pakistan. He builds travel and hotel booking workflows, integrates REST and GraphQL APIs, and develops React and Next.js interfaces.";
+  "Independent hotel website developer helping hotels and resorts build fast websites, improve direct booking flows and connect existing reservation systems.";
 
 type PageMetadataOptions = {
   title?: string;
@@ -19,11 +19,11 @@ export function createMetadata({
 }: PageMetadataOptions = {}): Metadata {
   const pageTitle = title
     ? `${title} | ${profile.name}`
-    : `${profile.name} | Full Stack Developer`;
+    : `AabiDev | ${profile.specialization}`;
   const url = new URL(path, profile.siteUrl).href;
   const socialImage = image
     ? { url: image, alt: pageTitle }
-    : { url: "/social-preview", width: 1200, height: 630, alt: `${profile.name}, ${profile.role}` };
+    : { url: "/social-preview", width: 1200, height: 630, alt: `${profile.name}, ${profile.specialization}` };
 
   return {
     title: pageTitle,

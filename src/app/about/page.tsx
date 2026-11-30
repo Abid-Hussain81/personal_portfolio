@@ -14,7 +14,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
   title: "About",
-  description: `Meet ${profile.name}, a full stack developer in ${profile.location}, and learn about his work on responsive interfaces, booking workflows, and APIs.`,
+  description: `Meet ${profile.name}, an independent hotel website and booking system developer in ${profile.location}.`,
   path: "/about",
 });
 
@@ -22,9 +22,9 @@ export default function AboutPage() {
   return (
     <InteriorPage>
       <InteriorHero
-        title="Thoughtful work."
-        accent="A human approach."
-        description={`${profile.role}, helping founders and teams build web applications and connected workflows.`}
+        title="Hotel websites."
+        accent="Built around your guests."
+        description="I help independent hotels, boutique properties and resorts build websites that make it easy to choose a room and book direct."
       />
 
       <Container className="interior-content">
@@ -32,7 +32,7 @@ export default function AboutPage() {
           <div className="interior-stack">
             <InteriorReveal>
               <InteriorPanel>
-                <h2>Interfaces with purpose.</h2>
+                <h2>About my work.</h2>
                 <p className="interior-body">{profile.about}</p>
               </InteriorPanel>
             </InteriorReveal>
@@ -46,7 +46,7 @@ export default function AboutPage() {
 
             <InteriorReveal>
               <InteriorPanel tone="lilac">
-                <h2>From design to a working product.</h2>
+                <h2>How I can help your hotel.</h2>
                 <ul className="about-capabilities">
                   {profile.whatIDo.map((item) => (
                     <li key={item}>
@@ -94,7 +94,7 @@ export default function AboutPage() {
                   />
                 </div>
                 <h2 className="about-profile-name">{profile.name}</h2>
-                <p className="about-profile-role">{profile.role}</p>
+                <p className="about-profile-role">{profile.specialization}</p>
                 <p className="about-profile-role flex items-center gap-2">
                   <MapPin size={16} aria-hidden="true" />
                   {profile.location}
@@ -119,7 +119,7 @@ export default function AboutPage() {
 
             <InteriorReveal>
               <InteriorPanel tone="sage">
-                <h2>Make the complex feel clear.</h2>
+                <h2>Make direct booking simpler.</h2>
                 <p className="interior-body">{profile.mission}</p>
               </InteriorPanel>
             </InteriorReveal>
@@ -139,7 +139,7 @@ export default function AboutPage() {
           <InteriorPanel tone="sage" className="interior-cta">
             <div>
               <h2>Have something in mind?</h2>
-              <p>Let’s talk about your application, interface or next integration.</p>
+              <p>Let’s talk about your hotel website or how guests book today.</p>
             </div>
             <Button href="/contact" className="action-primary">
               Start a conversation <ArrowRight size={18} aria-hidden="true" />

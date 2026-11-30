@@ -1,12 +1,12 @@
 export type ServiceIconName = "code" | "layout" | "rocket" | "briefcase" | "pen-tool" | "layers" | "mail" | "shield" | "wrench";
 export type Service = { id: string; title: string; description: string; icon: ServiceIconName; featured?: boolean; };
 export const services: Service[] = [
-  { id: "web-applications", title: "Web Application Development", description: "Build responsive application interfaces, reusable components and data-driven features around your product requirements.", icon: "code", featured: true },
-  { id: "booking-platforms", title: "Booking Systems & Interfaces", description: "Develop hotel search, availability, room selection and reservation interfaces, including loading, empty and error states across the booking journey.", icon: "briefcase", featured: true },
-  { id: "api-integrations", title: "API Integrations", description: "Connect third-party REST APIs to your application, map response data and handle authentication, webhooks and application states.", icon: "layers", featured: true },
-  { id: "figma-to-code", title: "Figma to Responsive Interfaces", description: "Turn designs into responsive, maintainable interfaces with consistent layouts, typography and interactions across screen sizes.", icon: "pen-tool", featured: true },
-  { id: "backend-support", title: "Backend Support & Debugging", description: "Troubleshoot PHP and CodeIgniter applications, investigate data-handling issues and resolve problems across frontend and backend boundaries.", icon: "wrench", featured: true },
-  { id: "website-performance", title: "Website Performance", description: "Use Lighthouse and PageSpeed Insights to identify bottlenecks, then improve images, asset delivery, minification and caching where appropriate.", icon: "rocket", featured: true },
+  { id: "web-applications", title: "Hotel Website Development", description: "Build a modern, mobile-friendly website that showcases your rooms, amenities and what makes your property worth visiting.", icon: "code", featured: true },
+  { id: "booking-platforms", title: "Direct Booking Solutions", description: "Make it easy for guests to check dates, compare rooms and book directly on your site, with clear guidance if availability changes.", icon: "briefcase", featured: true },
+  { id: "api-integrations", title: "Booking System Integration", description: "Connect your website to compatible reservation and availability services so guests can see room details and check availability.", icon: "layers", featured: true },
+  { id: "figma-to-code", title: "Hotel Website Redesign", description: "Refresh an existing site with clearer room pages, a better mobile experience and an easier path to booking.", icon: "pen-tool", featured: true },
+  { id: "backend-support", title: "Website Maintenance & Support", description: "Fix website and booking issues, update existing pages and help keep your site running reliably.", icon: "wrench", featured: true },
+  { id: "website-performance", title: "Hotel Website Speed Optimization", description: "Find and fix what slows down your site, from heavy room photos to asset delivery, so pages load faster for guests on mobile.", icon: "rocket", featured: true },
   { id: "authentication", title: "Authentication & Connected Workflows", description: "Implement sign-in and access flows with Clerk and JWT, and connect workflows using webhooks and automation tools.", icon: "shield" },
   { id: "wordpress-maintenance", title: "WordPress & Website Maintenance", description: "Build and maintain WordPress and Elementor pages, update themes and plugins, check compatibility and fix existing website issues.", icon: "layout" },
 ];

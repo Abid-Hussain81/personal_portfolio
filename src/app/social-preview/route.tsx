@@ -22,10 +22,10 @@ export function GET() {
           {profile.name}
         </div>
         <div style={{ display: "flex", marginTop: 16, fontSize: 36, color: "#294b46" }}>
-          {profile.role}
+          {profile.specialization}
         </div>
         <div style={{ display: "flex", marginTop: 42, fontSize: 26, color: "#4e5046" }}>
-          Web applications · Booking platforms · API integrations
+          Hotel websites · Direct booking · Booking integrations
         </div>
       </div>
     ),

@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createMetadata({
   title: "Projects",
   description:
-    "Explore my development experience across web applications, booking interfaces and API integrations.",
+    "Explore the work behind my experience with hotel reservation flows, room availability and booking integrations.",
   path: "/projects",
 });
 
@@ -15,7 +15,7 @@ export default function ProjectsPage() {
     <>
       <PageHeader
         title="Work & Capabilities"
-        description="Web application interfaces, booking workflows and connected systems, with respect for client and employer confidentiality."
+        description="Explore my work on hotel booking flows, room availability checks and integrations. Some client and employer work remains private."
       />
       <ProjectsPageContent />
     </>

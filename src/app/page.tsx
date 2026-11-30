@@ -18,7 +18,7 @@ import "./capability-demos.css";
 import "./experience-workspace.css";
 import "./toolkit-panels.css";
 
-export const metadata: Metadata = createMetadata({ title: "API Integration & TravelTech Developer" });
+export const metadata: Metadata = createMetadata();
 
 export default function HomePage() {
   const url = new URL("/", profile.siteUrl).href;
@@ -30,7 +30,7 @@ export default function HomePage() {
         "@type": "WebSite",
         "@id": `${url}#website`,
         url,
-        name: profile.name,
+        name: "AabiDev",
         description: siteDescription,
         publisher: { "@id": personId },
       },
@@ -38,7 +38,7 @@ export default function HomePage() {
         "@type": "Person",
         "@id": personId,
         name: profile.name,
-        jobTitle: profile.role,
+        jobTitle: profile.specialization,
         url,
         image: new URL("/Profile.jpg", url).href,
         sameAs: [profile.linkedin, profile.github],

@@ -9,12 +9,12 @@ export function SkillsPreviewSection() {
       <Container>
         <ToolkitWorkspace>
           <div className="toolkit-heading">
-            <p className="text-eyebrow">Technical Toolkit</p>
+            <p className="text-eyebrow">Technology behind your website</p>
             <h2 className="text-h2" id="toolkit-heading">
               Tools that work together. <em>Systems built to last.</em>
             </h2>
             <p className="text-lead">
-              From responsive interfaces to connected services, reliable data and optimized delivery — the technologies behind my development workflow.
+              The tools I use to build responsive hotel websites, connect booking services and keep pages fast.
             </p>
           </div>
           <Link href="/skills" className="toolkit-full-link">
