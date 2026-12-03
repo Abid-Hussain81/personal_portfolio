@@ -33,7 +33,7 @@ export function HomeEffects({ children, className = "home-page" }: { children: R
             initiallyVisible.delete(entry.target);
             running.get(target)?.cancel();
             running.delete(target);
-            target.classList.add("reveal-pending");
+            if (!isHome) target.classList.add("reveal-pending");
             return;
           }
           if (initiallyVisible.delete(entry.target)) return;
@@ -50,7 +50,7 @@ export function HomeEffects({ children, className = "home-page" }: { children: R
           running.get(target)?.cancel();
           target.classList.remove("reveal-pending");
           const animation = target.animate([
-            { opacity: isHome ? .82 : 0, transform: from },
+            { opacity: isHome ? 1 : 0, transform: from },
             { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
           ], {
             duration: (isHome ? (mobile ? .42 : .52) : Number(target.dataset.revealDuration ?? (mobile ? .75 : 1))) * 1000,
@@ -69,7 +69,7 @@ export function HomeEffects({ children, className = "home-page" }: { children: R
       groups.forEach(group => {
         const { top, bottom } = group.getBoundingClientRect();
         if (isHome && top < window.innerHeight && bottom > 0) initiallyVisible.add(group);
-        if (top > window.innerHeight) {
+        if (!isHome && top > window.innerHeight) {
           group.querySelector("[data-reveal]")?.classList.add("reveal-pending");
         }
         observer?.observe(group);

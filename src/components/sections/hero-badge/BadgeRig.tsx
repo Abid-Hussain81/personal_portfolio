@@ -1,8 +1,7 @@
 import { RoundedBox } from "@react-three/drei";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { BallCollider, CuboidCollider, RigidBody, useBeforePhysicsStep, useRopeJoint, useSphericalJoint, type RapierRigidBody } from "@react-three/rapier";
 import { useEffect, useRef } from "react";
-import { Euler, MathUtils, OrthographicCamera, Plane, Quaternion, Vector3, type Group, type Texture } from "three";
+import { MathUtils, OrthographicCamera, Plane, Vector3, type Group, type Texture } from "three";
 import { faceSize, resumeHitbox } from "./badge-art";
 import { badgeBaseZoom, fitBadgeInFrame } from "./badge-framing";
 import { BadgeRibbon } from "./BadgeRibbon";
@@ -10,9 +9,8 @@ import { BadgeRibbon } from "./BadgeRibbon";
 const attachment = 1.68;
 const anchorHeight = 3;
 const minimumHang = 0.42;
-const step = 1 / 60;
-const ropeLength = 0.38;
-const swivelMaterial = { color: "#a59e8c", metalness: 0.9, roughness: 0.33, anisotropy: 0.56 };
+const restingHeight = anchorHeight - attachment - 1.14;
+const swivelMaterial = { color: "#817761", specular: "#d9d2c3", shininess: 38 };
 type BadgePointer = ThreeEvent<PointerEvent>;
 type Press = { id: number; x: number; y: number; resume: boolean };
 
@@ -27,17 +25,12 @@ type Props = {
 };
 
 export function BadgeRig({ front, back, resumeUrl, compact, flipped, onFlip, onReady }: Props) {
-  // Rapier's joint hooks accept refs before their bodies mount but declare non-null refs.
-  const anchor = useRef<RapierRigidBody>(null!);
-  const upper = useRef<RapierRigidBody>(null!);
-  const middle = useRef<RapierRigidBody>(null!);
-  const swivel = useRef<RapierRigidBody>(null!);
-  const badge = useRef<RapierRigidBody>(null!);
   const artwork = useRef<Group>(null);
   const press = useRef<Press | null>(null);
   const dragging = useRef(false);
   const ready = useRef(false);
   const idle = useRef({ time: 0, phase: 0.9, strength: 0.45, resumeAt: 0, flipped });
+  const velocity = useRef({ x: 0, y: 0 });
   const frame = useRef({ baseZoom: 0, left: 0, right: 0 });
   const cursorTilt = useRef({ pitch: 0, yaw: 0 });
   const canvas = useThree(state => state.gl.domElement);
@@ -45,12 +38,6 @@ export function BadgeRig({ front, back, resumeUrl, compact, flipped, onFlip, onR
     plane: new Plane(new Vector3(0, 0, 1), 0),
     point: new Vector3(), offset: new Vector3(), target: new Vector3(),
   });
-  const orientation = useRef({ rotation: new Quaternion(), euler: new Euler(), yaw: 0 });
-
-  useRopeJoint(anchor, upper, [[0, 0, 0], [0, 0, 0], ropeLength]);
-  useRopeJoint(upper, middle, [[0, 0, 0], [0, 0, 0], ropeLength]);
-  useRopeJoint(middle, swivel, [[0, 0, 0], [0, 0, 0], ropeLength]);
-  useSphericalJoint(swivel, badge, [[0, 0, 0], [0, attachment, 0]]);
 
   useEffect(() => {
     const cancel = (event: Event) => {
@@ -114,9 +101,11 @@ export function BadgeRig({ front, back, resumeUrl, compact, flipped, onFlip, onR
     };
   }, [canvas]);
 
-  useBeforePhysicsStep(() => {
-    const body = badge.current;
-    if (!body) return;
+  useFrame(({ camera }, delta) => {
+    const surface = artwork.current;
+    if (!surface) return;
+    // Bound the spring's time step when frames stall or the canvas resumes.
+    const step = Math.min(delta, 1 / 30);
     const motion = idle.current;
     motion.time += step;
     if (motion.flipped !== flipped) {
@@ -127,59 +116,48 @@ export function BadgeRig({ front, back, resumeUrl, compact, flipped, onFlip, onR
       motion.phase += step * 1.08;
       motion.strength = MathUtils.damp(motion.strength, 1, 2.5, step);
     } else {
-      motion.strength = 0;
+      motion.strength = MathUtils.damp(motion.strength, 0, 8, step);
     }
-    const sway = Math.sin(motion.phase) * motion.strength * (compact ? 0.35 : 0.7);
-    const pose = orientation.current;
-    const q = body.rotation();
-    const angular = body.angvel();
-    pose.rotation.set(q.x, q.y, q.z, q.w);
-    const rotation = pose.euler.setFromQuaternion(pose.rotation, "YXZ");
-    const wrappedYaw = rotation.y - pose.yaw;
-    pose.yaw += Math.atan2(Math.sin(wrappedYaw), Math.cos(wrappedYaw));
-    const yawTarget = (flipped ? Math.PI : 0) - 0.08 + cursorTilt.current.yaw + sway * 0.085;
-    const yawError = yawTarget - pose.yaw;
-    body.applyTorqueImpulse({
-      x: ((0.03 + cursorTilt.current.pitch - rotation.x) * 3 - angular.x) * step,
-      y: (yawError * 9 - angular.y * 1.1) * step,
-      z: (-rotation.z * 2.1 - angular.z * 0.7) * step,
-    }, true);
 
-    if (dragging.current) {
-      const { target } = drag.current;
-      const position = body.translation();
-      const velocity = body.linvel();
-      body.applyImpulse({
-        x: MathUtils.clamp((target.x - position.x) * 27 - velocity.x * 5, -20, 20) * step,
-        y: MathUtils.clamp((target.y - position.y) * 27 - velocity.y * 5, -20, 20) * step,
-        z: (-position.z * 8 - velocity.z * 4) * step,
-      }, true);
-    } else if (motion.strength > 0) {
-      body.applyImpulse({ x: sway * 0.92 * step, y: 0, z: 0 }, true);
-    }
-  });
+    const { position, rotation } = surface;
+    const sway = Math.sin(motion.phase) * motion.strength * (compact ? 0.045 : 0.08);
+    const targetX = dragging.current ? drag.current.target.x : sway;
+    const targetY = dragging.current ? drag.current.target.y : restingHeight + position.x ** 2 * 0.28;
+    const stiffness = dragging.current ? 105 : 34;
+    const damping = dragging.current ? 18 : 5;
+    const speed = velocity.current;
+    speed.x += ((targetX - position.x) * stiffness - speed.x * damping) * step;
+    speed.y += ((targetY - position.y) * stiffness - speed.y * damping) * step;
+    position.x += speed.x * step;
+    position.y += speed.y * step;
 
-  useFrame(({ camera }, delta) => {
-    const surface = artwork.current;
+    const tilt = cursorTilt.current;
+    const yaw = (flipped ? Math.PI : 0) - 0.08 + tilt.yaw + sway * 0.7;
+    if (!ready.current && flipped) rotation.y = yaw;
+    rotation.x = MathUtils.damp(rotation.x, 0.03 + tilt.pitch, 7, step);
+    rotation.y = MathUtils.damp(rotation.y, yaw, 8, step);
+    rotation.z = MathUtils.damp(rotation.z, position.x * -0.19 - speed.x * 0.04, 9, step);
+
+    surface.updateWorldMatrix(true, false);
     const { baseZoom, left, right } = frame.current;
-    if (surface && camera instanceof OrthographicCamera && baseZoom > 0) {
-      surface.updateWorldMatrix(true, false);
+    if (camera instanceof OrthographicCamera && baseZoom > 0) {
       fitBadgeInFrame(camera, surface.matrixWorld, baseZoom, left, right, delta);
     }
-    if (!ready.current && badge.current) {
+    if (!ready.current) {
       ready.current = true;
       onReady();
     }
-  });
+  }, -1);
 
   const handleDown = (event: BadgePointer) => {
-    if (event.button !== 0 || !badge.current) return;
+    const surface = artwork.current;
+    if (event.button !== 0 || !surface) return;
     event.stopPropagation();
     press.current = { id: event.pointerId, x: event.clientX, y: event.clientY, resume: !!event.object.userData.resume };
     if (event.pointerType === "touch") return;
     const pointer = drag.current;
     (event.target as Element).setPointerCapture(event.pointerId);
-    const p = badge.current.translation();
+    const p = surface.position;
     if (event.ray.intersectPlane(pointer.plane, pointer.point)) {
       pointer.offset.set(p.x - pointer.point.x, p.y - pointer.point.y, 0);
     }
@@ -226,49 +204,42 @@ export function BadgeRig({ front, back, resumeUrl, compact, flipped, onFlip, onR
 
   return (
     <>
-      <RigidBody ref={anchor} type="fixed" position={[0, anchorHeight, 0]} colliders={false} />
-      <RigidBody ref={upper} position={[0.07, 2.64, 0]} colliders={false} linearDamping={1.8}>
-        <BallCollider args={[0.025]} mass={0.055} collisionGroups={0} />
-      </RigidBody>
-      <RigidBody ref={middle} position={[0.14, 2.28, 0]} colliders={false} linearDamping={1.8}>
-        <BallCollider args={[0.025]} mass={0.055} collisionGroups={0} />
-      </RigidBody>
-      <RigidBody ref={swivel} position={[0.21, 1.92, 0]} colliders={false} linearDamping={1.8}>
-        <BallCollider args={[0.03]} mass={0.07} collisionGroups={0} />
-      </RigidBody>
-      <RigidBody ref={badge} position={[0.21, 0.24, 0]} rotation={[0.04, -0.2, 0.045]}
-        colliders={false} linearDamping={1.55} angularDamping={1.4} canSleep={false}>
-        <CuboidCollider args={[1.1, 1.55, 0.04]} mass={0.8} collisionGroups={0} />
-        <group ref={artwork} onPointerDown={handleDown} onPointerMove={handleMove} onPointerUp={handleUp}>
-          {/* Drei's extrusion extends to 0.16 with this radius. Scale Z to keep the printed faces flush. */}
-          <RoundedBox args={[2.2, 3.1, 0.08]} radius={0.12} smoothness={compact ? 3 : 5} scale-z={0.5}>
-            <meshPhysicalMaterial color="#e3e3d2" clearcoat={0.55} clearcoatRoughness={0.25} roughness={0.35} metalness={0.07} />
-          </RoundedBox>
-          <mesh position={[0, 0, 0.041]}>
-            <planeGeometry args={[...faceSize]} />
-            <meshBasicMaterial map={front} alphaTest={0.5} toneMapped={false} />
-          </mesh>
-          <mesh position={[0, 0, -0.041]} rotation-y={Math.PI}>
-            <planeGeometry args={[...faceSize]} />
-            <meshBasicMaterial map={back} alphaTest={0.5} toneMapped={false} />
-          </mesh>
-          <mesh position={[0, resumeHitbox.y, 0.044]} userData={{ resume: true }}>
-            <planeGeometry args={[resumeHitbox.width, resumeHitbox.height]} />
-            <meshBasicMaterial colorWrite={false} depthWrite={false} />
-          </mesh>
-          <RoundedBox args={[0.29, 0.27, 0.13]} radius={0.035} position={[0, 1.53, 0]}>
-            <meshPhysicalMaterial {...swivelMaterial} />
-          </RoundedBox>
-          <mesh position={[0, 1.69, 0]}>
-            <torusGeometry args={[0.111, 0.025, 12, 28]} />
-            <meshPhysicalMaterial {...swivelMaterial} />
-          </mesh>
-          <RoundedBox args={[0.25, 0.035, 0.024]} radius={0.009} position={[0, 1.52, 0.072]}>
-            <meshStandardMaterial color="#c9c2aa" metalness={0.85} roughness={0.4} />
-          </RoundedBox>
-        </group>
-      </RigidBody>
-      <BadgeRibbon supports={[anchor, upper, middle]} badge={artwork} attachment={attachment} />
+      <group
+        ref={artwork}
+        position={[0.21, 0.24, 0]}
+        rotation={[0.04, -0.2, 0.045, "YXZ"]}
+        onPointerDown={handleDown}
+        onPointerMove={handleMove}
+        onPointerUp={handleUp}
+      >
+        {/* Drei's extrusion extends to 0.16 with this radius. Scale Z to keep the printed faces flush. */}
+        <RoundedBox args={[2.2, 3.1, 0.08]} radius={0.12} smoothness={compact ? 3 : 5} scale-z={0.5}>
+          <meshPhongMaterial color="#dadac8" specular="#818075" shininess={28} />
+        </RoundedBox>
+        <mesh position={[0, 0, 0.041]}>
+          <planeGeometry args={[...faceSize]} />
+          <meshBasicMaterial map={front} alphaTest={0.5} toneMapped={false} />
+        </mesh>
+        <mesh position={[0, 0, -0.041]} rotation-y={Math.PI}>
+          <planeGeometry args={[...faceSize]} />
+          <meshBasicMaterial map={back} alphaTest={0.5} toneMapped={false} />
+        </mesh>
+        <mesh position={[0, resumeHitbox.y, 0.044]} userData={{ resume: true }}>
+          <planeGeometry args={[resumeHitbox.width, resumeHitbox.height]} />
+          <meshBasicMaterial colorWrite={false} depthWrite={false} />
+        </mesh>
+        <RoundedBox args={[0.29, 0.27, 0.13]} radius={0.035} position={[0, 1.53, 0]}>
+          <meshPhongMaterial {...swivelMaterial} />
+        </RoundedBox>
+        <mesh position={[0, 1.69, 0]}>
+          <torusGeometry args={[0.111, 0.025, 12, 28]} />
+          <meshPhongMaterial {...swivelMaterial} />
+        </mesh>
+        <RoundedBox args={[0.25, 0.035, 0.024]} radius={0.009} position={[0, 1.52, 0.072]}>
+          <meshPhongMaterial color="#b8af98" shininess={22} />
+        </RoundedBox>
+      </group>
+      <BadgeRibbon anchorHeight={anchorHeight} badge={artwork} attachment={attachment} />
     </>
   );
 }

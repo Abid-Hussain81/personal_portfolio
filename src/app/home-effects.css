@@ -250,10 +250,6 @@
 @media (hover: hover) and (pointer: fine) {
   .home-page .service-row:hover, .home-page .process-step:hover, .home-page .experience-row:hover { transform: translateY(-5px); border-color: #c8d0b7; background: #fffefade; box-shadow: 0 16px 36px #5360440c; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .home-page .reveal-pending { opacity: .82; }
-  .home-page .reveal-pending:focus-within { opacity: 1; }
-}
 @media (max-width: 639px) {
   .home-page .service-row, .home-page .process-step, .home-page .experience-row { padding: 1.25rem; }
 }

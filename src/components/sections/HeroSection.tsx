@@ -49,7 +49,7 @@ export function HeroSection() {
                 <PortraitFlip
                   front={
                     <figure>
-                      <div className="portrait-image"><Image src="/Profile.jpg" alt="" fill sizes="(min-width: 1024px) 260px, 208px" className="object-cover" loading="eager" fetchPriority="low" /></div>
+                      <div className="portrait-image"><Image src="/Profile.jpg" alt="" fill sizes="(min-width: 1024px) 260px, 208px" className="object-cover" loading="eager" fetchPriority="high" /></div>
                       <figcaption className="portrait-caption">
                         <p className="portrait-name">{profile.name}</p>
                         <p className="portrait-role">{badgeProfile.title}</p>

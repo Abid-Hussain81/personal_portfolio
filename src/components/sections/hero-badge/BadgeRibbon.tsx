@@ -1,7 +1,6 @@
 import { useFrame } from "@react-three/fiber";
-import type { RapierRigidBody } from "@react-three/rapier";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { BufferGeometry, CanvasTexture, CatmullRomCurve3, DoubleSide, type Group, Quaternion, RepeatWrapping, SRGBColorSpace, Vector3 } from "three";
+import { BufferGeometry, CanvasTexture, CubicBezierCurve3, DoubleSide, type Group, Quaternion, RepeatWrapping, SRGBColorSpace, Vector3 } from "three";
 
 const segments = 24;
 const indices: number[] = [];
@@ -46,19 +45,20 @@ function weaveTexture() {
 }
 
 type RibbonProps = {
-  supports: RefObject<RapierRigidBody | null>[];
+  anchorHeight: number;
   badge: RefObject<Group | null>;
   attachment: number;
 };
 
-export function BadgeRibbon({ supports, badge, attachment }: RibbonProps) {
+export function BadgeRibbon({ anchorHeight, badge, attachment }: RibbonProps) {
   const geometry = useRef<BufferGeometry>(null);
   const lastTwist = useRef(0);
   const [positions] = useState(() => new Float32Array((segments + 1) * 12));
   const [weave] = useState(weaveTexture);
-  const [curve] = useState(() => new CatmullRomCurve3(Array.from({ length: supports.length + 2 }, () => new Vector3())));
+  const [curve] = useState(() => new CubicBezierCurve3());
   const scratch = useRef({
     center: new Vector3(), tangent: new Vector3(), width: new Vector3(), thickness: new Vector3(),
+    startDirection: new Vector3(), middleDirection: new Vector3(), endDirection: new Vector3(),
     attachingRight: new Vector3(), rotation: new Quaternion(),
   });
   useEffect(() => () => weave.dispose(), [weave]);
@@ -67,27 +67,29 @@ export function BadgeRibbon({ supports, badge, attachment }: RibbonProps) {
     const mesh = geometry.current;
     const clasp = badge.current;
     if (!mesh || !clasp) return;
-    const { center, tangent, width, thickness, attachingRight, rotation } = scratch.current;
+    const { center, tangent, width, thickness, startDirection, middleDirection, endDirection, attachingRight, rotation } = scratch.current;
     clasp.getWorldQuaternion(rotation);
     attachingRight.set(1, 0, 0).applyQuaternion(rotation);
     const wrappedTwist = Math.atan2(-attachingRight.z, attachingRight.x) - lastTwist.current;
     lastTwist.current += Math.atan2(Math.sin(wrappedTwist), Math.cos(wrappedTwist));
 
-    supports.forEach((point, index) => {
-      const body = point.current;
-      if (!body) return;
-      const p = body.translation();
-      curve.points[index].set(p.x, p.y, p.z);
-    });
-    // Match the rendered clasp, including interpolation between physics steps.
-    // A short guide keeps the ribbon entering the clasp along its local up axis.
-    curve.points[supports.length].set(0, attachment + 0.15, 0).applyMatrix4(clasp.matrixWorld);
-    curve.points[supports.length + 1].set(0, attachment, 0).applyMatrix4(clasp.matrixWorld);
+    // Keep the top vertical and bring the ribbon into the clasp along its local up axis.
+    curve.v0.set(0, anchorHeight, 0);
+    curve.v3.set(0, attachment, 0).applyMatrix4(clasp.matrixWorld);
+    const handle = Math.max(0.12, (anchorHeight - curve.v3.y) / 3);
+    curve.v1.set(0, anchorHeight - handle, 0);
+    curve.v2.set(0, attachment + handle, 0).applyMatrix4(clasp.matrixWorld);
+    startDirection.subVectors(curve.v1, curve.v0);
+    middleDirection.subVectors(curve.v2, curve.v1);
+    endDirection.subVectors(curve.v3, curve.v2);
 
     for (let segment = 0; segment <= segments; segment++) {
       const t = segment / segments;
+      const remaining = 1 - t;
       curve.getPoint(t, center);
-      curve.getTangent(t, tangent);
+      tangent.copy(startDirection).multiplyScalar(remaining * remaining)
+        .addScaledVector(middleDirection, 2 * t * remaining)
+        .addScaledVector(endDirection, t * t).normalize();
       const angle = lastTwist.current * t;
       width.set(Math.cos(angle), 0, -Math.sin(angle));
       width.addScaledVector(tangent, -width.dot(tangent));
@@ -118,7 +120,7 @@ export function BadgeRibbon({ supports, badge, attachment }: RibbonProps) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
         <bufferAttribute attach="attributes-uv" args={[ribbonUv, 2]} />
       </bufferGeometry>
-      <meshStandardMaterial map={weave} roughness={0.86} metalness={0.02} side={DoubleSide} />
+      <meshLambertMaterial map={weave} side={DoubleSide} />
     </mesh>
   );
 }
