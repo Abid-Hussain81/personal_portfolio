@@ -1,7 +1,6 @@
 ﻿.expertise-section { padding-block: clamp(3.75rem, 7vw, 6rem); }
 .expertise-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem 2rem; }
 .expertise-intro .text-h2 { margin-top: .8rem; font-weight: 600; }
-.expertise-intro .action-text i { font-size: .8em; }
 .expertise-eyebrow, .expertise-badge {
   display: inline-flex; width: fit-content; padding: .22rem .6rem; border-radius: 99px;
   background: #dce6d4; color: #364f35; font-size: .7rem; font-weight: 650; letter-spacing: .055em; line-height: 1.6;
@@ -23,12 +22,12 @@
 .expertise-card h3 { font-size: clamp(1.18rem, 1.8vw, 1.4rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.16; text-wrap: balance; }
 .expertise-feature-copy h3 { margin-top: .65rem; font-size: clamp(1.55rem, 2.7vw, 2.15rem); }
 .expertise-card p { margin-top: .35rem; font-size: .875rem; line-height: 1.55; color: #51574c; text-wrap: pretty; }
-.expertise-arrow { position: absolute; top: 1.85rem; right: 1.75rem; font-size: .85rem; transition: transform .25s ease; }
+.expertise-arrow { position: absolute; top: 1.85rem; right: 1.75rem; transition: transform .25s ease; }
 .expertise-card-api .expertise-feature-copy, .expertise-card-compact h3 { padding-right: 1.15rem; }
 .expertise-card:hover .expertise-arrow { transform: translateX(3px); }
 .expertise-card:focus-visible { outline: 2px solid #526645; outline-offset: 4px; }
 .expertise-compact-link { display: inline-flex; gap: .55rem; align-items: baseline; }
-.expertise-compact-link i { font-size: .82em; }
+.expertise-compact-link svg { flex-shrink: 0; }
 .expertise-compact-link::after { position: absolute; inset: 0; content: ""; }
 .expertise-feature-links { display: flex; flex-wrap: wrap; gap: .2rem 1.15rem; margin-top: auto; }
 .expertise-feature-links a {
@@ -36,7 +35,6 @@
   color: #364e36; font-size: .8rem; font-weight: 650;
   text-decoration: underline; text-decoration-color: #a6b69e; text-underline-offset: .25rem;
 }
-.expertise-feature-links i { font-size: .65rem; }
 .expertise-feature-links a:hover { color: #182d1b; text-decoration-color: currentColor; }
 .expertise-booking { display: grid; place-items: center; min-height: 8.3rem; margin-block: .7rem .25rem; perspective: 38rem; }
 .expertise-booking-deck { position: relative; width: min(77%, 17rem); height: 5.35rem; transform-style: preserve-3d; }
@@ -62,7 +60,7 @@
   border: 1px solid #c9d0c0; border-radius: 99px; background: #fafbf5; box-shadow: 0 4px 10px #343d2b12;
   font-size: .73rem; font-weight: 600; white-space: nowrap;
 }
-.expertise-api-flow > span i { font-size: .67rem; color: #526b4b; }
+.expertise-api-flow > span svg { color: #526b4b; }
 .expertise-api-rail {
   position: absolute; inset: 50% 5% auto; height: .875rem; overflow: clip; transform: translateY(-50%);
   background: linear-gradient(#94a38a, #94a38a) center / 100% 1px no-repeat;

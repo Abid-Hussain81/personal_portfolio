@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { ExternalLink } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { capabilityDemos } from "@/data/capabilities";
 import { CapabilityCard } from "./CapabilityCard";
@@ -17,7 +18,7 @@ export function CapabilitiesSection() {
             </div>
           </ScrollReveal>
           <Link className="action-text capabilities-contact" href="/contact">
-            Discuss a similar project <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+            Discuss a similar project <ExternalLink size={13} aria-hidden="true" />
           </Link>
         </div>
         <div className="capabilities-grid">

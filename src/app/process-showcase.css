@@ -41,7 +41,7 @@
     grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; gap: .95rem;
     transition: opacity .35s ease;
   }
-  .home-page .process-showcase[data-tracking="true"] .process-step-entry[data-active="false"] .process-step-content { opacity: .63; }
+  .home-page .process-showcase[data-tracking="true"] .process-step-entry[data-active="false"] .process-step-content { opacity: .9; }
   .home-page .process-showcase[data-tracking="true"] .process-step-entry:focus-within .process-step-content { opacity: 1; }
   .home-page .process-step-number { font-size: 1.0625rem; }
   .home-page .process-step-content p { margin-top: .9rem; font-size: 1.075rem; }

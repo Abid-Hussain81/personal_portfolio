@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { ExpertiseGrid } from "./ExpertiseGrid";
 
@@ -14,7 +15,7 @@ export function FeaturedServicesSection() {
               <h2 className="text-h2" id="expertise-heading">How I can help your hotel.</h2>
             </div>
             <Link className="action-text" href="/services">
-              Explore all services <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+              Explore all services <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
         </ScrollReveal>

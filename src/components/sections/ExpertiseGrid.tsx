@@ -1,14 +1,15 @@
 "use client";
 
 import { motion, useInView, useReducedMotion, type Transition, type Variants } from "framer-motion";
+import { AppWindow, ArrowRight, CalendarDays, Code, Database, Gauge, PenTool, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 const compactCards = [
-  { id: "figma-to-code", icon: "fa-pen-nib", title: "Hotel website redesign", summary: "Refresh room pages for guests on any device.", chips: ["Components", "Breakpoints"] },
-  { id: "backend-support", icon: "fa-wrench", title: "Website maintenance", summary: "Fix site issues and keep your pages running.", chips: ["PHP", "CodeIgniter"] },
-  { id: "website-performance", icon: "fa-gauge-high", title: "Website speed", summary: "Help room pages load faster on mobile.", chips: ["Images", "Caching"] },
+  { id: "figma-to-code", Icon: PenTool, title: "Hotel website redesign", summary: "Refresh room pages for guests on any device.", chips: ["Components", "Breakpoints"] },
+  { id: "backend-support", Icon: Wrench, title: "Website maintenance", summary: "Fix site issues and keep your pages running.", chips: ["PHP", "CodeIgniter"] },
+  { id: "website-performance", Icon: Gauge, title: "Website speed", summary: "Help room pages load faster on mobile.", chips: ["Images", "Caching"] },
 ] as const;
 
 const spring = { type: "spring", stiffness: 280, damping: 22 } satisfies Transition;
@@ -28,7 +29,7 @@ function BookingVisual() {
         {[2, 1, 0].map((layer) => (
           <motion.div key={layer} className="expertise-slot" data-layer={layer} custom={layer} variants={slotFan}>
             {layer === 0 && <>
-              <div className="expertise-slot-title"><i className="fa-solid fa-calendar-days" /> Check availability</div>
+              <div className="expertise-slot-title"><CalendarDays size={13} /> Check availability</div>
               <div className="expertise-slot-times"><span>09:00</span><span>11:30</span><span>14:00</span></div>
             </>}
           </motion.div>
@@ -44,9 +45,9 @@ function ApiVisual({ reducedMotion }: { reducedMotion: boolean | null }) {
   return (
     <div className="expertise-api-flow" ref={flow} data-playing={inView && !reducedMotion} aria-hidden="true">
       <div className="expertise-api-rail"><span /></div>
-      <span><i className="fa-solid fa-window-maximize" />Frontend</span>
-      <span><i className="fa-solid fa-code" />API</span>
-      <span><i className="fa-solid fa-database" />Database</span>
+      <span><AppWindow size={11} />Frontend</span>
+      <span><Code size={11} />API</span>
+      <span><Database size={11} />Database</span>
     </div>
   );
 }
@@ -128,8 +129,8 @@ export function ExpertiseGrid() {
           </div>
           <BookingVisual />
           <div className="expertise-feature-links">
-            <Link href="/services#web-applications">Hotel websites <i className="fa-solid fa-arrow-right" aria-hidden="true" /></Link>
-            <Link href="/services#booking-platforms">Direct booking <i className="fa-solid fa-arrow-right" aria-hidden="true" /></Link>
+            <Link href="/services#web-applications">Hotel websites <ArrowRight size={11} aria-hidden="true" /></Link>
+            <Link href="/services#booking-platforms">Direct booking <ArrowRight size={11} aria-hidden="true" /></Link>
           </div>
         </motion.article>
       </ScrollReveal>
@@ -141,7 +142,7 @@ export function ExpertiseGrid() {
             <p>Connect your site to reservation and availability services.</p>
           </div>
           <ApiVisual reducedMotion={reduceMotion} />
-          <i className="expertise-arrow fa-solid fa-arrow-right" aria-hidden="true" />
+          <ArrowRight className="expertise-arrow" size={15} aria-hidden="true" />
         </Link>
       </ScrollReveal>
       {compactCards.map((card, index) => (
@@ -152,12 +153,12 @@ export function ExpertiseGrid() {
           delay={index * .07}
         >
           <motion.div className="expertise-card expertise-card-compact" initial="rest" animate="rest" whileHover={hover}>
-            <h3><Link href={`/services#${card.id}`} className="expertise-compact-link"><i className={`fa-solid ${card.icon}`} aria-hidden="true" />{card.title}</Link></h3>
+            <h3><Link href={`/services#${card.id}`} className="expertise-compact-link"><card.Icon size={17} aria-hidden="true" />{card.title}</Link></h3>
             <p>{card.summary}</p>
             <div className="expertise-chip-scene" aria-hidden="true">
               {card.chips.map((chip, position) => <motion.span className="expertise-chip" key={chip} custom={position} variants={badgeLift}>{chip}</motion.span>)}
             </div>
-            <i className="expertise-arrow fa-solid fa-arrow-right" aria-hidden="true" />
+            <ArrowRight className="expertise-arrow" size={15} aria-hidden="true" />
           </motion.div>
         </ScrollReveal>
       ))}

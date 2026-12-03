@@ -15,7 +15,6 @@
 }
 .capabilities-intro .text-lead { margin-top: .65rem; }
 .capabilities-contact { flex-shrink: 0; }
-.capabilities-contact i { font-size: .75em; }
 
 .capabilities-grid {
   display: grid;
