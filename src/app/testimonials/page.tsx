@@ -10,12 +10,15 @@ import {
 } from "@/components/animations/FadeIn";
 import { createMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = createMetadata({
-  title: "Testimonials",
-  description:
-    "Professional background and experience of Abid Hussain, frontend-focused full-stack developer.",
-  path: "/testimonials",
-});
+export const metadata: Metadata = {
+  ...createMetadata({
+    title: "Testimonials",
+    description:
+      "Professional background and experience of Abid Hussain, frontend-focused full-stack developer.",
+    path: "/testimonials",
+  }),
+  robots: { index: testimonials.length > 0, follow: true },
+};
 
 export default function TestimonialsPage() {
   if (testimonials.length === 0) {

@@ -26,7 +26,7 @@ const homepageMetadata = createMetadata();
 
 export const metadata: Metadata = {
   ...homepageMetadata,
-  metadataBase: new URL("https://aabidev.site"),
+  metadataBase: new URL(profile.siteUrl),
   applicationName: siteName,
   title: { default: homepageTitle, template: siteTitleTemplate },
   openGraph: { ...homepageMetadata.openGraph, siteName },

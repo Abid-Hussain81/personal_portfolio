@@ -59,7 +59,7 @@ export function HeroSection() {
                   back={
                     <>
                       <div>
-                        <h2 className="portrait-back-heading">{profile.name}</h2>
+                        <p className="portrait-back-heading">{profile.name}</p>
                         <p className="portrait-back-location">{profile.location}</p>
                       </div>
                       <div className="portrait-back-focus">

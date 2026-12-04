@@ -11,6 +11,7 @@ Write in Markdown while drafting. Repository-backed Markdown or MDX was discusse
 - `src/app/blog/page.tsx` and `src/components/sections/BlogListing.tsx` already provide a landing page and listing.
 - `src/app/blog/[slug]/page.tsx` builds article pages from published records, creates article metadata, and splits article text into paragraphs. Full Markdown rendering would need implementation if requested.
 - `data/blog.ts` has six sample draft records. The public `blogPosts` collection requires `published: true` and non-empty content. No sample met both conditions at handoff.
+- The December 4, 2026 local production build emits `noindex, follow` for `/blog` while there are no published posts. The page switches to `index, follow` when the first post meets the publish criteria.
 - `src/app/sitemap.ts` already adds published article URLs. Its static route list omits `/blog`. Confirm navigation and sitemap state before launch.
 
 ## Niche and editorial plan
