@@ -4,6 +4,10 @@ import { profile } from "@/data/profile";
 export const siteDescription =
   "Independent hotel website developer helping hotels and resorts build fast websites, improve direct booking flows and connect existing reservation systems.";
 
+export const siteName = "AabiDev";
+export const siteTitleTemplate = `%s | ${siteName}`;
+export const homepageTitle = `${siteName} — Hotel Website, Direct Booking & Travel-Tech Developer`;
+
 type PageMetadataOptions = {
   title?: string;
   description?: string;
@@ -18,19 +22,18 @@ export function createMetadata({
   image,
 }: PageMetadataOptions = {}): Metadata {
   const pageTitle = title
-    ? `${title} | ${profile.name}`
-    : `AabiDev | ${profile.specialization}`;
+    ? siteTitleTemplate.replace("%s", () => title)
+    : homepageTitle;
   const url = new URL(path, profile.siteUrl).href;
   const socialImage = image
-    ? { url: image, alt: pageTitle }
-    : { url: "/social-preview", width: 1200, height: 630, alt: `${profile.name}, ${profile.specialization}` };
+    ? { url: new URL(image, profile.siteUrl).href, alt: pageTitle }
+    : { url: new URL("/social-preview", profile.siteUrl).href, width: 1200, height: 630, alt: `${profile.name}, ${profile.specialization}` };
 
   return {
-    title: pageTitle,
+    ...(title ? { title } : {}),
     description,
     authors: [{ name: profile.name }],
     creator: profile.name,
-    metadataBase: new URL(profile.siteUrl),
     alternates: {
       canonical: url,
     },
@@ -40,7 +43,7 @@ export function createMetadata({
       url,
       title: pageTitle,
       description,
-      siteName: profile.name,
+      siteName,
       images: [socialImage],
     },
     twitter: {

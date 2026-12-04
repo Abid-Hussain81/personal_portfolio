@@ -8,7 +8,7 @@ import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ContactCTASection } from "@/components/sections/ContactCTASection";
 import { HomeEffects } from "@/components/animations/HomeEffects";
 import { profile } from "@/data/profile";
-import { createMetadata, siteDescription } from "@/lib/metadata";
+import { createMetadata, siteDescription, siteName } from "@/lib/metadata";
 import "./home-effects.css";
 import "./process-showcase.css";
 import "./expertise-cards.css";
@@ -28,7 +28,8 @@ export default function HomePage() {
         "@type": "WebSite",
         "@id": `${url}#website`,
         url,
-        name: "AabiDev",
+        name: siteName,
+        alternateName: ["AabiDev Studio", profile.name],
         description: siteDescription,
         publisher: { "@id": personId },
       },

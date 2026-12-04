@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { CompanionLoader } from "@/components/companion/CompanionLoader";
 import { profile } from "@/data/profile";
-import { createMetadata } from "@/lib/metadata";
+import { createMetadata, homepageTitle, siteName, siteTitleTemplate } from "@/lib/metadata";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -22,8 +22,14 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
 });
 
+const homepageMetadata = createMetadata();
+
 export const metadata: Metadata = {
-  ...createMetadata(),
+  ...homepageMetadata,
+  metadataBase: new URL("https://aabidev.site"),
+  applicationName: siteName,
+  title: { default: homepageTitle, template: siteTitleTemplate },
+  openGraph: { ...homepageMetadata.openGraph, siteName },
   verification: {
     google: "0lV3EMyO4KKoy_dX236RThK2NnByF8mxdgZGKNkO1Bo",
   },
