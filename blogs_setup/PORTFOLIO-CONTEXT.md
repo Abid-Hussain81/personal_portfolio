@@ -23,7 +23,7 @@
 
 ## SEO and Search Console
 
-- Previously verified live on `www`: homepage title, description, and canonical tag, crawl permission in `robots.txt`, and a sitemap listing seven portfolio pages. The homepage title is **Abid Hussain | Full Stack Developer**.
+- On December 6, 2026 the blog launched on `www` with two hotel booking guides. The production sitemap contained 14 canonical URLs. The live blog routes, structured data and link checks are recorded in [the launch log](BLOG-PLAN.md#december-6-2026-launch-log).
 - `src/lib/metadata.ts` contains shared metadata helpers. Check `src/app/layout.tsx`, `src/app/robots.ts`, and `src/app/sitemap.ts` when reviewing new public routes.
 - Search Console uses the `aabidev.site` domain property. The live test for the exact `https://www.aabidev.site/` URL passed. Actual index status remained unconfirmed during the discussion. Check **Google Index** for the canonical URL. The older redirect or crawl errors shown for the bare host are historical observations.
 - Keep public article canonicals and sitemap links on `www`. Include the blog landing page when it is publicly promoted and add only published articles. Check the production sitemap after deployment.

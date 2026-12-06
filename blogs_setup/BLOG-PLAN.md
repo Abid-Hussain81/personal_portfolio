@@ -7,7 +7,9 @@ Abid authorized publishing the two completed evergreen guides as soon as the rel
 - `/blog/react-hotel-availability-search` covers loading, empty and failed searches, retrying the same stay and preventing stale room results in React.
 - `/blog/hotel-booking-price-recheck` covers supplier quotes, rate changes and the choices a guest needs before committing to a reservation.
 
-See [launch research](LAUNCH-RESEARCH.md) for search evidence, the pre-launch crawl and how to measure traffic. The November and December 4 observations below document the earlier draft-only site.
+**Published and verified on December 6, 2026.** Vercel deployed `2524793` on the canonical host. Both guides and the listing returned HTTP 200 with indexable metadata. The public sitemap listed all three among 14 URLs. The public crawl also verified the article bodies without JavaScript, author/date markup, both images, links to the booking project and service pages, and exclusion of a sample draft. Desktop and mobile layouts, filters, and code overflow passed the local production browser checks.
+
+Google indexing and organic traffic are unverified. In the verified domain property, inspect each article URL and check whether the existing sitemap is registered. Start collecting impressions, queries and clicks from December 6. See [launch research](LAUNCH-RESEARCH.md) for search evidence and the measurement plan. The November and December 4 observations below document the earlier draft-only site.
 
 ## Agreed direction
 
