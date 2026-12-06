@@ -7,6 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatDate(dateString: string): string {
   return new Date(dateString).toLocaleDateString("en-US", {
+    timeZone: "Asia/Karachi",
     year: "numeric",
     month: "long",
     day: "numeric",

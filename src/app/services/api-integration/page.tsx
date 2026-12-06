@@ -40,6 +40,9 @@ export default function ApiIntegrationPage() {
             <p className="interior-body">
               Connect an existing API to a new interface, map responses into application data, or debug an integration that already runs in production. I build the loading, empty, and error states users see when a service responds slowly or returns incomplete data.
             </p>
+            <Link className="action-text mt-3" href="/blog/react-hotel-availability-search">
+              How I handle hotel availability searches in React <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </InteriorPanel>
           <InteriorPanel tone="sage">
             <h2>Hotel availability and booking</h2>

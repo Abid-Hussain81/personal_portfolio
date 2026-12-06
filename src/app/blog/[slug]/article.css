@@ -1,0 +1,32 @@
+.article-copy {
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.article-copy section { margin-block-start: 2.5rem; }
+.article-copy h2 {
+  color: var(--foreground);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 550;
+  letter-spacing: -.03em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.article-copy p + p, .article-copy h2 + p, .article-copy ul, .article-copy pre { margin-block-start: 1rem; }
+.article-copy ul { list-style: disc; padding-inline-start: 1.5rem; }
+.article-copy li + li { margin-block-start: .4rem; }
+.article-copy a { color: var(--sage-ink); text-decoration: underline; text-underline-offset: .2em; }
+.article-copy a:hover { color: var(--primary); }
+.article-copy pre {
+  overflow-x: auto;
+  padding: 1.25rem;
+  border-radius: .75rem;
+  background: var(--foreground);
+  color: var(--card);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: .875rem;
+  line-height: 1.65;
+  tab-size: 2;
+}

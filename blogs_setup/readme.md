@@ -6,7 +6,9 @@ This folder is the handoff for Abid Hussain's portfolio blog inside the portfoli
 - [PORTFOLIO-CONTEXT.md](PORTFOLIO-CONTEXT.md) records the website, deployment, design, and SEO state.
 - [BLOG-PLAN.md](BLOG-PLAN.md) records what to write, what already exists in code, and what to do before launch.
 
-Last reviewed on November 24, 2026. This folder contains planning and handoff notes. The portfolio repo owns the live website and its publishing workflow.
+- [LAUNCH-RESEARCH.md](LAUNCH-RESEARCH.md) records the December 6, 2026 search research, live baseline and Search Console measurement plan for the first two articles.
+
+Use the dated launch log in [BLOG-PLAN.md](BLOG-PLAN.md) for the latest publishing status. The portfolio repo owns the website and its publishing workflow.
 
 ## Resume in a new Codex chat
 

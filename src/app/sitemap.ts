@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects",
     "/skills",
     "/resume",
+    ...(blogPosts.length ? ["/blog"] : []),
     "/contact",
   ].map((route) => ({
     url: new URL(route || "/", baseUrl).href,

@@ -1,5 +1,14 @@
 # Blog plan
 
+## December 6, 2026 launch log
+
+Abid authorized publishing the two completed evergreen guides as soon as the release checks pass. The authoring format is TypeScript under `data/articles/`. The landing page links to each article, with additional entry points from the main navigation and the relevant service pages. Public article images live under `public/blog/covers/`.
+
+- `/blog/react-hotel-availability-search` covers loading, empty and failed searches, retrying the same stay and preventing stale room results in React.
+- `/blog/hotel-booking-price-recheck` covers supplier quotes, rate changes and the choices a guest needs before committing to a reservation.
+
+See [launch research](LAUNCH-RESEARCH.md) for search evidence, the pre-launch crawl and how to measure traffic. The November and December 4 observations below document the earlier draft-only site.
+
 ## Agreed direction
 
 The homepage remains the professional portfolio. The blog lives at `/blog` on `https://www.aabidev.site`, with individual articles at `/blog/{slug}` and a Blog link planned for the existing navigation. Keep one Next.js app and the GitHub-to-Vercel deployment. A separate domain or paid CMS is unnecessary for the initial blog.

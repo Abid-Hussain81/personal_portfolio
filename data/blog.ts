@@ -1,3 +1,6 @@
+import { reactHotelAvailabilitySearch } from "./articles/react-hotel-availability-search";
+import { hotelBookingPriceRecheck } from "./articles/hotel-booking-price-recheck";
+
 export type BlogCategory =
   | "Development"
   | "Design"
@@ -10,13 +13,22 @@ export type BlogPost = {
   id: string;
   slug: string;
   title: string;
+  seoTitle?: string;
   excerpt: string;
   content?: string;
+  sections?: {
+    heading: string;
+    paragraphs: string[];
+    items?: string[];
+    code?: string;
+    links?: { label: string; href: string }[];
+  }[];
   category: BlogCategory;
   date: string;
   readTime: string;
   featured: boolean;
   image: string;
+  imageAlt?: string;
   author: string;
 };
 
@@ -111,5 +123,7 @@ const blogDrafts: BlogPost[] = [
   },
 ];
 
-export const blogPosts = blogDrafts.filter((post) => post.published === true && Boolean(post.content?.trim()));
+export const blogPosts = [reactHotelAvailabilitySearch, hotelBookingPriceRecheck, ...blogDrafts]
+  .filter(post => post.published === true && Boolean(post.content?.trim()))
+  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 export const featuredPost = blogPosts.find((post) => post.featured);

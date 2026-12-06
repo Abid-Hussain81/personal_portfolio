@@ -1,76 +1,130 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Calendar, Clock, ArrowLeft, User } from "lucide-react";
 import { blogPosts } from "@/data/blog";
+import { profile } from "@/data/profile";
 import { Container } from "@/components/layout/Container";
-import { formatDate } from "@/lib/utils";
 import { createMetadata } from "@/lib/metadata";
+import { formatDate } from "@/lib/utils";
+import "./article.css";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
+type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return blogPosts.map(({ slug }) => ({ slug }));
+}
+
+function getArticle(slug: string) {
+  return blogPosts.find(post => post.slug === slug) ?? notFound();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
-
-  if (!post) return createMetadata({ title: "Article Not Found" });
-
-  return createMetadata({
-    title: post.title,
+  const post = getArticle((await params).slug);
+  const metadata = createMetadata({
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     image: post.image,
   });
+  const authorUrl = new URL("/about", profile.siteUrl).href;
+  const image = { url: new URL(post.image, profile.siteUrl).href, width: 1200, height: 630, alt: post.imageAlt ?? post.title };
+
+  return {
+    ...metadata,
+    authors: [{ name: post.author, url: authorUrl }],
+    openGraph: {
+      ...metadata.openGraph,
+      type: "article",
+      publishedTime: post.date,
+      authors: [authorUrl],
+      section: post.category,
+      images: [image],
+    },
+    twitter: { ...metadata.twitter, card: "summary_large_image", images: [image] },
+  };
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
-
-  if (!post) notFound();
+  const post = getArticle((await params).slug);
+  const home = new URL("/", profile.siteUrl).href;
+  const blogUrl = new URL("/blog", home).href;
+  const url = `${blogUrl}/${post.slug}`;
+  const sections = (post.sections ?? []).map(section => ({
+    ...section,
+    id: section.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+  }));
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        url,
+        mainEntityOfPage: url,
+        headline: post.title,
+        description: post.excerpt,
+        image: new URL(post.image, home).href,
+        datePublished: post.date,
+        articleSection: post.category,
+        inLanguage: "en",
+        author: { "@type": "Person", "@id": `${home}#abid-hussain`, name: post.author, url: new URL("/about", home).href },
+        publisher: { "@id": `${home}#aabidev` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: home },
+          { "@type": "ListItem", position: 2, name: "Blog", item: blogUrl },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
 
   return (
     <Container className="page-content">
-      <Link
-        href="/blog"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-primary"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Back to Blog
-      </Link>
-
-      <article className="mx-auto mt-6 max-w-3xl">
-        <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/8 px-3 py-1 text-xs font-semibold text-primary">
-          {post.category}
-        </span>
-        <h1 className="mt-4 text-h1 text-foreground">
-          {post.title}
-        </h1>
-        <div className="mt-5 flex flex-wrap items-center gap-5 text-sm text-muted">
-          <span className="flex items-center gap-1.5">
-            <User className="h-4 w-4" />
-            {post.author}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Calendar className="h-4 w-4" />
-            {formatDate(post.date)}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Clock className="h-4 w-4" />
-            {post.readTime}
-          </span>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <article className="mx-auto max-w-3xl">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
+          <Link href="/" className="hover:underline">Home</Link><span aria-hidden="true">/</span>
+          <Link href="/blog" className="hover:underline">Blog</Link>
+        </nav>
+        <header>
+          <h1 className="text-h1">{post.title}</h1>
+          <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+            <Link href="/about" rel="author" className="font-semibold text-[var(--sage-ink)] underline underline-offset-4">{post.author}</Link>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span>{post.readTime}</span>
+          </p>
+        </header>
+        <div className="article-copy mt-7">
+          {post.content?.split(/\n\s*\n/).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          <Image src={post.image} width={1200} height={630} sizes="(min-width: 820px) 48rem, 100vw"
+            alt={post.imageAlt ?? post.title} loading="eager" className="my-6 w-full rounded-2xl border border-border" />
+          {sections.length > 3 && (
+            <details className="rounded-xl border border-border bg-card p-4">
+              <summary className="cursor-pointer font-medium">In this article</summary>
+              <nav aria-label="In this article">
+                <ul>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.heading}</a></li>)}</ul>
+              </nav>
+            </details>
+          )}
+          {sections.map(section => (
+            <section key={section.id} aria-labelledby={section.id}>
+              <h2 id={section.id}>{section.heading}</h2>
+              {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              {section.items && <ul>{section.items.map(item => <li key={item}>{item}</li>)}</ul>}
+              {section.code && <pre role="region" tabIndex={0} aria-label={`Code example for ${section.heading}`}><code>{section.code}</code></pre>}
+              {section.links && <ul>{section.links.map(link => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>}
+            </section>
+          ))}
         </div>
-
-        <div className="mt-8 rounded-2xl border border-border bg-white p-8 shadow-sm">
-          <p className="text-lg leading-relaxed text-muted-foreground">{post.excerpt}</p>
-          <div className="mt-6 space-y-4">{post.content?.split(/\n\s*\n/).map((paragraph, index) => <p key={index} className="leading-relaxed text-muted-foreground">{paragraph}</p>)}</div>
-        </div>
+        <footer className="mt-10 border-t border-border pt-5">
+          <Link href="/blog" className="font-semibold text-[var(--sage-ink)] underline underline-offset-4">All hotel booking articles</Link>
+        </footer>
       </article>
     </Container>
   );

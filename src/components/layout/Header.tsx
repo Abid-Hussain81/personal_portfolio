@@ -39,7 +39,7 @@ export function Header() {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
   const servicesActive = pathname === "/services" || pathname.startsWith("/services/");
-  const refreshed = servicesActive || ["/", "/about", "/projects", "/resume", "/contact"].includes(pathname);
+  const refreshed = servicesActive || pathname.startsWith("/blog/") || ["/", "/about", "/projects", "/resume", "/contact", "/blog"].includes(pathname);
   return (
     <header className={"site-header" + (refreshed ? " portfolio-header" : "") + (pathname === "/" ? " home-header" : "") + (scrolled ? " is-scrolled" : "")}>
       <div className="container-base site-header-inner">

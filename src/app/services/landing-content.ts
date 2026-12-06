@@ -67,6 +67,7 @@ export const serviceLandingContent = {
       "Share your website and I’ll review the path from room selection to checkout, including what happens when a reservation moves to an external provider.",
     relatedLinks: [
       { href: "/services/api-integration", label: "Explore travel-tech API integration" },
+      { href: "/blog/hotel-booking-price-recheck", label: "How to recheck room rates before checkout" },
       { href: "/services/hotel-website-design", label: "Design a hotel website around direct booking" },
       { href: "/projects", label: "View hotel and travel-tech projects" },
     ],
