@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { CompanionLoader } from "@/components/companion/CompanionLoader";
 import { profile } from "@/data/profile";
-import { createMetadata, homepageTitle, siteName, siteTitleTemplate } from "@/lib/metadata";
+import { createMetadata, homepageTitle, siteDescription, siteName, siteTitleTemplate } from "@/lib/metadata";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -35,6 +35,45 @@ export const metadata: Metadata = {
   },
 };
 
+const homeUrl = new URL("/", profile.siteUrl).href;
+const personId = `${homeUrl}#abid-hussain`;
+const businessId = `${homeUrl}#aabidev`;
+const address = { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" };
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${homeUrl}#website`,
+      url: homeUrl,
+      name: siteName,
+      alternateName: ["AabiDev Studio", profile.name],
+      description: siteDescription,
+      publisher: { "@id": businessId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: profile.name,
+      jobTitle: profile.specialization,
+      url: new URL("/about", homeUrl).href,
+      image: new URL("/Profile.jpg", homeUrl).href,
+      address,
+      sameAs: [profile.linkedin, profile.github],
+    },
+    {
+      "@type": "Organization",
+      "@id": businessId,
+      name: siteName,
+      url: homeUrl,
+      description: "Hotel web design, direct booking engine integration, and remote engineering for hospitality businesses and agency partners.",
+      founder: { "@id": personId },
+      address,
+      areaServed: "Worldwide",
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -47,6 +86,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased`}
       >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <ThemeProvider>
           <Header />
           <main className="min-h-screen">{children}</main>

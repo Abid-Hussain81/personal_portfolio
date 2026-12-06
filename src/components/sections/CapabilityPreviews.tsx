@@ -1,8 +1,17 @@
 ﻿"use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { CircleCheck } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, CircleCheck } from "lucide-react";
 import { BookingCalendar, nextBookingDate } from "./BookingCalendar";
+
+export function CapabilityTechnicalView({ children }: { children: ReactNode }) {
+  return (
+    <details className="capability-technical">
+      <summary>Developer / Technical View <ChevronDown size={16} aria-hidden="true" /></summary>
+      <div className="capability-technical-content">{children}</div>
+    </details>
+  );
+}
 
 const initialDates = { arrival: "2027-04-18", departure: "2027-04-21" };
 const rooms = [
@@ -145,14 +154,24 @@ export function BookingPreview() {
 }
 
 const endpoints = {
-  "/availability": { availableRooms: 2, currency: "USD", from: 128 },
-  "/rooms": { rooms: ["Garden double", "Terrace suite"], count: 2 },
+  "/availability": { label: "Room availability", body: { availableRooms: 2, currency: "USD", from: 128 } },
+  "/rooms": { label: "Room options", body: { rooms: ["Garden double", "Terrace suite"], count: 2 } },
 } as const;
 
 const apiResponses = {
-  healthy: { label: "Healthy", status: "200 OK", error: null },
-  unavailable: { label: "Service unavailable", status: "503 Unavailable", error: { code: "SERVICE_UNAVAILABLE", retryAfter: 30 } },
-  limited: { label: "Rate limit", status: "429 Rate limit", error: { code: "RATE_LIMIT", retryAfter: 60 } },
+  healthy: { label: "Normal service", status: "200 OK", error: null, message: null },
+  unavailable: {
+    label: "Service outage",
+    status: "503 Unavailable",
+    error: { code: "SERVICE_UNAVAILABLE", retryAfter: 30 },
+    message: "The booking service is temporarily unavailable. Guests can try again shortly.",
+  },
+  limited: {
+    label: "Busy service",
+    status: "429 Rate limit",
+    error: { code: "RATE_LIMIT", retryAfter: 60 },
+    message: "The booking service is busy. Guests can try again shortly.",
+  },
 } as const;
 
 type Endpoint = keyof typeof endpoints;
@@ -171,13 +190,17 @@ function JsonResponse({ value }: { value: object }) {
   );
 }
 
-export function DashboardPreview() {
+export function DashboardPreview({ children }: { children: ReactNode }) {
   const [endpoint, setEndpoint] = useState<Endpoint>("/availability");
   const [scenario, setScenario] = useState<Scenario>("healthy");
   const [pending, setPending] = useState(false);
   const [response, setResponse] = useState({ endpoint, scenario });
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const result = apiResponses[response.scenario];
+  const roomData = endpoints[response.endpoint].body;
+  const roomSummary = "availableRooms" in roomData
+    ? `${roomData.availableRooms} rooms available from ${money.format(roomData.from)} per night.`
+    : `Room options include ${roomData.rooms.join(" and ")}.`;
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -193,29 +216,41 @@ export function DashboardPreview() {
   return (
     <>
       <div className="capability-request-fields">
-        <div className="capability-endpoint">
-          <span>GET</span>
-          <select aria-label="Endpoint" value={endpoint} disabled={pending} onChange={event => setEndpoint(event.target.value as Endpoint)}>
-            {Object.keys(endpoints).map(path => <option key={path}>{path}</option>)}
+        <label>
+          Look up
+          <select value={endpoint} disabled={pending} onChange={event => setEndpoint(event.target.value as Endpoint)}>
+            {(Object.keys(endpoints) as Endpoint[]).map(path => (
+              <option value={path} key={path}>{endpoints[path].label}</option>
+            ))}
           </select>
-        </div>
+        </label>
+        <label>
+          Try a scenario
+          <select value={scenario} disabled={pending} onChange={event => setScenario(event.target.value as Scenario)}>
+            {(Object.keys(apiResponses) as Scenario[]).map(key => (
+              <option value={key} key={key}>{apiResponses[key].label}</option>
+            ))}
+          </select>
+        </label>
         <button type="button" className="capability-primary-button" aria-disabled={pending} onClick={runRequest}>
-          {pending ? "Sending…" : "Send request"}
+          {pending ? "Checking…" : "Run check"}
         </button>
       </div>
-      <label className="capability-scenario">
-        Scenario
-        <select value={scenario} disabled={pending} onChange={event => setScenario(event.target.value as Scenario)}>
-          {(Object.keys(apiResponses) as Scenario[]).map(key => <option value={key} key={key}>{apiResponses[key].label}</option>)}
-        </select>
-      </label>
-      <div className="capability-response-heading" role="status">
-        <code>{pending ? endpoint : response.endpoint}</code>
-        <span data-status={pending ? "pending" : result.error ? "error" : "success"}>{pending ? "Waiting for response" : result.status}</span>
-      </div>
-      <div className="capability-response" aria-busy={pending}>
-        {pending ? <p role="status">Sending simulated request…</p> : <JsonResponse value={result.error ?? endpoints[response.endpoint]} />}
-      </div>
+      <p className="capability-result" role="status">
+        {pending ? "Checking sample room data…" : result.message ?? roomSummary}
+      </p>
+      <CapabilityTechnicalView>
+        <div className="capability-response-heading">
+          <code>GET {pending ? endpoint : response.endpoint}</code>
+          <span data-status={pending ? "pending" : result.error ? "error" : "success"}>
+            {pending ? "Waiting for response" : result.status}
+          </span>
+        </div>
+        <div className="capability-response" aria-busy={pending}>
+          {pending ? <p>Sending simulated request…</p> : <JsonResponse value={result.error ?? roomData} />}
+        </div>
+        {children}
+      </CapabilityTechnicalView>
     </>
   );
 }

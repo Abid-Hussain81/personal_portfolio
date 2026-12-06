@@ -10,11 +10,12 @@ import {
   InteriorReveal,
 } from "@/components/layout/InteriorPage";
 import { Button } from "@/components/ui/Button";
+import { CollaborationModels } from "@/components/sections/CollaborationModels";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "About",
-  description: `Meet ${profile.name}, an independent hotel website and booking system developer in ${profile.location}.`,
+  title: "Abid Hussain, Hotel Website & Travel-Tech Developer",
+  description: `Meet ${profile.name}, a hotel website and travel-tech developer in ${profile.location}. Available for direct booking projects and remote white-label agency work.`,
   path: "/about",
 });
 
@@ -22,9 +23,9 @@ export default function AboutPage() {
   return (
     <InteriorPage>
       <InteriorHero
-        title="Hotel websites."
-        accent="Built around your guests."
-        description="I help independent hotels, boutique properties and resorts build websites that make it easy to choose a room and book direct."
+        title="Hotel website & travel-tech development."
+        accent="Built around the guest journey."
+        description="I help hospitality businesses and agency partners build fast hotel websites, connect travel APIs and make it easier for guests to book directly."
       />
 
       <Container className="interior-content">
@@ -39,8 +40,8 @@ export default function AboutPage() {
 
             <InteriorReveal>
               <InteriorPanel tone="peach">
-                <h2>Learning through real work.</h2>
-                <p className="interior-body">{profile.careerStory}</p>
+                <h2>How I work remotely</h2>
+                <p className="interior-body">I work async-first with written updates, focused pull requests and clear handoffs. I use Git reviews and your team’s CI checks to keep changes reviewable. From Lahore, I can arrange overlap with UK, EU and GCC teams and schedule US overlap when a project needs it.</p>
               </InteriorPanel>
             </InteriorReveal>
 
@@ -60,7 +61,7 @@ export default function AboutPage() {
 
             <InteriorReveal>
               <InteriorPanel>
-                <h2>Curiosity, put into practice.</h2>
+                <h2>From booking UI to backend support</h2>
                 <p className="interior-body">{profile.learningJourney}</p>
               </InteriorPanel>
             </InteriorReveal>
@@ -134,14 +135,18 @@ export default function AboutPage() {
             </InteriorReveal>
           </aside>
         </div>
+      </Container>
 
+      <CollaborationModels />
+
+      <Container className="section-end">
         <InteriorReveal>
           <InteriorPanel tone="sage" className="interior-cta">
             <div>
               <h2>Have something in mind?</h2>
-              <p>Let’s talk about your hotel website or how guests book today.</p>
+              <p>Tell me what needs to improve on your hotel website or where your agency needs engineering support.</p>
             </div>
-            <Button href="/contact" className="action-primary">
+            <Button href="/contact#contact-form" className="action-primary">
               Start a conversation <ArrowRight size={18} aria-hidden="true" />
             </Button>
           </InteriorPanel>

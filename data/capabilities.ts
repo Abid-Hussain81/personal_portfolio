@@ -1,9 +1,9 @@
 export const capabilityDemos = [
   {
     id: "booking",
-    title: "Hotel reservation flow",
-    description: "Choose travel dates, find a room and review a sample booking.",
-    preview: "Stay booking",
+    title: "Take reservations on your hotel website",
+    description: "Give guests a direct way to check availability, compare rooms and see their stay total before they book. Try the reservation flow with sample dates and rates.",
+    preview: "Book a stay",
     architecture: {
       flow: [
         { title: "Collect dates", detail: "Validate the date range and keep the selection between steps." },
@@ -15,9 +15,9 @@ export const capabilityDemos = [
   },
   {
     id: "dashboard",
-    title: "Connected booking systems",
-    description: "See how a sample interface handles service data and errors.",
-    preview: "Request console",
+    title: "Show guests which rooms are available",
+    description: "See how a booking integration can show available rooms and rates, or give guests a clear next step when a provider is unavailable.",
+    preview: "Room lookup",
     architecture: {
       flow: [
         { title: "Build the request", detail: "Pair a GET endpoint with a sample response scenario." },

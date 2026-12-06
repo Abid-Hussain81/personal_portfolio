@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { profile } from "@/data/profile";
+import { serviceLandings } from "@/data/service-landings";
 import { blogPosts } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/services",
     "/services/api-integration",
+    ...serviceLandings.map(service => `/services/${service.slug}`),
     "/projects",
     "/skills",
     "/resume",

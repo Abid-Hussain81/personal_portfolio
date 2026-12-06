@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { profile } from "@/data/profile";
 
 export const siteDescription =
-  "Independent hotel website developer helping hotels and resorts build fast websites, improve direct booking flows and connect existing reservation systems.";
+  "Abid Hussain builds hotel websites, direct booking flows and travel API integrations. Available worldwide for hotel projects and white-label agency partnerships.";
 
 export const siteName = "AabiDev";
 export const siteTitleTemplate = `%s | ${siteName}`;

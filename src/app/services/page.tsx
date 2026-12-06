@@ -11,13 +11,22 @@ import {
   InteriorPanel,
 } from "@/components/layout/InteriorPage";
 import { createMetadata } from "@/lib/metadata";
+import { ServiceAuditLink } from "./service-landing-page";
 
 export const metadata: Metadata = createMetadata({
-  title: "Hotel Website & Booking Services",
+  title: "Hotel Web Development & Booking Services",
   description:
-    "Hotel website development, redesign, direct booking, reservation system integrations and ongoing website support for independent properties and resorts.",
+    "Custom hotel web design, direct booking engine integration, and website speed optimization for hotels, resorts, agencies, and travel-tech teams.",
   path: "/services",
 });
+
+const detailLinks: Partial<Record<string, { href: string; label: string }>> = {
+  "web-applications": { href: "/services/hotel-website-design", label: "Explore hotel website design" },
+  "booking-platforms": { href: "/services/booking-engine-integration", label: "Explore booking engine integration" },
+  "api-integrations": { href: "/services/api-integration", label: "Explore travel-tech API integration" },
+  "figma-to-code": { href: "/services/hotel-website-design", label: "Explore hotel website redesign" },
+  "website-performance": { href: "/services/hotel-website-speed-optimization", label: "Explore website speed optimization" },
+};
 
 export default function ServicesPage() {
   const tones = ["sage", "lilac", undefined, "peach", undefined, "sage", "lilac", undefined];
@@ -25,14 +34,15 @@ export default function ServicesPage() {
   return (
     <InteriorPage>
       <InteriorHero
-        title="How I can help"
-        accent="your hotel."
-        description="Build a new hotel website, improve direct booking or get practical support for the site you already run."
+        title="Hotel websites &"
+        accent="direct booking."
+        description="I build custom hotel and resort websites, connect reservation systems, and improve website speed. I also work remotely with digital agencies and travel-tech teams as a white-label development partner."
       />
       <Container className="interior-content">
         <div className="services-detail-grid">
           {services.map((service, index) => {
             const Icon = serviceIconMap[service.icon];
+            const detail = detailLinks[service.id];
             return (
               <InteriorReveal key={service.id} delay={(index % 3) * .07}>
                 <article
@@ -49,9 +59,9 @@ export default function ServicesPage() {
                   </div>
                   <h2>{service.title}</h2>
                   <p>{service.description}</p>
-                  {service.id === "api-integrations" ? (
-                    <Link href="/services/api-integration" className="action-text">
-                      Explore booking integrations <ArrowUpRight size={16} aria-hidden="true" />
+                  {detail ? (
+                    <Link href={detail.href} className="action-text">
+                      {detail.label} <ArrowUpRight size={16} aria-hidden="true" />
                     </Link>
                   ) : (
                     <Link href="/contact" className="action-text" aria-label={"Discuss " + service.title}>
@@ -67,14 +77,12 @@ export default function ServicesPage() {
         <InteriorReveal>
           <InteriorPanel tone="sage" className="interior-cta">
             <div>
-              <h2>Have a hotel project in mind?</h2>
+              <h2>Want a second look at your site?</h2>
               <p>
-                Tell me what you want guests to find or do on your site. We can review your current setup and agree on the next steps.
+                Send me your website and I’ll review how guests find rooms, check availability, and book on mobile.
               </p>
             </div>
-            <Link href="/contact" className="action-primary">
-              Let&apos;s discuss your project <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
+            <ServiceAuditLink />
           </InteriorPanel>
         </InteriorReveal>
       </Container>

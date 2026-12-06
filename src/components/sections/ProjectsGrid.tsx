@@ -6,7 +6,6 @@ import { Container } from "@/components/layout/Container";
 import { ProjectCard } from "@/components/sections/FeaturedProjectsSection";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { cn } from "@/lib/utils";
-import { WorkOverview } from "@/components/sections/WorkOverview";
 
 export function ProjectsGrid() {
   const [active, setActive] = useState<string>("All");
@@ -17,8 +16,6 @@ export function ProjectsGrid() {
       p.categories.includes(active as (typeof p.categories)[number]),
     );
   }, [active]);
-
-  if (projects.length === 0) return <WorkOverview />;
 
   return (
     <>

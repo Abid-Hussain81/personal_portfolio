@@ -98,7 +98,7 @@ export function ContactForm({ className }: ContactFormProps) {
   }
 
   return (
-    <form id="contact-form" data-contact-form data-active={isDirty || loading} onSubmit={handleSubmit(onSubmit)} className={cn("rounded-lg border border-border bg-white p-6  sm:p-8", className)}>
+    <form aria-labelledby="project-heading" data-contact-form data-active={isDirty || loading} onSubmit={handleSubmit(onSubmit)} className={cn("rounded-lg border border-border bg-white p-6  sm:p-8", className)}>
       <Suspense><CompanionSubject resetField={resetField} getFieldState={getFieldState} /></Suspense>
       {deliveryError && <div role="alert" className="mb-6 rounded-lg border border-border bg-secondary p-4 text-sm text-muted-foreground">Your message could not be sent. Please try again or <a className="font-medium text-primary underline underline-offset-4" href={"mailto:" + profile.email}>email me directly</a>. Your draft is still here.</div>}
       <div className="grid gap-5 sm:grid-cols-2">
@@ -121,7 +121,7 @@ export function ContactForm({ className }: ContactFormProps) {
         <label htmlFor="subject" className="mb-2 block text-sm font-medium text-foreground">
           Subject <span className="text-primary">*</span>
         </label>
-        <input id="subject" aria-required="true" aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "subject-error" : undefined} {...register("subject")} placeholder="Website audit or hotel project" className={inputClass + (errors.subject ? " border-red-500" : "")} />
+        <input id="subject" aria-required="true" aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "subject-error" : undefined} {...register("subject")} placeholder="Hotel website or agency partnership" className={inputClass + (errors.subject ? " border-red-500" : "")} />
         {errors.subject && <p id="subject-error" role="alert" className="mt-1 text-sm text-red-600">{errors.subject.message}</p>}
       </div>
       <div className="mt-5">
@@ -135,7 +135,7 @@ export function ContactForm({ className }: ContactFormProps) {
       <input type="text" {...register("_gotcha")} className="hidden" />
       <div className="mt-6">
         <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={loading}>
-          {loading ? "Sending..." : "Discuss Your Hotel Project"}
+          {loading ? "Sending..." : "Send Project Inquiry"}
           <Send className="h-4 w-4" />
         </Button>
       </div>

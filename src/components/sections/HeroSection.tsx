@@ -25,16 +25,16 @@ export function HeroSection() {
           <div className="hero-copy">
             <p className="hero-availability">
               <span className="status-dot" aria-hidden="true" />
-              Available for hotel website projects
+              {profile.availability}
             </p>
             <p className="hero-intro">Hi, I&apos;m {profile.name}.</p>
             <h1 id="hero-heading" className="text-display hero-heading">
               <span>Hotel websites built</span>{" "}
               <span className="hero-heading-accent">for direct bookings.</span>
             </h1>
-            <p className="hero-description">I help hotels and resorts showcase their properties with fast websites that make it easy for guests to book directly.</p>
+            <p className="hero-description">{profile.subheadline}</p>
             <div className="hero-actions">
-              <Link className="action-primary" href="/contact#contact-form">
+              <Link className="action-primary" href="/contact#audit-form">
                 Get a Free Website Audit <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
               <Link className="action-text hero-action-secondary" href="/projects">

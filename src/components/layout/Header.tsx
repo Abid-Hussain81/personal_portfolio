@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { navLinks } from "@/data/profile";
+import { serviceLandings } from "@/data/service-landings";
 import { BrandMark } from "@/components/layout/BrandMark";
 
 export function Header() {
@@ -12,6 +13,7 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const services = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const scroll = () => setScrolled(window.scrollY > 16);
     scroll();
@@ -36,22 +38,56 @@ export function Header() {
     desktop.addEventListener("change", closeOnDesktop);
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
-  const active = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
-  const refreshed = ["/", "/about", "/services", "/resume", "/contact"].includes(pathname);
+  const servicesActive = pathname === "/services" || pathname.startsWith("/services/");
+  const refreshed = servicesActive || ["/", "/about", "/projects", "/resume", "/contact"].includes(pathname);
   return (
     <header className={"site-header" + (refreshed ? " portfolio-header" : "") + (pathname === "/" ? " home-header" : "") + (scrolled ? " is-scrolled" : "")}>
       <div className="container-base site-header-inner">
         <Link href="/" className="brand-symbol" aria-label="Abid Hussain — Home" onClick={() => setIsOpen(false)}><BrandMark /></Link>
         <nav className="hidden items-center gap-7 md:flex lg:gap-9" aria-label="Main navigation">
-          {navLinks.map(link => <Link key={link.href} href={link.href} className="nav-link" aria-current={active(link.href) ? "page" : undefined}>{link.label}</Link>)}
+          {navLinks.map(link => link.href === "/services" ? (
+            <details
+              key={link.href}
+              ref={services}
+              className="services-navigation"
+              onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+              }}
+              onKeyDown={event => {
+                if (event.key !== "Escape" || !event.currentTarget.open) return;
+                event.preventDefault();
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector("summary")?.focus();
+              }}
+            >
+              <summary className="nav-link" data-current={servicesActive}>{link.label} <ChevronDown size={14} aria-hidden="true" /></summary>
+              <ul className="services-navigation-links">
+                <li><Link href={link.href} aria-current={pathname === link.href ? "page" : undefined} onClick={() => services.current?.removeAttribute("open")}>All services</Link></li>
+                {serviceLandings.map(service => {
+                  const href = `/services/${service.slug}`;
+                  return <li key={service.slug}><Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => services.current?.removeAttribute("open")}>{service.shortLabel}</Link></li>;
+                })}
+              </ul>
+            </details>
+          ) : <Link key={link.href} href={link.href} className="nav-link" aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link>)}
         </nav>
         <span className="hidden text-eyebrow text-muted xl:inline-flex">Lahore, PK</span>
         <button ref={toggle} className="mobile-toggle inline-flex md:hidden" aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} aria-controls="mobile-navigation" type="button" onClick={() => setIsOpen(value => !value)}>{isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}</button>
       </div>
-      {isOpen && <nav id="mobile-navigation" className="container-base mobile-nav md:hidden" aria-label="Mobile navigation">
-        {navLinks.map(link => <Link key={link.href} href={link.href} className="nav-link" aria-current={active(link.href) ? "page" : undefined} onClick={() => setIsOpen(false)}>{link.label}</Link>)}
-        <p className="mt-5 border-t border-border pt-5 text-xs text-muted">Based in Lahore. Open to international opportunities.</p>
-      </nav>}
+      <nav id="mobile-navigation" className="container-base mobile-nav md:hidden" aria-label="Mobile navigation" hidden={!isOpen}>
+        {navLinks.map(link => (
+          <div key={link.href}>
+            <Link href={link.href} className="nav-link" aria-current={pathname === link.href ? "page" : undefined} onClick={() => setIsOpen(false)}>{link.label}</Link>
+            {link.href === "/services" && <ul className="mobile-services-links">
+              {serviceLandings.map(service => {
+                const href = `/services/${service.slug}`;
+                return <li key={service.slug}><Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setIsOpen(false)}>{service.shortLabel}</Link></li>;
+              })}
+            </ul>}
+          </div>
+        ))}
+        <p className="mt-5 border-t border-border pt-5 text-xs text-muted">Based in Lahore. Available for remote hotel projects and agency partnerships.</p>
+      </nav>
     </header>
   );
 }

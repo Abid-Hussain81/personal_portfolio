@@ -4,9 +4,9 @@ import { SkillsPageContent } from "@/components/sections/SkillsPageContent";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Skills",
+  title: "Hotel Web Development & Travel API Toolkit",
   description:
-    "Technical toolkit spanning frontend development, REST APIs, PHP, Node.js, databases, authentication and performance.",
+    "Explore the tools Abid Hussain uses for hotel websites and booking platforms, including Next.js, GraphQL, PHP and web performance testing.",
   path: "/skills",
 });
 
@@ -15,7 +15,7 @@ export default function SkillsPage() {
     <>
       <PageHeader
         title="Skills & Expertise"
-        description="The frontend, backend and integration tools I use across web development work."
+        description="The frontend, API and performance tools I use to build hotel websites and support connected booking platforms."
       />
       <SkillsPageContent />
     </>

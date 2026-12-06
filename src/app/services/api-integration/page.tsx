@@ -5,25 +5,32 @@ import { Container } from "@/components/layout/Container";
 import { InteriorHero, InteriorPage, InteriorPanel } from "@/components/layout/InteriorPage";
 import { mindGaugeTravelTechHighlight } from "@/data/resume";
 import { createMetadata } from "@/lib/metadata";
+import { ServiceAuditLink, ServiceStructuredData } from "../service-landing-page";
 
-const description = "Hire Abid Hussain, an API integration developer in Lahore, Pakistan, for REST and GraphQL integrations, travel platforms, and hotel booking workflows.";
-
-export const metadata: Metadata = createMetadata({
-  title: "Freelance API Integration Developer",
-  description,
+const service = {
+  title: "Travel-Tech & Hotel API Integration",
+  description:
+    "Hire a remote API integration developer for REST and GraphQL, TravelgateX implementation support, and hotel availability and booking workflows.",
   path: "/services/api-integration",
-});
+};
+
+export const metadata: Metadata = createMetadata(service);
 
 export default function ApiIntegrationPage() {
   return (
     <InteriorPage>
+      <ServiceStructuredData {...service} />
       <InteriorHero
-        title="API integration developer"
-        description="I connect REST and GraphQL APIs to React and Next.js applications. I’m based in Lahore, Pakistan, and work with remote product teams on integrations, booking workflows, and customer-facing interfaces."
+        title="API integration for"
+        accent="travel-tech."
+        description="I connect REST and GraphQL APIs to React and Next.js apps for hotels, travel platforms, and digital agencies. I work remotely from Lahore, Pakistan, on availability, reservation workflows, and the interfaces guests use to book."
       >
-        <Link className="action-primary mt-6" href="/contact">
-          Discuss your integration <ArrowUpRight size={17} aria-hidden="true" />
-        </Link>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <ServiceAuditLink />
+          <Link className="action-text" href="/contact">
+            Discuss your integration <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
       </InteriorHero>
 
       <Container className="interior-content">
@@ -39,6 +46,9 @@ export default function ApiIntegrationPage() {
             <p className="interior-body">
               Load hotel and room details, show availability, and check that the selected room is still available before checkout. If availability changes, the interface can explain what happened and let the traveler select another option.
             </p>
+            <Link className="action-text mt-3" href="/services/booking-engine-integration">
+              Explore hotel booking engine integration <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </InteriorPanel>
         </div>
 

@@ -58,7 +58,6 @@
   border-radius: .65rem;
   background: var(--card);
 }
-.capability-mode { margin-top: .9rem; }
 .capability-segmented button {
   min-height: 2.75rem;
   padding: .35rem .7rem;
@@ -149,7 +148,7 @@
 .capability-booking-body { min-height: 10.8rem; }
 .capability-date-picker { position: relative; }
 .capability-date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-.capability-date-label, .capability-scenario { font-size: .8125rem; font-weight: 550; min-width: 0; }
+.capability-date-label, .capability-request-fields label { font-size: .8125rem; font-weight: 550; min-width: 0; }
 .capability-date-trigger, .capability-card select {
   width: 100%;
   min-width: 0;
@@ -254,14 +253,38 @@
 .capability-thank-you h5 { font-size: 1rem; font-weight: 650; }
 .capability-thank-you p { color: var(--sage-body); font-size: .8125rem; }
 
-.capability-request-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .45rem; }
-.capability-endpoint { display: flex; align-items: center; gap: .35rem; min-width: 0; }
-.capability-endpoint span, .capability-response-heading code {
-  font: 550 .75rem/1.35 var(--font-geist-mono), monospace;
+.capability-request-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: .6rem;
 }
-.capability-endpoint select { font-family: var(--font-geist-mono), monospace; font-size: .75rem; }
-.capability-scenario { display: flex; align-items: baseline; gap: .5rem; }
-.capability-scenario select { width: auto; max-width: 100%; }
+.capability-request-fields select { display: block; margin-top: .25rem; }
+.capability-result {
+  padding: .65rem .75rem;
+  border: 1px solid var(--sage-edge);
+  border-radius: .55rem;
+  background: var(--card);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.capability-technical { margin-top: auto; border-top: 1px solid var(--sage-edge); }
+.capability-technical summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 2.75rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.capability-technical summary::-webkit-details-marker { display: none; }
+.capability-technical summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.capability-technical summary svg { flex: none; }
+.capability-technical[open] summary svg { transform: rotate(180deg); }
+.capability-technical-content { display: grid; gap: .75rem; padding-bottom: .4rem; }
+.capability-response-heading code { font: 550 .75rem/1.35 var(--font-geist-mono), monospace; }
 .capability-response-heading {
   display: flex;
   flex-wrap: wrap;
@@ -321,7 +344,8 @@
   .capability-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.capability-architecture { justify-content: center; gap: 1rem; }
+.capability-implementation { display: grid; gap: .65rem; }
+.capability-implementation h5 { font-size: .875rem; font-weight: 650; }
 .capability-flow {
   display: grid;
   gap: .75rem;
@@ -355,6 +379,11 @@
     gap: clamp(1.35rem, 3vw, 2.75rem);
   }
   .capability-entry-featured .capability-card-header { align-self: center; padding-inline: clamp(.5rem, 1.5vw, 1.35rem) 0; }
+}
+
+@media (max-width: 479px) {
+  .capability-request-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capability-request-fields button { grid-column: 1 / -1; justify-self: start; }
 }
 
 @media (max-width: 359px) {

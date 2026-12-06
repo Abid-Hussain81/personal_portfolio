@@ -12,9 +12,8 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   ...createMetadata({
-    title: "Testimonials",
-    description:
-      "Professional background and experience of Abid Hussain, frontend-focused full-stack developer.",
+    title: testimonials.length ? "Client Testimonials" : "Professional Background & References",
+    description: "Find Abid Hussain’s professional background and references for hotel website, booking system and travel API work.",
     path: "/testimonials",
   }),
   robots: { index: testimonials.length > 0, follow: true },
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function TestimonialsPage() {
   if (testimonials.length === 0) {
-    return <><PageHeader title="Professional Background" description="Explore my experience and connect with me about a role or project." /><Container className="section-pad"><p className="max-w-2xl text-muted-foreground">For my professional background, visit my LinkedIn profile or review my experience and education.</p><div className="mt-6 flex flex-wrap gap-6"><a className="font-semibold text-primary" href={profile.linkedin} target="_blank" rel="noopener noreferrer">View LinkedIn profile</a><Link className="font-semibold text-primary" href="/resume">View resume</Link></div></Container></>;
+    return <><PageHeader title="Professional Background" description="Explore my experience with hotel booking workflows, frontend development and remote collaboration." /><Container className="section-pad"><p className="max-w-2xl text-muted-foreground">Visit my LinkedIn profile or read the case studies to see where I’ve contributed to hospitality projects.</p><div className="mt-6 flex flex-wrap gap-6"><a className="font-semibold text-primary" href={profile.linkedin} target="_blank" rel="noopener noreferrer">View LinkedIn profile</a><Link className="font-semibold text-primary" href="/projects">View case studies</Link></div></Container></>;
   }
   return (
     <>
