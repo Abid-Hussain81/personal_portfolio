@@ -122,6 +122,15 @@ export default async function BlogPostPage({ params }: Props) {
             </section>
           ))}
         </div>
+        <aside aria-labelledby="article-audit-heading" className="mt-10 rounded-2xl border border-[var(--sage-edge)] bg-[var(--sage-surface)] p-5 sm:p-7">
+          <h2 id="article-audit-heading" className="text-xl font-semibold tracking-tight text-[var(--sage-ink)]">
+            How easy is it to book on your hotel website?
+          </h2>
+          <p className="mt-2 text-body">
+            Share your website and I’ll email you feedback on mobile usability, page speed, and the steps guests take to book.
+          </p>
+          <Link href="/contact#audit-form" className="action-primary mt-4">Get a free website audit</Link>
+        </aside>
         <footer className="mt-10 border-t border-border pt-5">
           <Link href="/blog" className="font-semibold text-[var(--sage-ink)] underline underline-offset-4">All hotel booking articles</Link>
         </footer>

@@ -109,6 +109,7 @@ export function RoomResults({ query, loadRooms, editDates, selectRoom }) {
       links: [
         { label: "Try the portfolio’s sample direct booking flow", href: "/#capabilities" },
         { label: "Recheck a room’s price and availability before checkout", href: "/blog/hotel-booking-price-recheck" },
+        { label: "Get help integrating a hotel availability API", href: "/services/api-integration" },
       ],
     },
   ],

@@ -27,18 +27,20 @@ Write in Markdown while drafting. Repository-backed Markdown or MDX was discusse
 
 ## Niche and editorial plan
 
-**React and Next.js for booking platforms and API-driven apps.** Hotel booking is the starting specialty. Expand into API and UI patterns that also apply to appointment apps and dashboards. Cover AI when it supports a concrete workflow Abid has tried. Prefer tutorials with firsthand examples, tested code, and a clear troubleshooting section. Link to relevant work when it helps readers.
+**Direct booking websites for independent hotels and the agencies that serve them.** The main editorial goal is qualified inquiries for website design, booking integration, and mobile performance. Lead with the decision an owner or manager needs to make, use plain language, and give them a test or checklist they can use. Use technical guides selectively to show implementation experience to agency and travel-tech teams. Link each guide to the relevant service and give visitors a direct path to the free website audit.
+
+December 6, 2026 audience update. The buyer-focused blog description, article audit links, and React article’s integration-service link are local changes. The mobile booking checklist is a draft.
 
 ### Weekly routine
 
-With 8 to 15 hours available, use a 10-hour week as the baseline. Spend about six hours writing and testing one substantial tutorial, two hours on metadata, image optimization, internal links, and Search Console, and two hours sharing the work. Add a second short, verified post when time and material allow. Let the problem determine article length.
+With 8 to 15 hours available, use a 10-hour week as the baseline. Spend about six hours writing and checking one substantial guide, two hours on metadata, image optimization, internal links, and Search Console, and two hours sharing the work. Let the reader’s problem determine article length.
 
 ### First topics
 
-1. Handling loading, empty, and error states in a React hotel booking UI.
-2. Disabling unavailable dates in a React booking calendar.
-3. Handling a price change before booking confirmation.
-4. Building a hotel availability search from a REST API in Next.js.
+1. Mobile direct booking checklist for hotel owners. [Unpublished draft](drafts/hotel-direct-booking-mobile-checklist.md)
+2. What to ask a hotel booking engine provider before signing a contract.
+3. How to compare the cost of direct bookings and OTA bookings using your own fees.
+4. How to tell whether slow room pages or the booking engine are delaying mobile guests.
 
 Secondary formats include fixes for exact errors, migrations with tested before-and-after examples, and tool comparisons for a specific use case. Use actual evidence for benchmarks and describe the setup. Validate wording and search demand with Keyword Planner where available, then use Search Console impressions and queries to guide follow-ups. Keyword Planner's competition metric measures advertisers.
 
@@ -70,7 +72,7 @@ The proposed **5:00–9:00 PM PKT** window is **12:00–4:00 PM UTC**. It is **7
 ### First six weeks
 
 - **Week 1.** Draft and publish the first tutorial. Reuse the existing domain, robots file, sitemap, and Search Console setup. Verify the blog navigation, canonical URL, and sitemap entries at launch.
-- **Weeks 2–4.** Build the booking cluster with a few connected tutorials. Link them together and distribute each where it fits.
+- **Weeks 2–4.** Build the buyer-focused booking cluster. Link it to the relevant services and audit form. Use the React tutorial and rate-recheck guide as supporting material for readers who need implementation details.
 - **Weeks 5–6.** Review indexing, impressions, and clicks. Fix broken links and follow the topics showing interest. Use six weeks as a review point. Indexing timelines vary, and Google publishes no 12–15 indexed article threshold for AdSense.
 
 ## First launch
