@@ -3,9 +3,10 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Send, CheckCircle } from "lucide-react";
+import { Send } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Button } from "@/components/ui/Button";
+import { SubmissionSuccessDialog } from "@/components/ui/SubmissionSuccessDialog";
 import { cn } from "@/lib/utils";
 import { useForm, type UseFormGetFieldState, type UseFormResetField } from "react-hook-form";
 import { z } from "zod";
@@ -52,6 +53,7 @@ export function ContactForm({ className }: ContactFormProps) {
     handleSubmit,
     reset,
     resetField,
+    setFocus,
     getFieldState,
     formState: { errors, isDirty },
   } = useForm<FormData>({
@@ -79,23 +81,6 @@ export function ContactForm({ className }: ContactFormProps) {
       setLoading(false);
     }
   };
-
-  if (submitted) {
-    return (
-      <div className={cn("flex flex-col items-center justify-center rounded-lg border border-border bg-white p-10 text-center ", className)}>
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-50 border border-green-200">
-          <CheckCircle className="h-8 w-8 text-green-600" />
-        </div>
-        <h3 className="mt-5 text-xl font-semibold text-foreground">Message Sent!</h3>
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-          Thank you for reaching out. I&apos;ll reply using the contact details you provided.
-        </p>
-        <Button variant="outline" className="mt-6" onClick={() => setSubmitted(false)}>
-          Send Another Message
-        </Button>
-      </div>
-    );
-  }
 
   return (
     <form aria-labelledby="project-heading" data-contact-form data-active={isDirty || loading} onSubmit={handleSubmit(onSubmit)} className={cn("rounded-lg border border-border bg-white p-6  sm:p-8", className)}>
@@ -139,6 +124,16 @@ export function ContactForm({ className }: ContactFormProps) {
           <Send className="h-4 w-4" />
         </Button>
       </div>
+      {submitted && (
+        <SubmissionSuccessDialog
+          title="Message sent"
+          description="Thanks for reaching out. I’ll reply by email."
+          onClose={() => {
+            setSubmitted(false);
+            setFocus("name");
+          }}
+        />
+      )}
     </form>
   );
 }
