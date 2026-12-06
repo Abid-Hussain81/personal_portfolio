@@ -13,7 +13,6 @@ export type BlogPost = {
   id: string;
   slug: string;
   title: string;
-  seoTitle?: string;
   excerpt: string;
   content?: string;
   sections?: {
@@ -23,8 +22,10 @@ export type BlogPost = {
     code?: string;
     links?: { label: string; href: string }[];
   }[];
+  faqs?: { question: string; answer: string }[];
   category: BlogCategory;
   date: string;
+  updatedAt?: string;
   readTime: string;
   featured: boolean;
   image: string;

@@ -24,7 +24,7 @@ function getArticle(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getArticle((await params).slug);
   const metadata = createMetadata({
-    title: post.seoTitle ?? post.title,
+    title: post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     image: post.image,
@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...metadata.openGraph,
       type: "article",
       publishedTime: post.date,
+      modifiedTime: post.updatedAt,
       authors: [authorUrl],
       section: post.category,
       images: [image],
@@ -68,6 +69,7 @@ export default async function BlogPostPage({ params }: Props) {
         description: post.excerpt,
         image: new URL(post.image, home).href,
         datePublished: post.date,
+        dateModified: post.updatedAt,
         articleSection: post.category,
         inLanguage: "en",
         author: { "@type": "Person", "@id": `${home}#abid-hussain`, name: post.author, url: new URL("/about", home).href },
@@ -121,6 +123,19 @@ export default async function BlogPostPage({ params }: Props) {
               {section.links && <ul>{section.links.map(link => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>}
             </section>
           ))}
+          {post.faqs?.length ? (
+            <section aria-labelledby="article-faq-heading">
+              <h2 id="article-faq-heading">Frequently asked questions</h2>
+              <div className="mt-4 space-y-5">
+                {post.faqs.map(({ question, answer }) => (
+                  <div key={question}>
+                    <h3 className="text-h3 text-foreground">{question}</h3>
+                    <p className="mt-2">{answer}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
         </div>
         <aside aria-labelledby="article-audit-heading" className="mt-10 rounded-2xl border border-[var(--sage-edge)] bg-[var(--sage-surface)] p-5 sm:p-7">
           <h2 id="article-audit-heading" className="text-xl font-semibold tracking-tight text-[var(--sage-ink)]">

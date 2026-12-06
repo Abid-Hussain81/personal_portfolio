@@ -29,7 +29,9 @@ Write in Markdown while drafting. Repository-backed Markdown or MDX was discusse
 
 **Direct booking websites for independent hotels and the agencies that serve them.** The main editorial goal is qualified inquiries for website design, booking integration, and mobile performance. Lead with the decision an owner or manager needs to make, use plain language, and give them a test or checklist they can use. Use technical guides selectively to show implementation experience to agency and travel-tech teams. Link each guide to the relevant service and give visitors a direct path to the free website audit.
 
-December 6, 2026 audience update. The buyer-focused blog description, article audit links, and React article’s integration-service link are local changes. The mobile booking checklist is a draft.
+December 6, 2026 audience update. The buyer-focused blog headline and both article audit links were verified on the live site. The mobile booking checklist is a draft. [Buyer keyword research](LAUNCH-RESEARCH.md#buyer-keyword-research-after-the-audience-update)
+
+December 6, 2026 article update. Local changes use one title for each article’s heading and metadata, add short reader FAQs, and update article modification dates in the sitemap. After deployment, use URL Inspection to check whether Google has indexed each canonical and request a recrawl if needed. [URL Inspection guide](https://support.google.com/webmasters/answer/9012289)
 
 ### Weekly routine
 

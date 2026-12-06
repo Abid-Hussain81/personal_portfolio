@@ -28,6 +28,21 @@ The sample used English-language public web searches. Observed results establish
 - `/blog/hotel-booking-price-recheck` serves integration teams, agency leads and hotel teams testing a supplier connection. A natural next step is the project example or the booking integration service.
 - `/services/hotel-website-design` and `/services/booking-engine-integration` serve buyers comparing providers. Keep tutorial titles focused on the task a visitor can complete. [Design service](https://www.aabidev.site/services/hotel-website-design) · [Integration service](https://www.aabidev.site/services/booking-engine-integration)
 
+## Buyer keyword research after the audience update
+
+On December 6, 2026, the updated blog title was live and both articles linked directly to the audit form. The listing and both articles returned HTTP 200 with self-canonicals and indexable robots metadata. Both articles contained `BlogPosting` markup. The sitemap contained all three URLs and the robots file allowed crawling. [Live blog](https://www.aabidev.site/blog) · [Sitemap](https://www.aabidev.site/sitemap.xml) · [Robots](https://www.aabidev.site/robots.txt)
+
+The next articles should help independent hotel owners and agencies make decisions about their own booking websites. The phrases below are candidate topics. Public results and hospitality guides provide evidence of intent. Monthly searches, ranking difficulty and AabiDev's private query data remain unverified.
+
+| Candidate search phrase | What the reader needs | Page and next step |
+| --- | --- | --- |
+| **hotel direct booking checklist** | Check where guests get stuck on an existing website. Hospitality vendors and agencies publish listings of checks for this task. AabiDev can give a short walkthrough from room page to confirmation that readers can run on their own phone. | Publish the mobile booking checklist first. Link to booking integration and the free audit. [Lighthouse checklist](https://www.mylighthouse.com/resources/blog/direct-booking-checklist-for-independent-hoteliers) · [GoDirects checklist](https://www.godirects.com/hotel-website-checklist-direct-bookings/) |
+| **how to choose a hotel booking engine** | Evaluate a provider before signing or switching. Give buyers a demo script covering dates, inventory, payment, cancellation and confirmation. | Write a provider evaluation guide and link to the integration service. [Booking engine selection guide](https://bookedupmedia.com/how-to-choose-a-booking-engine) |
+| **how to test hotel website speed on mobile** | Pinpoint whether a slow experience begins on the room page or in the booking engine. | Write a test using the same phone, connection and booking steps for both pages. Link to the existing speed optimization service. [PageSpeed Insights](https://pagespeed.web.dev/) |
+| **direct booking vs OTA cost for hotels** | Compare the cost of a reservation through the hotel's website with one through an online travel agency. | Follow up with a worked example using the hotel's own commission, booking software, payment and marketing costs. Use sample inputs when figures cannot be shared. [Lighthouse direct booking checklist](https://www.mylighthouse.com/resources/blog/direct-booking-checklist-for-independent-hoteliers) |
+
+Keep **hotel website design**, **hotel booking engine integration**, and **hotel website speed optimization** with the service pages where readers can review the offer. Use the guides to answer a specific question and link to the relevant paid service and audit. The checklist draft already covers the first topic. [Draft](drafts/hotel-direct-booking-mobile-checklist.md)
+
 ## Discovery, indexing and measurement
 
 1. At launch, fetch the deployed listing and both article URLs. Check the HTTP status, index directive, visible H1, self-canonical, article text and crawlable links. Verify each article's author and displayed date against its BlogPosting data. Test the public article URLs with Google's Rich Results Test. [Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article) · [Rich Results Test](https://search.google.com/test/rich-results)

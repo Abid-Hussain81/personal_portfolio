@@ -3,12 +3,12 @@ import type { BlogPost } from "@/data/blog";
 export const reactHotelAvailabilitySearch: BlogPost = {
   id: "react-hotel-availability-search",
   slug: "react-hotel-availability-search",
-  title: "How to handle hotel availability search states in React",
-  seoTitle: "React hotel search loading, empty and error states",
+  title: "React hotel availability search states and retries",
   excerpt: "Build a React room search that distinguishes loading, sold-out and failed requests, retries the same stay, and ignores results for old dates.",
-  content: "A guest changes a two-night stay to three nights. The three-night search finishes first and finds no rooms. A moment later, the slower two-night search returns a double room. If that room appears beside the new dates, the guest can select a rate for the wrong stay. Here’s how to keep each result attached to the search that produced it.",
+  content: "A guest changes a two-night stay to three nights. The three-night search finishes first and finds no rooms. A moment later, the slower two-night search returns a double room. That’s a race condition. If React displays the stale response beside the new dates, the guest can select a rate for the wrong stay. Here’s how to keep each result attached to the search that produced it.",
   category: "Tutorial",
   date: "2026-12-06T14:46:00+05:00",
+  updatedAt: "2026-12-06T23:34:00+05:00",
   readTime: "5 min read",
   featured: true,
   image: "/blog/covers/react-hotel-availability-search.png",
@@ -111,6 +111,16 @@ export function RoomResults({ query, loadRooms, editDates, selectRoom }) {
         { label: "Recheck a room’s price and availability before checkout", href: "/blog/hotel-booking-price-recheck" },
         { label: "Get help integrating a hotel availability API", href: "/services/api-integration" },
       ],
+    },
+  ],
+  faqs: [
+    {
+      question: "How do you cancel stale API requests in React?",
+      answer: "Pass an AbortController signal to fetch and call abort in the Effect’s cleanup. Check the signal again before updating state, especially if your loader can finish after cancellation.",
+    },
+    {
+      question: "Should a failed availability request show an empty room list?",
+      answer: "Show a retry action and keep the dates and guests. Show an empty room list only after a successful check returns no offers. That’s when editing the dates or occupancy can help.",
     },
   ],
 };

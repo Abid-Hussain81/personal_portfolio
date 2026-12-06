@@ -3,12 +3,12 @@ import type { BlogPost } from "@/data/blog";
 export const hotelBookingPriceRecheck: BlogPost = {
   id: "hotel-booking-price-recheck",
   slug: "hotel-booking-price-recheck",
-  title: "How to recheck hotel room rates before checkout",
-  seoTitle: "Hotel booking price and availability checks before checkout",
+  title: "How to recheck hotel room rates and availability before checkout",
   excerpt: "See what a hotel booking engine should show when a room price changes, an offer sells out or the supplier cannot confirm availability before checkout.",
-  content: "A guest selects a two-night stay for €240 and reaches a checkout showing €252. What changed? Is €252 for the same room and cancellation terms? Can they still choose another rate? A good hotel booking flow answers those questions before asking the guest to pay.",
+  content: "A guest selects a two-night stay for €240 and reaches a checkout showing €252. To the guest, that’s a price discrepancy at checkout. Is €252 for the same room and cancellation terms? Can they still choose another rate? A good hotel booking flow answers those questions before asking the guest to pay.",
   category: "Development",
   date: "2026-12-06T14:46:00+05:00",
+  updatedAt: "2026-12-06T23:34:00+05:00",
   readTime: "4 min read",
   featured: false,
   image: "/blog/covers/hotel-booking-price-recheck.png",
@@ -61,11 +61,22 @@ export const hotelBookingPriceRecheck: BlogPost = {
       paragraphs: [
         "Use a sandbox or synthetic inventory. Open a refundable rate, leave the review screen open, and ask the developer to replace the test quote with a higher price. Continue as a guest. You should be able to point to both totals, identify exactly what changed, and return to the room choices with your stay intact. The developer can verify that declining the new price sent no booking request.",
         "Repeat with the same price and a different cancellation deadline, then with an unavailable room. Finally, simulate a lost response after booking submission and check that refreshing the page offers a status update. It’s a small set of tests that covers what a room card, a checkout total and a green confirmation screen each promise the guest.",
+        "To investigate booking drop-off, compare how many guests complete checkout after a rate change with how many complete it after an unchanged quote. Track unavailable rooms and supplier errors separately so you can tell which step to inspect.",
       ],
       links: [
         { label: "See my hotel booking engine integration service", href: "/services/booking-engine-integration" },
         { label: "Handle loading, empty and failed room searches in React", href: "/blog/react-hotel-availability-search" },
       ],
+    },
+  ],
+  faqs: [
+    {
+      question: "Why do hotel room prices change at checkout?",
+      answer: "A supplier can update its rate after search. A difference can also come from comparing a nightly rate with the full stay or adding taxes and mandatory charges. Check the same stay, currency, and included charges before deciding what changed.",
+    },
+    {
+      question: "Is rate parity the same as a price change at checkout?",
+      answer: "Rate parity compares like-for-like rates across sales channels, such as a hotel website and an online travel agency. A checkout price change compares two steps in the same booking. Check room type, dates, taxes, and cancellation terms in either comparison.",
     },
   ],
 };
