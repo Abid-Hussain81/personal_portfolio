@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -93,6 +94,7 @@ export default function RootLayout({
           <Footer />
           {showCompanion && <CompanionLoader whatsapp={profile.whatsappUrl} />}
         </ThemeProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
