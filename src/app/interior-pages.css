@@ -47,13 +47,6 @@
 .about-timeline-item h3 { margin-top: .35rem; font-size: 1.125rem; font-weight: 500; }
 .about-timeline-item p:last-child { margin-top: .6rem; font-size: 1rem; line-height: 1.8; color: var(--muted-foreground); }
 /* Expertise: full service detail retains every homepage anchor. */
-.services-detail-grid { display: grid; gap: 1.25rem; }
-.service-detail-card { display: flex; flex-direction: column; height: 100%; min-height: 21rem; scroll-margin-top: 7rem; }
-.service-detail-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.service-detail-card h2 { margin-top: 1.5rem; font-size: 1.375rem; font-weight: 500; line-height: 1.35; }
-.service-detail-card p { flex: 1; margin-top: .85rem; font-size: 1rem; line-height: 1.8; color: var(--muted-foreground); }
-.service-detail-card .action-text { margin-top: 1.5rem; }
-.service-detail-index { font-family: var(--font-geist-mono), monospace; font-size: .8125rem; color: #536044; }
 /* Experience: identity bar and readable document cards. */
 .interior-page .resume-identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 2rem; border: 1px solid var(--sage-edge); border-radius: 1.25rem; background: var(--sage-surface); color: var(--sage-ink); }
 .interior-page .resume-identity .text-lead { color: var(--sage-body); }
@@ -78,8 +71,8 @@
 .interior-page .interior-contact-form input:not([type=hidden]), .interior-page .interior-contact-form textarea { min-height: 3rem; border-radius: .65rem; background: #f7f7f1; font-size: 1rem; transition: border-color .2s, box-shadow .2s; }
 .interior-page .interior-contact-form input:focus, .interior-page .interior-contact-form textarea:focus { border-color: #34655b; box-shadow: 0 0 0 3px #34655b14; }
 .interior-page .interior-contact-form button[type=submit] { border-radius: .65rem; min-height: 3.25rem; }
-@media (min-width: 640px) { .about-stats { gap: 1.25rem; } .services-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .interior-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; } .services-detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .interior-page .interior-cta { grid-template-columns: 1fr auto; } .contact-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem; } }
+@media (min-width: 640px) { .about-stats { gap: 1.25rem; } }
+@media (min-width: 1024px) { .interior-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; } .interior-page .interior-cta { grid-template-columns: 1fr auto; } .contact-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem; } }
 @media (max-width: 639px) { .interior-description { font-size: 1.0625rem; } .interior-page .resume-identity { padding: 1.5rem; } .interior-body { font-size: 1rem; } }
 @media (prefers-reduced-motion: no-preference) { .interior-page .reveal-pending { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .interior-page [data-reveal] { opacity: 1 !important; transform: none !important; } }

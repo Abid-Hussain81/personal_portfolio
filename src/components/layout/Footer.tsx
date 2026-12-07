@@ -2,30 +2,65 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { serviceNavigationLinks } from "@/data/service-landings";
+import { siteName } from "@/lib/metadata";
+import { BrandMark } from "./BrandMark";
+import { Container } from "./Container";
+import "./footer.css";
+
+const exploreLinks = [
+  { href: "/about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/resume", label: "Experience" },
+  { href: "/blog", label: "Blog" },
+] as const;
 
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="container-base">
-        <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-start">
-          <div>
-            <p className="text-lg font-semibold sm:text-xl">{profile.name}</p>
-            <p className="mt-1 text-base text-muted">{profile.tagline}</p>
+      <Container>
+        <div className="footer-main">
+          <div className="footer-intro">
+            <Link className="footer-brand" href="/" aria-label={`${siteName} home`}>
+              <span className="footer-brand-mark"><BrandMark /></span>
+              {siteName}
+            </Link>
+            <p className="footer-role">{profile.specialization} specializing in TravelTech.</p>
+            <p className="footer-location">{profile.location} · Remote worldwide</p>
+            <div className="footer-contact">
+              <Link className="footer-project-link" href="/contact#contact-form">
+                Discuss a project <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+              <a className="footer-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+            </div>
           </div>
-          <nav aria-label="Web development services" className="shrink-0 text-sm text-muted-foreground">
-            <Link href="/services" className="font-semibold text-foreground hover:text-primary">Services</Link>
-            <ul className="mt-2 grid gap-1.5">
-              {serviceNavigationLinks.map(({ href, label }) => <li key={href}><Link className="hover:text-primary hover:underline" href={href}>{label}</Link></li>)}
+
+          <nav aria-label="Footer navigation">
+            <p className="footer-label">Explore</p>
+            <ul className="footer-links">
+              {exploreLinks.map(({ href, label }) => (
+                <li key={href}><Link href={href}>{label}</Link></li>
+              ))}
             </ul>
           </nav>
-          <nav className="flex flex-wrap items-center gap-6 text-base text-muted-foreground" aria-label="Footer navigation">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-primary">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-primary">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
-            <Link href="/contact" className="hover:text-primary">Contact</Link>
+          <nav aria-label="Web development services">
+            <Link className="footer-label footer-services-link" href="/services">
+              Services <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+            <ul className="footer-links">
+              {serviceNavigationLinks.map(({ href, label }) => (
+                <li key={href}><Link href={href}>{label}</Link></li>
+              ))}
+            </ul>
           </nav>
         </div>
-        <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-sm text-muted"><p>&copy; {new Date().getFullYear()} Abid Hussain</p><p>{profile.location} · Remote work and agency partnerships worldwide</p></div>
-      </div>
+        <div className="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} {profile.name}</p>
+          <div className="footer-socials">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </Container>
     </footer>
   );
 }

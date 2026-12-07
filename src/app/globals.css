@@ -131,7 +131,6 @@ button { cursor: pointer; }
 .toolkit-label { font-size: .85rem; font-weight: 600; }
 .toolkit-items { margin-top: .85rem; color: var(--muted); font-size: .8rem; line-height: 1.9; }
 .contact-panel { display: grid; gap: 2rem; padding: 2.2rem; border-radius: 1rem; background: var(--sage-surface); color: var(--sage-ink); }
-.site-footer { padding-block: var(--section-py-sm); border-top: 1px solid var(--border); }
 .page-header { padding-block: var(--page-top) var(--section-py-sm); border-bottom: 1px solid var(--border); }
 .page-header p { margin-top: 1.25rem; max-width: 40rem; }
 .card-hover:hover { border-color: var(--primary); }
