@@ -15,7 +15,7 @@ import "./services-overview.css";
 export const metadata: Metadata = createMetadata({
   title: "Web Development, WordPress & TravelTech Services",
   description:
-    "API and supplier integrations, custom web development, and WordPress and Elementor support for businesses, agencies, and TravelTech teams.",
+    "API, supplier, and payment gateway integrations, custom web development, and WordPress and Elementor support for businesses, agencies, and TravelTech teams.",
   path: "/services",
 });
 

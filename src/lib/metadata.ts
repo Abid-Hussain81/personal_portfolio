@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { profile } from "@/data/profile";
 
 export const siteDescription =
-  "Abid Hussain builds websites and web apps for businesses and agencies. Services include WordPress maintenance, multilingual sites, and TravelTech integrations.";
+  "I help businesses and agencies integrate APIs and payment gateways, build custom websites and apps, and develop and maintain WordPress sites. For travel teams, I connect hotel suppliers and build direct booking flows with live room availability checks.";
 
 export const siteName = "AabiDev";
 export const siteTitleTemplate = `%s | ${siteName}`;
-export const homepageTitle = `Full-Stack Web Developer & TravelTech Specialist | ${siteName}`;
+export const homepageTitle = `Full-Stack Web Development & TravelTech | ${siteName}`;
 
 type PageMetadataOptions = {
   title?: string;

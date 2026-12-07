@@ -125,7 +125,7 @@ export function ExpertiseGrid() {
           <div className="expertise-feature-copy">
             <span className="expertise-badge">Connected systems</span>
             <h3>API &amp; supplier integrations</h3>
-            <p>Connect your website or app to business tools, travel suppliers, and booking services through REST or GraphQL.</p>
+            <p>Connect your website or app to business tools, travel suppliers, booking services, and payment gateways.</p>
           </div>
           <ApiVisual reducedMotion={reduceMotion} />
           <ArrowRight className="expertise-arrow" size={15} aria-hidden="true" />

@@ -10,7 +10,7 @@ import { ServiceStructuredData } from "../service-landing-page";
 const service = {
   title: "API & Supplier Integration Services",
   description:
-    "Connect REST and GraphQL APIs, travel suppliers, and booking providers to your website or web app. Get integration support for React and Next.js.",
+    "Connect REST and GraphQL APIs, travel suppliers, and payment gateways like Stripe and Payzone to your website or web app.",
   path: "/services/api-integration",
 };
 
@@ -63,6 +63,18 @@ export default function ApiIntegrationPage() {
                 </Link>
               </li>
             </ul>
+          </InteriorPanel>
+        </div>
+
+        <div id="payment-gateway-integration" className="mt-6 scroll-mt-28">
+          <InteriorPanel>
+            <h2>Online payment gateway integration</h2>
+            <p className="interior-body">
+              I integrate Stripe, Payzone, and other payment gateways for online purchases and bookings. I verify payment status on the server and give customers a clear next step when a payment is declined or interrupted.
+            </p>
+            <p className="interior-body">
+              I use idempotency to prevent duplicate charges when a payment request is retried. Where the provider supports webhooks, I use them to keep the order or booking status in sync with the payment.
+            </p>
           </InteriorPanel>
         </div>
 

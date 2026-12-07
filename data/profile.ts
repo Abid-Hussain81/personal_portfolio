@@ -5,7 +5,7 @@ export const profile = {
   location: "Lahore, Pakistan",
   tagline: "Web development, WordPress maintenance, and TravelTech.",
   availability: "Available for remote projects and agency partnerships",
-  subheadline: "I build and maintain WordPress sites and React applications for businesses and agencies. I specialize in TravelTech, including hotel booking flows and travel API integrations.",
+  subheadline: "I connect supplier APIs and payment gateways and build custom websites and apps for businesses and agencies. I specialize in TravelTech, from hotel search to direct booking. I also build and maintain WordPress sites.",
   about: "I’m Abid Hussain, a full-stack web developer based in Lahore, Pakistan. I build production interfaces and help teams maintain existing websites, including WordPress and Elementor. TravelTech is my specialty. On a travel platform, I used GraphQL to fetch hotel details and check room availability before checkout, and collaborated on the TravelgateX integration.",
   email: "dev.abidhussain@gmail.com",
   linkedin: "https://www.linkedin.com/in/abid-hussain-6853043a1/",

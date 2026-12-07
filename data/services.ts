@@ -12,7 +12,7 @@ export const services: Service[] = [
   {
     id: "api-integrations",
     title: "API & Supplier Integrations",
-    description: "Connect your website or app to third-party APIs, booking providers, and travel suppliers using REST or GraphQL. I map responses into usable data and handle loading, empty results, and errors.",
+    description: "Connect your website or app to third-party APIs, booking providers, travel suppliers, and payment gateways like Stripe and Payzone.",
     icon: "layers",
     group: "web-development",
     featured: true,
