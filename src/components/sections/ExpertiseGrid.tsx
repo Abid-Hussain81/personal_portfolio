@@ -1,13 +1,13 @@
 "use client";
 
 import { motion, useInView, useReducedMotion, type Transition, type Variants } from "framer-motion";
-import { AppWindow, ArrowRight, CalendarDays, Code, Database, Globe, Rocket, Wrench } from "lucide-react";
+import { AppWindow, ArrowRight, Code, Globe, Layers, Rocket, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 const compactCards = [
-  { id: "wordpress-maintenance", Icon: Wrench, title: "WordPress & Elementor", summary: "Build or fix pages and check that theme and plugin updates work.", chips: ["WordPress", "Elementor"] },
+  { id: "wordpress-maintenance", Icon: Wrench, title: "WordPress development & maintenance", summary: "Build or update Elementor pages, maintain themes and plugins, and troubleshoot issues.", chips: ["WordPress", "Elementor"] },
   { id: "multilingual-websites", Icon: Globe, title: "Multilingual websites", summary: "Give visitors a language choice and your team an easy way to edit each version.", chips: ["Language switcher", "Content editing"] },
   { id: "deployment-support", Icon: Rocket, title: "Website deployment", summary: "Review changes on a preview and release them through GitHub and Vercel.", chips: ["GitHub", "Vercel"] },
 ] as const;
@@ -22,15 +22,15 @@ const slotFan: Variants = {
   lift: (index: number) => ({ x: index * 23, y: -index * 16, z: -index * 27, rotateZ: -index * 9, transition: spring }),
 };
 
-function BookingVisual() {
+function DevelopmentVisual() {
   return (
-    <div className="expertise-booking" aria-hidden="true">
-      <div className="expertise-booking-deck">
+    <div className="expertise-development" aria-hidden="true">
+      <div className="expertise-development-deck">
         {[2, 1, 0].map((layer) => (
           <motion.div key={layer} className="expertise-slot" data-layer={layer} custom={layer} variants={slotFan}>
             {layer === 0 && <>
-              <div className="expertise-slot-title"><CalendarDays size={13} /> Check availability</div>
-              <div className="expertise-slot-times"><span>09:00</span><span>11:30</span><span>14:00</span></div>
+              <div className="expertise-slot-title"><AppWindow size={13} /> Web development</div>
+              <div className="expertise-slot-tags"><span>Websites</span><span>Web apps</span></div>
             </>}
           </motion.div>
         ))}
@@ -47,7 +47,7 @@ function ApiVisual({ reducedMotion }: { reducedMotion: boolean | null }) {
       <div className="expertise-api-rail"><span /></div>
       <span><AppWindow size={11} />Frontend</span>
       <span><Code size={11} />API</span>
-      <span><Database size={11} />Database</span>
+      <span><Layers size={11} />Supplier</span>
     </div>
   );
 }
@@ -120,30 +120,30 @@ export function ExpertiseGrid() {
 
   return (
     <div className="expertise-grid" ref={grid}>
-      <ScrollReveal className="expertise-card-entry expertise-entry-booking" distance={16}>
-        <motion.article className="expertise-card expertise-card-booking" initial="rest" animate="rest" whileHover={hover}>
-          <div className="expertise-feature-copy">
-            <span className="expertise-badge">Direct booking</span>
-            <h3>Hotel websites &amp; direct bookings</h3>
-            <p>Showcase your rooms and make it easy to reserve a stay.</p>
-          </div>
-          <BookingVisual />
-          <div className="expertise-feature-links">
-            <Link href="/services/hotel-website-design">Hotel website design <ArrowRight size={11} aria-hidden="true" /></Link>
-            <Link href="/services/booking-engine-integration">Direct booking <ArrowRight size={11} aria-hidden="true" /></Link>
-          </div>
-        </motion.article>
-      </ScrollReveal>
-      <ScrollReveal className="expertise-card-entry expertise-entry-api" distance={16} delay={.07}>
+      <ScrollReveal className="expertise-card-entry expertise-entry-api" distance={16}>
         <Link className="expertise-card expertise-card-api" href="/services/api-integration">
           <div className="expertise-feature-copy">
             <span className="expertise-badge">Connected systems</span>
-            <h3>API integrations</h3>
-            <p>Connect your website or app to business tools, booking services, or existing APIs.</p>
+            <h3>API &amp; supplier integrations</h3>
+            <p>Connect your website or app to business tools, travel suppliers, and booking services through REST or GraphQL.</p>
           </div>
           <ApiVisual reducedMotion={reduceMotion} />
           <ArrowRight className="expertise-arrow" size={15} aria-hidden="true" />
         </Link>
+      </ScrollReveal>
+      <ScrollReveal className="expertise-card-entry expertise-entry-development" distance={16} delay={.07}>
+        <motion.article className="expertise-card expertise-card-development" initial="rest" animate="rest" whileHover={hover}>
+          <div className="expertise-feature-copy">
+            <span className="expertise-badge">Full-stack development</span>
+            <h3>Custom web development</h3>
+            <p>Build responsive websites, dashboards, and web apps for your business.</p>
+          </div>
+          <DevelopmentVisual />
+          <div className="expertise-feature-links">
+            <Link href="/services#web-applications">Websites &amp; web apps <ArrowRight size={11} aria-hidden="true" /></Link>
+            <Link href="/services/hotel-website-design">Hotel website design <ArrowRight size={11} aria-hidden="true" /></Link>
+          </div>
+        </motion.article>
       </ScrollReveal>
       {compactCards.map((card, index) => (
         <ScrollReveal

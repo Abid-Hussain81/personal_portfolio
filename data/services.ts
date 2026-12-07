@@ -10,10 +10,26 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    id: "api-integrations",
+    title: "API & Supplier Integrations",
+    description: "Connect your website or app to third-party APIs, booking providers, and travel suppliers using REST or GraphQL. I map responses into usable data and handle loading, empty results, and errors.",
+    icon: "layers",
+    group: "web-development",
+    featured: true,
+  },
+  {
     id: "web-applications",
-    title: "Custom Websites & Web Apps",
+    title: "Custom Web Development",
     description: "Build a responsive website, dashboard, or customer-facing web app with React and Next.js, with backend development where the project needs it.",
     icon: "code",
+    group: "web-development",
+    featured: true,
+  },
+  {
+    id: "wordpress-maintenance",
+    title: "WordPress Development & Maintenance",
+    description: "Build or update Elementor pages, maintain WordPress themes and plugins, and check for compatibility issues after updates.",
+    icon: "layout",
     group: "web-development",
     featured: true,
   },
@@ -24,21 +40,6 @@ export const services: Service[] = [
     icon: "pen-tool",
     group: "web-development",
     featured: true,
-  },
-  {
-    id: "api-integrations",
-    title: "API Integration",
-    description: "Connect your website or app to third-party services using REST or GraphQL. I map responses into usable data and handle loading, empty results, and errors.",
-    icon: "layers",
-    group: "web-development",
-    featured: true,
-  },
-  {
-    id: "wordpress-maintenance",
-    title: "WordPress & Elementor Support",
-    description: "Build or update Elementor pages, maintain WordPress themes and plugins, and check for compatibility issues after updates.",
-    icon: "layout",
-    group: "web-development",
   },
   {
     id: "multilingual-websites",
@@ -94,7 +95,7 @@ export const services: Service[] = [
   },
 ];
 
-export const featuredServiceIds = ["web-applications", "booking-platforms", "api-integrations", "figma-to-code", "backend-support", "website-performance"];
+export const featuredServiceIds = ["api-integrations", "web-applications", "wordpress-maintenance", "booking-platforms", "figma-to-code", "backend-support", "website-performance"];
 
 export const processSteps = [
   { number: "01", title: "Define the scope", description: "Discuss your users, requirements, existing systems and the outcome each feature needs to support." },

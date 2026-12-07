@@ -8,9 +8,9 @@ import { createMetadata } from "@/lib/metadata";
 import { ServiceStructuredData } from "../service-landing-page";
 
 const service = {
-  title: "REST & GraphQL API Integration Services",
+  title: "API & Supplier Integration Services",
   description:
-    "Connect third-party REST and GraphQL APIs to your website or web app. Get integration support for React, Next.js, and TravelTech booking workflows.",
+    "Connect REST and GraphQL APIs, travel suppliers, and booking providers to your website or web app. Get integration support for React and Next.js.",
   path: "/services/api-integration",
 };
 
@@ -21,8 +21,8 @@ export default function ApiIntegrationPage() {
     <InteriorPage>
       <ServiceStructuredData {...service} />
       <InteriorHero
-        title="API integration for"
-        accent="web apps."
+        title="API & supplier"
+        accent="integrations."
         description="I connect REST and GraphQL APIs to websites and web apps for businesses, agencies, and product teams. I can build a new integration or help troubleshoot an existing one. My TravelTech experience includes hotel availability and booking workflows."
       >
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">

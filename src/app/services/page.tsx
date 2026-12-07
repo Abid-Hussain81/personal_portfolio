@@ -16,14 +16,14 @@ import { ServiceAuditLink } from "./service-landing-page";
 export const metadata: Metadata = createMetadata({
   title: "Web Development, WordPress & TravelTech Services",
   description:
-    "Full-stack web development for businesses and agencies. Get help with React, API integrations, WordPress and Elementor, multilingual sites, deployment, or hotel booking.",
+    "API and supplier integrations, custom web development, and WordPress and Elementor support for businesses, agencies, and TravelTech teams.",
   path: "/services",
 });
 
 const detailLinks: Partial<Record<string, { href: string; label: string }>> = {
   "hotel-websites": { href: "/services/hotel-website-design", label: "Explore hotel website design" },
   "booking-platforms": { href: "/services/booking-engine-integration", label: "Explore booking engine integration" },
-  "api-integrations": { href: "/services/api-integration", label: "Explore API integration" },
+  "api-integrations": { href: "/services/api-integration", label: "Explore API & supplier integrations" },
   "website-performance": { href: "/services/hotel-website-speed-optimization", label: "Explore hotel website speed optimization" },
 };
 
@@ -40,7 +40,7 @@ export default function ServicesPage() {
       <InteriorHero
         title="Web development"
         accent="services."
-        description="I build and maintain websites and web apps for businesses, digital agencies, and product teams. My TravelTech work focuses on hotel websites, reservation systems, and booking experiences."
+        description="I connect APIs and travel suppliers, build websites and web apps, and develop and maintain WordPress sites for businesses and agencies. My TravelTech work includes hotel websites and direct booking systems."
       >
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link href="/contact#contact-form" className="action-primary">

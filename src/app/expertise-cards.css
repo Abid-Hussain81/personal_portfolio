@@ -16,7 +16,7 @@
   padding: clamp(1.125rem, 2.4vw, 1.75rem); border: 1px solid var(--expertise-edge);
   border-radius: 1.15rem; background: #fcfaf5; color: #28352a; box-shadow: 0 7px 20px #32392908;
 }
-.expertise-card-booking { --expertise-edge: #d0d9c8; background: #edf1e7; }
+.expertise-card-development { --expertise-edge: #d0d9c8; background: #edf1e7; }
 .expertise-card-api { --expertise-edge: #d8dacc; background: #efeee6; }
 .expertise-card-compact { min-height: 9.75rem; }
 .expertise-card h3 { font-size: clamp(1.18rem, 1.8vw, 1.4rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.16; text-wrap: balance; }
@@ -36,8 +36,8 @@
   text-decoration: underline; text-decoration-color: #a6b69e; text-underline-offset: .25rem;
 }
 .expertise-feature-links a:hover { color: #182d1b; text-decoration-color: currentColor; }
-.expertise-booking { display: grid; place-items: center; min-height: 8.3rem; margin-block: .7rem .25rem; perspective: 38rem; }
-.expertise-booking-deck { position: relative; width: min(77%, 17rem); height: 5.35rem; transform-style: preserve-3d; }
+.expertise-development { display: grid; place-items: center; min-height: 8.3rem; margin-block: .7rem .25rem; perspective: 38rem; }
+.expertise-development-deck { position: relative; width: min(77%, 17rem); height: 5.35rem; transform-style: preserve-3d; }
 .expertise-slot {
   position: absolute; inset: 0; border: 1px solid #bfcbb7; border-radius: .65rem; padding: .65rem .8rem;
   background: #fcfdf7; box-shadow: 0 5px 13px #46523c1c;
@@ -45,12 +45,12 @@
 .expertise-slot[data-layer="1"] { background: #dce6d3; }
 .expertise-slot[data-layer="2"] { background: #c9d8be; }
 .expertise-slot-title { display: flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 650; }
-.expertise-slot-times { display: flex; gap: .3rem; margin-top: .45rem; }
-.expertise-slot-times span, .expertise-chip {
+.expertise-slot-tags { display: flex; gap: .3rem; margin-top: .45rem; }
+.expertise-slot-tags span, .expertise-chip {
   padding: .16rem .42rem; border: 1px solid #d3ddcc; border-radius: .32rem;
   background: #eff3ea; color: #425344; font-size: .7rem; white-space: nowrap;
 }
-.expertise-slot-times span:nth-child(2) { border-color: #adc1a5; background: #d8e7d3; font-weight: 650; }
+.expertise-slot-tags span:nth-child(2) { border-color: #adc1a5; background: #d8e7d3; font-weight: 650; }
 .expertise-api-flow {
   position: relative; isolation: isolate; display: flex; align-items: center;
   justify-content: space-between; gap: .25rem; min-height: 7rem; margin-top: auto;
@@ -87,16 +87,14 @@
 }
 @media (min-width: 768px) {
   .expertise-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .expertise-entry-booking, .expertise-entry-api { grid-column: span 3; }
+  .expertise-entry-development, .expertise-entry-api { grid-column: span 3; }
   .expertise-entry-compact { grid-column: span 2; }
 }
 @media (min-width: 1024px) {
   .expertise-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .expertise-entry-booking { grid-column: span 7; }
-  .expertise-entry-api { grid-column: span 5; }
+  .expertise-entry-api { grid-column: span 7; }
+  .expertise-entry-development { grid-column: span 5; }
   .expertise-entry-compact { grid-column: span 4; }
-  .expertise-card-booking { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; min-height: 13.5rem; gap: .5rem; }
-  .expertise-card-booking .expertise-feature-links { grid-column: 1 / -1; }
 }
 @media (max-width: 390px) {
   .expertise-api-flow > span { padding-inline: .33rem; font-size: .69rem; }
