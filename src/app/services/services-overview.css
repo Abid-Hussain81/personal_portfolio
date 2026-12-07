@@ -40,9 +40,34 @@
   color: var(--sage-ink);
 }
 
-.services-feature-icon,
-.services-row-icon {
+.services-icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.services-title {
+  display: flex;
+  align-items: flex-start;
+  gap: .55em;
+}
+
+.services-title > .services-icon {
+  width: .72em;
+  height: .72em;
+  margin-top: .2em;
   color: var(--sage-ink);
+}
+
+.services-arrow-icon {
+  width: .875rem;
+  height: .875rem;
+  rotate: -45deg;
 }
 
 .services-feature h3 {
@@ -53,7 +78,6 @@
 }
 
 .services-feature-lead h3 {
-  max-width: 20ch;
   font-size: clamp(1.7rem, 3.3vw, 2.6rem);
 }
 
@@ -107,6 +131,11 @@
   color: var(--card);
 }
 
+.services-flow-node .services-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
 .services-flow-connector {
   position: relative;
   height: 1px;
@@ -149,7 +178,7 @@
 
 .services-row-link {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: .65rem;
   min-height: 2.75rem;
@@ -160,7 +189,6 @@
 
 .services-row:first-child .services-row-link { border-radius: 1.05rem 1.05rem .45rem .45rem; }
 .services-row:last-child .services-row-link { border-radius: .45rem .45rem 1.05rem 1.05rem; }
-.services-row-icon { margin-top: .1rem; }
 
 .services-row-copy h3 {
   font-size: clamp(1.05rem, 1.75vw, 1.35rem);
@@ -180,8 +208,8 @@
   color: var(--sage-ink);
 }
 
-.services-row-arrow svg { transition: transform .2s ease; }
-.services-row-link:hover .services-row-arrow svg { transform: translate(2px, -2px); }
+.services-row-arrow .services-arrow-icon { transition: translate .2s ease; }
+.services-row-link:hover .services-row-arrow .services-arrow-icon { translate: 2px -2px; }
 
 .services-feature:target,
 .services-row:target .services-row-link {
@@ -210,7 +238,7 @@
 
   .services-feature-lead {
     grid-row: span 2;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto 1fr auto;
   }
 
   .services-supplier-flow {
@@ -247,5 +275,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .services-flow-connector::after { animation: none; }
-  .services-row-arrow svg { transition: none; }
+  .services-row-arrow .services-arrow-icon { transition: none; }
 }

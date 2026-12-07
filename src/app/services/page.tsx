@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AppWindow, ArrowUpRight, Code, Layers } from "lucide-react";
 import { services, type Service } from "@/data/services";
-import { serviceIconMap } from "@/components/icons/ServiceIcons";
+import { ServiceIcon, serviceFlowIcons, serviceIcons } from "@/components/icons/ServiceIcons";
 import { Container } from "@/components/layout/Container";
 import {
   InteriorPage,
@@ -35,25 +34,32 @@ const supportingServices = webServices.slice(3);
 function SupplierFlow() {
   return (
     <div className="services-supplier-flow" aria-hidden="true">
-      <span className="services-flow-node"><AppWindow size={19} />Web app</span>
+      <span className="services-flow-node"><ServiceIcon asset={serviceFlowIcons.window} />Web app</span>
       <span className="services-flow-connector" />
-      <span className="services-flow-node services-flow-node-primary"><Code size={19} />API</span>
+      <span className="services-flow-node services-flow-node-primary"><ServiceIcon asset={serviceFlowIcons.code} />API</span>
       <span className="services-flow-connector" />
-      <span className="services-flow-node"><Layers size={19} />Supplier</span>
+      <span className="services-flow-node"><ServiceIcon asset={serviceFlowIcons.layers} />Supplier</span>
     </div>
   );
 }
 
+function ServiceTitle({ service }: { service: Service }) {
+  return (
+    <h3 className="services-title">
+      <ServiceIcon asset={serviceIcons[service.id]} />
+      <span>{service.title}</span>
+    </h3>
+  );
+}
+
 function ServiceFeature({ service }: { service: Service }) {
-  const Icon = serviceIconMap[service.icon];
   const detail = detailLinks[service.id];
   const isIntegration = service.id === "api-integrations";
 
   return (
     <article id={service.id} className={`services-feature${isIntegration ? " services-feature-lead" : ""}`}>
-      <Icon className="services-feature-icon" size={25} strokeWidth={1.6} aria-hidden="true" />
       <div>
-        <h3>{service.title}</h3>
+        <ServiceTitle service={service} />
         <p>{service.description}</p>
       </div>
       {isIntegration && <SupplierFlow />}
@@ -62,7 +68,7 @@ function ServiceFeature({ service }: { service: Service }) {
         href={detail?.href ?? "/contact#contact-form"}
         aria-label={detail ? undefined : `Discuss ${service.title}`}
       >
-        {detail?.label ?? "Discuss this service"} <ArrowUpRight size={16} aria-hidden="true" />
+        {detail?.label ?? "Discuss this service"} <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
       </Link>
     </article>
   );
@@ -72,18 +78,18 @@ function ServiceRows({ items }: { items: Service[] }) {
   return (
     <div className="services-directory">
       {items.map(service => {
-        const Icon = serviceIconMap[service.icon];
         const detail = detailLinks[service.id];
 
         return (
           <article className="services-row" id={service.id} key={service.id}>
             <Link className="services-row-link" href={detail?.href ?? "/contact#contact-form"}>
-              <Icon className="services-row-icon" size={21} strokeWidth={1.65} aria-hidden="true" />
               <div className="services-row-copy">
-                <h3>{service.title}</h3>
+                <ServiceTitle service={service} />
                 <p>{service.description}</p>
               </div>
-              <span className="services-row-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
+              <span className="services-row-arrow" aria-hidden="true">
+                <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
+              </span>
             </Link>
           </article>
         );
@@ -102,10 +108,10 @@ export default function ServicesPage() {
       >
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link href="/contact#contact-form" className="action-primary">
-            Discuss your project <ArrowUpRight size={17} aria-hidden="true" />
+            Discuss your project <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
           </Link>
           <Link href="#traveltech" className="action-text">
-            Explore TravelTech services <ArrowUpRight size={16} aria-hidden="true" />
+            Explore TravelTech services <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
           </Link>
         </div>
       </InteriorHero>
