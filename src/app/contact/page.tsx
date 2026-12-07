@@ -9,8 +9,8 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Free Hotel Website Audit & Agency Inquiries",
-  description: `Request a free website audit or contact ${profile.name} about hotel website development, direct booking integrations and white-label agency projects worldwide.`,
+  title: "Contact & Free Website Audit",
+  description: `Request a free website audit or contact ${profile.name} about web development, WordPress maintenance, TravelTech integrations, or agency support.`,
   path: "/contact",
 });
 
@@ -19,8 +19,8 @@ export default function ContactPage() {
     <InteriorPage className="contact-page">
       <InteriorHero
         title="Let’s talk about"
-        accent="your hospitality project."
-        description="Get feedback on your hotel website, discuss a booking integration or bring me in as a white-label development partner."
+        accent="your web project."
+        description="Get feedback on your website, discuss a new build, or bring me in to support your agency or development team."
       />
       <Container className="interior-content">
         <div className="contact-layout">
@@ -28,14 +28,14 @@ export default function ContactPage() {
             <div id="audit-form">
               <InteriorPanel className="contact-form-panel">
                 <h2 id="audit-heading">Get a free website audit</h2>
-                <p>Share your website and I’ll email you feedback on mobile usability, page speed and the path to booking.</p>
+                <p>Share your website and I’ll email you feedback on mobile usability, page speed, and how easily visitors can take the next step. If your site takes bookings, I’ll also review the booking flow.</p>
                 <AuditForm />
               </InteriorPanel>
             </div>
             <div id="contact-form">
               <InteriorPanel className="contact-form-panel">
                 <h2 id="project-heading">Tell me about your project</h2>
-                <p>Share what you’re building, how guests book today or where your team needs development support.</p>
+                <p>Share what you want to build or improve. Include a website link and your target timeline if you have them.</p>
                 <ContactForm className="interior-contact-form" />
               </InteriorPanel>
             </div>
@@ -43,11 +43,11 @@ export default function ContactPage() {
           <div className="interior-stack lg:col-start-1 lg:row-start-1">
             <InteriorReveal>
               <InteriorPanel tone="sage" className="contact-direct">
-                <h2>Work with me from anywhere</h2>
-                <p>I work remotely with hotels, resorts, digital agencies and travel-tech teams worldwide.</p>
+                <h2>Contact me directly</h2>
+                <p>I work remotely with businesses and agencies and can arrange some overlap with your team’s working hours.</p>
                 <a className="contact-email" href={`mailto:${profile.email}`}><MailIcon className="h-4 w-4 shrink-0" />{profile.email}<ArrowUpRight size={16} className="shrink-0" aria-hidden="true" /></a>
                 <p className="contact-meta"><MapPin size={16} className="shrink-0" aria-hidden="true" />{profile.location}</p>
-                <p className="contact-meta"><span className="status-dot" aria-hidden="true" />Available for Global Remote Work &amp; Agency Partnerships</p>
+                <p className="contact-meta"><span className="status-dot" aria-hidden="true" />{profile.availability}</p>
               </InteriorPanel>
             </InteriorReveal>
             <InteriorReveal delay={.08}>

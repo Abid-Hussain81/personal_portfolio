@@ -6,7 +6,7 @@ import { PortraitFlip } from "@/components/animations/PortraitFlip";
 import { Container } from "@/components/layout/Container";
 import { HeroBadge } from "@/components/sections/hero-badge/HeroBadge";
 
-const specialties = ["Hotel Websites", "Direct Booking", "Booking Integrations"];
+const specialties = ["Web Development", "WordPress", "TravelTech"];
 const badgeProfile = {
   name: profile.name,
   title: profile.specialization,
@@ -29,8 +29,8 @@ export function HeroSection() {
             </p>
             <p className="hero-intro">Hi, I&apos;m {profile.name}.</p>
             <h1 id="hero-heading" className="text-display hero-heading">
-              <span>Hotel websites built</span>{" "}
-              <span className="hero-heading-accent">for direct bookings.</span>
+              <span>Web development</span>{" "}
+              <span className="hero-heading-accent">for businesses &amp; agencies.</span>
             </h1>
             <p className="hero-description">{profile.subheadline}</p>
             <div className="hero-actions">

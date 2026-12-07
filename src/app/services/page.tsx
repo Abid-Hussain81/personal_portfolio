@@ -14,72 +14,86 @@ import { createMetadata } from "@/lib/metadata";
 import { ServiceAuditLink } from "./service-landing-page";
 
 export const metadata: Metadata = createMetadata({
-  title: "Hotel Web Development & Booking Services",
+  title: "Web Development, WordPress & TravelTech Services",
   description:
-    "Custom hotel web design, direct booking engine integration, and website speed optimization for hotels, resorts, agencies, and travel-tech teams.",
+    "Full-stack web development for businesses and agencies. Get help with React, API integrations, WordPress and Elementor, multilingual sites, deployment, or hotel booking.",
   path: "/services",
 });
 
 const detailLinks: Partial<Record<string, { href: string; label: string }>> = {
-  "web-applications": { href: "/services/hotel-website-design", label: "Explore hotel website design" },
+  "hotel-websites": { href: "/services/hotel-website-design", label: "Explore hotel website design" },
   "booking-platforms": { href: "/services/booking-engine-integration", label: "Explore booking engine integration" },
-  "api-integrations": { href: "/services/api-integration", label: "Explore travel-tech API integration" },
-  "figma-to-code": { href: "/services/hotel-website-design", label: "Explore hotel website redesign" },
-  "website-performance": { href: "/services/hotel-website-speed-optimization", label: "Explore website speed optimization" },
+  "api-integrations": { href: "/services/api-integration", label: "Explore API integration" },
+  "website-performance": { href: "/services/hotel-website-speed-optimization", label: "Explore hotel website speed optimization" },
 };
 
-export default function ServicesPage() {
-  const tones = ["sage", "lilac", undefined, "peach", undefined, "sage", "lilac", undefined];
+const serviceGroups = [
+  { id: "web-development", title: "Web development & support" },
+  { id: "traveltech", title: "TravelTech & hospitality" },
+] as const;
 
+const tones = ["sage", "lilac", "", "peach", "", "sage", "lilac", ""];
+
+export default function ServicesPage() {
   return (
     <InteriorPage>
       <InteriorHero
-        title="Hotel websites &"
-        accent="direct booking."
-        description="I build custom hotel and resort websites, connect reservation systems, and improve website speed. I also work remotely with digital agencies and travel-tech teams as a white-label development partner."
-      />
-      <Container className="interior-content">
-        <div className="services-detail-grid">
-          {services.map((service, index) => {
-            const Icon = serviceIconMap[service.icon];
-            const detail = detailLinks[service.id];
-            return (
-              <InteriorReveal key={service.id} delay={(index % 3) * .07}>
-                <article
-                  id={service.id}
-                  className={"interior-panel service-detail-card" + (tones[index] ? " tone-" + tones[index] : "")}
-                >
-                  <div className="service-detail-top">
-                    <span className="interior-icon">
-                      <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
-                    </span>
-                    <span className="service-detail-index" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h2>{service.title}</h2>
-                  <p>{service.description}</p>
-                  {detail ? (
-                    <Link href={detail.href} className="action-text">
-                      {detail.label} <ArrowUpRight size={16} aria-hidden="true" />
-                    </Link>
-                  ) : (
-                    <Link href="/contact" className="action-text" aria-label={"Discuss " + service.title}>
-                      Discuss this service <ArrowUpRight size={16} aria-hidden="true" />
-                    </Link>
-                  )}
-                </article>
-              </InteriorReveal>
-            );
-          })}
+        title="Web development"
+        accent="services."
+        description="I build and maintain websites and web apps for businesses, digital agencies, and product teams. My TravelTech work focuses on hotel websites, reservation systems, and booking experiences."
+      >
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Link href="/contact#contact-form" className="action-primary">
+            Discuss your project <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+          <Link href="#traveltech" className="action-text">
+            Explore TravelTech services <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
+      </InteriorHero>
+      <Container className="interior-content space-y-12">
+        {serviceGroups.map(({ id, title }) => (
+          <section key={id} id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28">
+            <h2 id={`${id}-title`} className="mb-5 text-2xl font-medium tracking-tight sm:text-3xl">
+              {title}
+            </h2>
+            <div className="services-detail-grid">
+              {services.filter((service) => service.group === id).map((service, index) => {
+                const Icon = serviceIconMap[service.icon];
+                const detail = detailLinks[service.id];
+                const tone = tones[index];
+                return (
+                  <InteriorReveal key={service.id} delay={(index % 3) * .07}>
+                    <article
+                      id={service.id}
+                      className={`interior-panel service-detail-card${tone ? ` tone-${tone}` : ""}`}
+                    >
+                      <span className="interior-icon">
+                        <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+                      </span>
+                      <h3 className="mt-6 text-[1.375rem] leading-snug font-medium">{service.title}</h3>
+                      <p>{service.description}</p>
+                      <Link
+                        href={detail?.href ?? "/contact#contact-form"}
+                        className="action-text"
+                        aria-label={detail ? undefined : `Discuss ${service.title}`}
+                      >
+                        {detail?.label ?? "Discuss this service"} <ArrowUpRight size={16} aria-hidden="true" />
+                      </Link>
+                    </article>
+                  </InteriorReveal>
+                );
+              })}
+            </div>
+          </section>
+        ))}
 
         <InteriorReveal>
           <InteriorPanel tone="sage" className="interior-cta">
             <div>
               <h2>Want a second look at your site?</h2>
               <p>
-                Send me your website and I’ll review how guests find rooms, check availability, and book on mobile.
+                Share your website and I&apos;ll review mobile usability and page speed, plus a key step such as sending an inquiry or making a booking.
               </p>
             </div>
             <ServiceAuditLink />

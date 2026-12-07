@@ -28,8 +28,8 @@ export const serviceLandingContent = {
         body: "Place a visible Check Availability button where guests are ready to act. When your reservation system supports it, I can carry dates or the selected room into booking so guests can pick up where they left off.",
       },
       {
-        heading: "Multilingual and multi-currency readiness",
-        body: "I can structure pages for translated content and display rates in the currencies your booking system supports. Showing the currency and payment terms clearly before checkout helps guests understand what they will be charged.",
+        heading: "Multilingual pages and rate display",
+        body: "I can set up language-specific pages and navigation for the translations you supply. When your booking system supports multiple currencies, I can display available rates and show which currency guests will pay in before checkout.",
       },
     ],
     auditDescription:
@@ -66,7 +66,7 @@ export const serviceLandingContent = {
     auditDescription:
       "Share your website and I’ll review the path from room selection to checkout, including what happens when a reservation moves to an external provider.",
     relatedLinks: [
-      { href: "/services/api-integration", label: "Explore travel-tech API integration" },
+      { href: "/services/api-integration", label: "Explore API integration for booking workflows" },
       { href: "/blog/hotel-booking-price-recheck", label: "How to recheck room rates before checkout" },
       { href: "/services/hotel-website-design", label: "Design a hotel website around direct booking" },
       { href: "/projects", label: "View hotel and travel-tech projects" },

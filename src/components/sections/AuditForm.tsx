@@ -68,7 +68,7 @@ export function AuditForm() {
           </p>
         )}
         <div>
-          <label htmlFor="audit-website" className={labelClass}>Hotel or Agency Website URL <span className="text-primary" aria-hidden="true">*</span></label>
+          <label htmlFor="audit-website" className={labelClass}>Website URL <span className="text-primary" aria-hidden="true">*</span></label>
           <input
             id="audit-website"
             inputMode="url"
@@ -102,9 +102,9 @@ export function AuditForm() {
           {errors.email && <p id="audit-email-error" role="alert" className="mt-1 text-sm text-red-600">{errors.email.message}</p>}
         </div>
         <div>
-          <label htmlFor="audit-role" className={labelClass}>I am a… <span className="font-normal text-muted">(optional)</span></label>
+          <label htmlFor="audit-role" className={labelClass}>Your role or organization <span className="font-normal text-muted">(optional)</span></label>
           <select id="audit-role" className={fieldClass} {...register("role")}>
-            <option value="">Select your role</option>
+            <option value="">Select an option</option>
             {auditRoles.map(role => <option key={role} value={role}>{role}</option>)}
           </select>
         </div>

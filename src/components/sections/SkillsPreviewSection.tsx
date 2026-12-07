@@ -9,12 +9,11 @@ export function SkillsPreviewSection() {
       <Container>
         <ToolkitWorkspace>
           <div className="toolkit-heading">
-            <p className="text-eyebrow">Technology behind your website</p>
             <h2 className="text-h2" id="toolkit-heading">
-              Tools that work together. <em>Systems built to last.</em>
+              Web development <em>toolkit</em>
             </h2>
             <p className="text-lead">
-              The tools I use to build responsive hotel websites, connect booking services and keep pages fast.
+              React and Next.js for responsive interfaces, REST and GraphQL for integrations, and WordPress and Elementor for site maintenance.
             </p>
           </div>
           <Link href="/skills" className="toolkit-full-link">

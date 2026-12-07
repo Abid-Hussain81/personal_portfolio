@@ -3,8 +3,23 @@
 ## Identity and purpose
 
 - Abid Hussain, **Full Stack Developer (Frontend Focused)**, based in Lahore, Pakistan.
-- The portfolio shows work to clients and employers. The blog should demonstrate practical experience in web applications, booking interfaces, frontend implementation, and API integrations.
+- The portfolio presents Abid as a full-stack web developer for businesses and agencies, specializing in TravelTech. The current booking guides show that specialization with concrete examples.
 - GitHub profile is [Abid-Hussain81](https://github.com/Abid-Hussain81). Public links and profile copy are maintained in `data/profile.ts`.
+
+## December 7, 2026 content positioning
+
+The site-wide copy refresh passed a local production build. The homepage introduces the broader offer, Services explains what a client can hire Abid for, and About and Experience show how he contributes to a team. Dedicated hotel pages and the booking guides describe the TravelTech specialty. All 14 sitemap URLs passed checks for unique page metadata, a single H1, canonical URLs, structured data where applicable, and working internal links. Desktop and mobile navigation and the broadened audit form passed local browser checks with simulated delivery.
+
+| Search intent | Where it belongs |
+| --- | --- |
+| Web development for businesses or agency support | Homepage, Services and About |
+| WordPress maintenance or Elementor troubleshooting | Services, backed by the WordPress responsibilities in Experience |
+| Multilingual website development and content management | Services, with language navigation and editing of client-supplied content |
+| Website deployment support | Services, scoped to the GitHub and Vercel workflow used on this portfolio |
+| Hotel website design, direct booking, and hotel website speed | The respective hotel service pages |
+| REST, GraphQL, or travel API integration | API service and relevant projects |
+
+Search results for WordPress maintenance emphasized updates and troubleshooting, while multilingual service results emphasized language navigation and editable language versions. Use those concrete tasks when they match the offer. This research establishes intent. Search volumes and the site's Search Console figures remain unverified. [WordPress service example](https://velasquezdeveloper.com/en/wordpress-repair/) · [Multilingual service example](https://intex-agency.com/services/multilingual-website-development/) · [Elementor update guidance](https://elementor.com/help/steps-to-take-before-updating-your-site/) · [Vercel Git deployment guide](https://vercel.com/docs/git) · [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 
 ## Code and deployment
 

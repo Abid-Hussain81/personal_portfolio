@@ -6,9 +6,9 @@ import { projects } from "@/data/projects";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Hotel Web Development Projects & Travel-Tech Case Studies",
+  title: "Web Development Projects & TravelTech Case Studies",
   description:
-    "Explore Abid Hussain’s hotel availability and TravelgateX work, a direct reservation demo, and a measured homepage performance improvement.",
+    "See Abid Hussain’s work on hotel availability with GraphQL and TravelgateX, a direct booking demo, and the performance work behind AabiDev.",
   path: "/projects",
 });
 
@@ -16,8 +16,8 @@ export default function ProjectsPage() {
   return (
     <InteriorPage>
       <InteriorHero
-        title="Hotel booking & travel-tech work"
-        description="See how I’ve worked on the path from looking up a hotel to checking availability and confirming a stay, and how I’ve reduced startup work on this portfolio."
+        title="Selected web development projects"
+        description="See my contribution to a live hotel booking platform, try a sample reservation, and learn how I reduced startup work on this portfolio."
       />
       <WorkOverview />
       {projects.length > 0 && <ProjectsPageContent />}

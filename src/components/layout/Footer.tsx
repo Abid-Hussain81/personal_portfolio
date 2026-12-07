@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
-import { serviceLandings } from "@/data/service-landings";
+import { serviceNavigationLinks } from "@/data/service-landings";
 
 export function Footer() {
   return (
@@ -12,10 +12,10 @@ export function Footer() {
             <p className="text-lg font-semibold sm:text-xl">{profile.name}</p>
             <p className="mt-1 text-base text-muted">{profile.tagline}</p>
           </div>
-          <nav aria-label="Hotel website services" className="shrink-0 text-sm text-muted-foreground">
+          <nav aria-label="Web development services" className="shrink-0 text-sm text-muted-foreground">
             <Link href="/services" className="font-semibold text-foreground hover:text-primary">Services</Link>
             <ul className="mt-2 grid gap-1.5">
-              {serviceLandings.map(service => <li key={service.slug}><Link className="hover:text-primary hover:underline" href={`/services/${service.slug}`}>{service.shortLabel}</Link></li>)}
+              {serviceNavigationLinks.map(({ href, label }) => <li key={href}><Link className="hover:text-primary hover:underline" href={href}>{label}</Link></li>)}
             </ul>
           </nav>
           <nav className="flex flex-wrap items-center gap-6 text-base text-muted-foreground" aria-label="Footer navigation">

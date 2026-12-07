@@ -1,9 +1,12 @@
 import { z } from "zod";
 
 export const auditRoles = [
-  "Hotel / Resort Owner",
+  "Business Owner",
+  "In-House Team",
   "Digital Agency / Partner",
+  "Hotel / Resort Owner",
   "Travel-Tech Company",
+  "Other",
 ] as const;
 
 const invalidWebsite = "Enter a valid website URL, such as example.com.";

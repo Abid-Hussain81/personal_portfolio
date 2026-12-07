@@ -14,8 +14,8 @@ import { CollaborationModels } from "@/components/sections/CollaborationModels";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Abid Hussain, Hotel Website & Travel-Tech Developer",
-  description: `Meet ${profile.name}, a hotel website and travel-tech developer in ${profile.location}. Available for direct booking projects and remote white-label agency work.`,
+  title: "Abid Hussain, Full-Stack Web Developer",
+  description: `Meet ${profile.name}, a full-stack web developer in ${profile.location} who works with businesses and agencies on websites, web apps, and TravelTech integrations.`,
   path: "/about",
 });
 
@@ -23,9 +23,9 @@ export default function AboutPage() {
   return (
     <InteriorPage>
       <InteriorHero
-        title="Hotel website & travel-tech development."
-        accent="Built around the guest journey."
-        description="I help hospitality businesses and agency partners build fast hotel websites, connect travel APIs and make it easier for guests to book directly."
+        title="Full-stack web developer"
+        accent="specializing in TravelTech."
+        description="I build websites and web applications for businesses and agencies, from WordPress sites to React applications and hotel booking integrations."
       />
 
       <Container className="interior-content">
@@ -33,21 +33,21 @@ export default function AboutPage() {
           <div className="interior-stack">
             <InteriorReveal>
               <InteriorPanel>
-                <h2>About my work.</h2>
+                <h2>About my work</h2>
                 <p className="interior-body">{profile.about}</p>
               </InteriorPanel>
             </InteriorReveal>
 
             <InteriorReveal>
               <InteriorPanel tone="peach">
-                <h2>How I work remotely</h2>
-                <p className="interior-body">I work async-first with written updates, focused pull requests and clear handoffs. I use Git reviews and your team’s CI checks to keep changes reviewable. From Lahore, I can arrange overlap with UK, EU and GCC teams and schedule US overlap when a project needs it.</p>
+                <h2>How I work with your team</h2>
+                <p className="interior-body">At The Mind Gauge, I work with designers on responsive interfaces and with backend developers on API integrations and debugging. I share written updates, open focused pull requests for review, and follow your team’s CI checks. At handoff, I document how to run, maintain, or deploy the changes.</p>
               </InteriorPanel>
             </InteriorReveal>
 
             <InteriorReveal>
               <InteriorPanel tone="lilac">
-                <h2>How I can help your hotel.</h2>
+                <h2>How I can help</h2>
                 <ul className="about-capabilities">
                   {profile.whatIDo.map((item) => (
                     <li key={item}>
@@ -61,14 +61,14 @@ export default function AboutPage() {
 
             <InteriorReveal>
               <InteriorPanel>
-                <h2>From booking UI to backend support</h2>
+                <h2>Frontend, APIs &amp; backend</h2>
                 <p className="interior-body">{profile.learningJourney}</p>
               </InteriorPanel>
             </InteriorReveal>
 
             <InteriorReveal>
               <InteriorPanel>
-                <h2>Education &amp; experience.</h2>
+                <h2>Education &amp; experience</h2>
                 <div className="about-timeline">
                   {profile.timeline.map((item) => (
                     <div key={item.title} className="about-timeline-item">
@@ -120,14 +120,14 @@ export default function AboutPage() {
 
             <InteriorReveal>
               <InteriorPanel tone="sage">
-                <h2>Make direct booking simpler.</h2>
+                <h2>Easy to use and maintain</h2>
                 <p className="interior-body">{profile.mission}</p>
               </InteriorPanel>
             </InteriorReveal>
 
             <InteriorReveal>
               <InteriorPanel tone="lilac">
-                <h2>Tools for the task.</h2>
+                <h2>Tools I use</h2>
                 <ul className="interior-chips">
                   {profile.focus.map((tech) => <li key={tech}>{tech}</li>)}
                 </ul>
@@ -144,7 +144,7 @@ export default function AboutPage() {
           <InteriorPanel tone="sage" className="interior-cta">
             <div>
               <h2>Have something in mind?</h2>
-              <p>Tell me what needs to improve on your hotel website or where your agency needs engineering support.</p>
+              <p>Tell me what you want to build, what needs fixing, or where your team needs development support.</p>
             </div>
             <Button href="/contact#contact-form" className="action-primary">
               Start a conversation <ArrowRight size={18} aria-hidden="true" />

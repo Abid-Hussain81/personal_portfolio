@@ -25,7 +25,7 @@ export function GET() {
           {profile.specialization}
         </div>
         <div style={{ display: "flex", marginTop: 42, fontSize: 26, color: "#4e5046" }}>
-          Hotel websites · Direct booking · Booking integrations
+          WordPress · Web applications · TravelTech
         </div>
       </div>
     ),

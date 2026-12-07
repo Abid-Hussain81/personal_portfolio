@@ -15,7 +15,7 @@ const scenes = [
     id: "mind-gauge",
     period: "June 2025 – Present",
     label: "Production frontend",
-    stack: ["React.js", "Next.js", "JavaScript", "TypeScript", "PHP"],
+    stack: ["React.js", "Next.js", "JavaScript", "TypeScript", "PHP", "WordPress", "Elementor"],
   },
   {
     id: "gaply",
@@ -137,10 +137,9 @@ export function ExperienceWorkspace() {
         <ScrollReveal distance={18} once>
           <header className="workspace-intro">
             <div>
-              <p className="text-eyebrow">Industry experience</p>
-              <h2 className="text-h2" id={id + "-heading"}>Practical experience. <em>Thoughtful execution.</em></h2>
+              <h2 className="text-h2" id={id + "-heading"}>Web development <em>experience</em></h2>
             </div>
-            <p className="text-lead">Explore my work on live travel platforms, including hotel details, room availability and booking integrations.</p>
+            <p className="text-lead">I’ve worked with designers and backend developers on production web apps, WordPress and Elementor maintenance, and hotel booking integrations.</p>
           </header>
         </ScrollReveal>
         <div className="workspace-layout">
@@ -186,7 +185,7 @@ export function ExperienceWorkspace() {
           <footer className="workspace-footer">
             <p>Some professional work remains private. Project details are shared only with permission.</p>
             <div>
-              <Link className="action-text" href="/resume">Read my background <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <Link className="action-text" href="/resume">View work history <ArrowUpRight size={14} aria-hidden="true" /></Link>
               <a href={profile.github} className="action-text" target="_blank" rel="noopener noreferrer">Public GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
             </div>
           </footer>

@@ -1,19 +1,19 @@
 import Link from "next/link";
-import { ArrowUpRight, BedDouble, Handshake } from "lucide-react";
+import { ArrowUpRight, Briefcase, Handshake } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 
 const models = [
   {
-    title: "Direct hotel & resort projects",
-    Icon: BedDouble,
-    description: "Build or redesign a hotel website, make rooms easy to compare, connect a direct booking flow and improve speed on mobile.",
+    title: "Website projects for businesses",
+    Icon: Briefcase,
+    description: "Build or redesign your website, maintain a WordPress or Elementor site, or add language versions your team can update.",
     href: "/contact#audit-form",
     action: "Get a Free Website Audit",
   },
   {
-    title: "White-label agency & travel-tech partnerships",
+    title: "White-label agency partnerships",
     Icon: Handshake,
-    description: "Bring in frontend and full-stack support for Next.js, React, TypeScript, PHP and CodeIgniter projects, including TravelgateX and OTA API integration work. Schedule overlap with UK, EU, MENA or US teams as needed.",
+    description: "Bring me in for React and Next.js development, API integrations, or PHP and CodeIgniter support. I work with your designers and developers through pull requests, CI checks, and documented handoffs.",
     href: "/contact#contact-form",
     action: "Discuss a partnership",
   },
@@ -25,7 +25,7 @@ export function CollaborationModels() {
       <Container>
         <div className="section-heading">
           <h2 className="text-h2" id="collaboration-heading">How we can work together</h2>
-          <p className="text-body mt-3">Based in Lahore, Pakistan. Available remotely for hotels, resorts, digital agencies and travel startups worldwide.</p>
+          <p className="text-body mt-3">Hire me for a project or bring me into your team for ongoing development support.</p>
         </div>
         <div className="mt-7 grid gap-4 md:grid-cols-2">
           {models.map(({ title, Icon, description, href, action }) => (

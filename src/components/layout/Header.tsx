@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { navLinks } from "@/data/profile";
-import { serviceLandings } from "@/data/service-landings";
+import { serviceNavigationLinks } from "@/data/service-landings";
 import { BrandMark } from "@/components/layout/BrandMark";
 
 export function Header() {
@@ -63,10 +63,9 @@ export function Header() {
               <summary className="nav-link" data-current={servicesActive}>{link.label} <ChevronDown size={14} aria-hidden="true" /></summary>
               <ul className="services-navigation-links">
                 <li><Link href={link.href} aria-current={pathname === link.href ? "page" : undefined} onClick={() => services.current?.removeAttribute("open")}>All services</Link></li>
-                {serviceLandings.map(service => {
-                  const href = `/services/${service.slug}`;
-                  return <li key={service.slug}><Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => services.current?.removeAttribute("open")}>{service.shortLabel}</Link></li>;
-                })}
+                {serviceNavigationLinks.map(({ href, label }) => (
+                  <li key={href}><Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => services.current?.removeAttribute("open")}>{label}</Link></li>
+                ))}
               </ul>
             </details>
           ) : <Link key={link.href} href={link.href} className="nav-link" aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link>)}
@@ -79,14 +78,13 @@ export function Header() {
           <div key={link.href}>
             <Link href={link.href} className="nav-link" aria-current={pathname === link.href ? "page" : undefined} onClick={() => setIsOpen(false)}>{link.label}</Link>
             {link.href === "/services" && <ul className="mobile-services-links">
-              {serviceLandings.map(service => {
-                const href = `/services/${service.slug}`;
-                return <li key={service.slug}><Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setIsOpen(false)}>{service.shortLabel}</Link></li>;
-              })}
+              {serviceNavigationLinks.map(({ href, label }) => (
+                <li key={href}><Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setIsOpen(false)}>{label}</Link></li>
+              ))}
             </ul>}
           </div>
         ))}
-        <p className="mt-5 border-t border-border pt-5 text-xs text-muted">Based in Lahore. Available for remote hotel projects and agency partnerships.</p>
+        <p className="mt-5 border-t border-border pt-5 text-xs text-muted">Based in Lahore. Available for remote web projects and agency partnerships.</p>
       </nav>
     </header>
   );

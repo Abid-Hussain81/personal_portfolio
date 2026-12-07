@@ -13,8 +13,8 @@ export function CapabilitiesSection() {
           <ScrollReveal distance={20} duration={0.6} once>
             <div className="section-heading">
               <p className="text-eyebrow capabilities-eyebrow">Selected capabilities</p>
-              <h2 className="text-h2" id="capabilities-heading">Hospitality technology <em>in action.</em></h2>
-              <p className="text-lead">Try interactive demos of a hotel reservation flow, connected services and responsive website components.</p>
+              <h2 className="text-h2" id="capabilities-heading">Booking and web development demos</h2>
+              <p className="text-lead">Try a hotel reservation, see how an interface handles different API responses, or resize a set of website components. The demos use sample data.</p>
             </div>
           </ScrollReveal>
           <Link className="action-text capabilities-contact" href="/contact">

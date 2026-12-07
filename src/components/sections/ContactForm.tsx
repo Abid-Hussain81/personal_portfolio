@@ -106,7 +106,7 @@ export function ContactForm({ className }: ContactFormProps) {
         <label htmlFor="subject" className="mb-2 block text-sm font-medium text-foreground">
           Subject <span className="text-primary">*</span>
         </label>
-        <input id="subject" aria-required="true" aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "subject-error" : undefined} {...register("subject")} placeholder="Hotel website or agency partnership" className={inputClass + (errors.subject ? " border-red-500" : "")} />
+        <input id="subject" aria-required="true" aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "subject-error" : undefined} {...register("subject")} placeholder="Website update or agency partnership" className={inputClass + (errors.subject ? " border-red-500" : "")} />
         {errors.subject && <p id="subject-error" role="alert" className="mt-1 text-sm text-red-600">{errors.subject.message}</p>}
       </div>
       <div className="mt-5">

@@ -11,8 +11,8 @@ export function ProcessSection() {
         <ScrollReveal distance={24} duration={0.65} once>
           <SectionHeading
             className="process-showcase-heading"
-            title="From first conversation to final handover."
-            description="Four considered steps. One clear way forward."
+            title="How I run a web project"
+            description="We agree on what needs to work, review changes along the way, and finish with a handover your team can use."
           />
         </ScrollReveal>
         <ProcessShowcase steps={processSteps} />

@@ -18,3 +18,14 @@ export const serviceLandings = [
 
 export type ServiceLanding = (typeof serviceLandings)[number];
 export type ServiceLandingSlug = ServiceLanding["slug"];
+
+export const serviceNavigationLinks = [
+  { href: "/services#wordpress-maintenance", label: "WordPress & Elementor" },
+  { href: "/services#multilingual-websites", label: "Multilingual Websites" },
+  { href: "/services#deployment-support", label: "Website Deployment" },
+  { href: "/services/api-integration", label: "API Integration" },
+  ...serviceLandings.map(service => ({
+    href: `/services/${service.slug}`,
+    label: service.shortLabel,
+  })),
+];

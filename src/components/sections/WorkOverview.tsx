@@ -8,9 +8,9 @@ const caseStudies = [
     id: "hotel-details-and-availability",
     type: "Anonymized production work",
     title: "Hotel details and room availability before checkout",
-    challenge: "A travel platform needed hotel details and room availability to be available during the booking journey.",
-    contribution: "I used GraphQL to load the hotel details and check room availability in the frontend before checkout. I also collaborated on the TravelgateX integration.",
-    outcome: "The flow surfaced hotel details and checked room availability before guests proceeded to checkout.",
+    challenge: "Guests needed current room availability and hotel details while choosing where to stay.",
+    contribution: "I used GraphQL to fetch hotel details and check room availability before checkout. I also worked with the team on the TravelgateX integration.",
+    outcome: "Guests could see hotel details and check room availability before moving to checkout.",
     tools: ["GraphQL", "TravelgateX", "Booking flows"],
     href: "/services/booking-engine-integration",
     linkText: "Explore booking engine integration",
@@ -18,10 +18,10 @@ const caseStudies = [
   {
     id: "reservation-demo",
     type: "Interactive portfolio demo",
-    title: "A direct reservation from dates to confirmation",
-    challenge: "Show what a guest needs at each point in a direct reservation without relying on a live hotel system.",
-    contribution: "I built a mock booking flow with a themed date picker, room availability, a booking review and a confirmation screen.",
-    outcome: "Visitors can try the full sample journey and see the information a guest receives after confirming.",
+    title: "Direct hotel booking demo",
+    challenge: "Show what guests need at each step of a direct hotel booking.",
+    contribution: "I built a sample booking flow with a date picker, sample room availability, a booking review and a confirmation screen.",
+    outcome: "Try choosing dates, reviewing the booking and seeing a sample confirmation.",
     tools: ["Next.js", "React", "TypeScript"],
     href: "/#capabilities",
     linkText: "Try the reservation demo",
@@ -29,10 +29,10 @@ const caseStudies = [
   {
     id: "portfolio-mobile-performance",
     type: "AabiDev performance case study",
-    title: "Reducing startup work for an interactive homepage",
-    challenge: "A mobile Lighthouse audit flagged heavy startup work on the hospitality portfolio’s homepage.",
+    title: "Improving portfolio homepage performance",
+    challenge: "A mobile Lighthouse audit flagged heavy startup work on this portfolio’s homepage.",
     contribution: "I replaced the 3D badge’s physics engine with a lightweight spring animation, simplified scene lighting and prioritized the portrait image.",
-    outcome: "The local production build removed an 811 KiB physics download and retained the automatically rendered badge, tap and drag interactions, and reduced-motion fallback.",
+    outcome: "The local production build removed an 811 KiB physics download while preserving the 3D badge, tap and drag controls, and reduced-motion support.",
     tools: ["Next.js", "Three.js", "Lighthouse"],
     href: "/services/hotel-website-speed-optimization",
     linkText: "Explore website speed optimization",
@@ -65,10 +65,10 @@ export function WorkOverview() {
       </div>
       <InteriorPanel className="interior-cta">
         <div>
-          <h2>Have a similar project?</h2>
-          <p>Let’s look at your hotel website, how guests book today or where your team needs integration support.</p>
+          <h2>Need help with a website or integration?</h2>
+          <p>Tell me what you’re building or where your team needs support. If you want feedback on an existing site, request <Link className="font-semibold underline" href="/contact#audit-form">a free website audit</Link>.</p>
         </div>
-        <Link className="action-primary" href="/contact#audit-form">Get a Free Website Audit <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <Link className="action-primary" href="/contact#contact-form">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </InteriorPanel>
     </Container>
   );

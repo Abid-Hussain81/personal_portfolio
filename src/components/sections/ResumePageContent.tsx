@@ -40,7 +40,7 @@ export function ResumePageContent() {
             return <li key={certificate.id}>{certificate.url ? <a className="flex items-start gap-3" href={certificate.url} target="_blank" rel="noopener noreferrer">{content}</a> : <div className="flex items-start gap-3">{content}</div>}</li>;
           })}
         </ul></InteriorPanel></InteriorReveal>
-        <InteriorReveal><InteriorPanel><h2 className="resume-section-title">A project or role in mind?</h2><p className="interior-body">Let&apos;s discuss where I can support your team.</p><a className="action-text mt-3 break-all" href={"mailto:" + profile.email}>{profile.email}</a><br /><Link className="action-text mt-3" href="/contact">Start a conversation <ArrowUpRight size={15} aria-hidden="true" /></Link></InteriorPanel></InteriorReveal>
+        <InteriorReveal><InteriorPanel><h2 className="resume-section-title">A project or role in mind?</h2><p className="interior-body">I’m available for remote projects and agency partnerships.</p><a className="action-text mt-3 break-all" href={"mailto:" + profile.email}>{profile.email}</a><br /><Link className="action-text mt-3" href="/contact#contact-form">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></Link></InteriorPanel></InteriorReveal>
       </div>
     </div>
   </Container>;

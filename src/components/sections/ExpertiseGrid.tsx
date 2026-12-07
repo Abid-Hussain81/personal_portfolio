@@ -1,15 +1,15 @@
 "use client";
 
 import { motion, useInView, useReducedMotion, type Transition, type Variants } from "framer-motion";
-import { AppWindow, ArrowRight, CalendarDays, Code, Database, Gauge, PenTool, Wrench } from "lucide-react";
+import { AppWindow, ArrowRight, CalendarDays, Code, Database, Globe, Rocket, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 const compactCards = [
-  { id: "figma-to-code", Icon: PenTool, title: "Hotel website redesign", summary: "Refresh room pages for guests on any device.", chips: ["Components", "Breakpoints"] },
-  { id: "backend-support", Icon: Wrench, title: "Website maintenance", summary: "Fix site issues and keep your pages running.", chips: ["PHP", "CodeIgniter"] },
-  { id: "website-performance", Icon: Gauge, title: "Website speed", summary: "Help room pages load faster on mobile.", chips: ["Images", "Caching"] },
+  { id: "wordpress-maintenance", Icon: Wrench, title: "WordPress & Elementor", summary: "Build or fix pages and check that theme and plugin updates work.", chips: ["WordPress", "Elementor"] },
+  { id: "multilingual-websites", Icon: Globe, title: "Multilingual websites", summary: "Give visitors a language choice and your team an easy way to edit each version.", chips: ["Language switcher", "Content editing"] },
+  { id: "deployment-support", Icon: Rocket, title: "Website deployment", summary: "Review changes on a preview and release them through GitHub and Vercel.", chips: ["GitHub", "Vercel"] },
 ] as const;
 
 const spring = { type: "spring", stiffness: 280, damping: 22 } satisfies Transition;
@@ -129,8 +129,8 @@ export function ExpertiseGrid() {
           </div>
           <BookingVisual />
           <div className="expertise-feature-links">
-            <Link href="/services#web-applications">Hotel websites <ArrowRight size={11} aria-hidden="true" /></Link>
-            <Link href="/services#booking-platforms">Direct booking <ArrowRight size={11} aria-hidden="true" /></Link>
+            <Link href="/services/hotel-website-design">Hotel website design <ArrowRight size={11} aria-hidden="true" /></Link>
+            <Link href="/services/booking-engine-integration">Direct booking <ArrowRight size={11} aria-hidden="true" /></Link>
           </div>
         </motion.article>
       </ScrollReveal>
@@ -138,8 +138,8 @@ export function ExpertiseGrid() {
         <Link className="expertise-card expertise-card-api" href="/services/api-integration">
           <div className="expertise-feature-copy">
             <span className="expertise-badge">Connected systems</span>
-            <h3>Booking system integrations</h3>
-            <p>Connect your site to reservation and availability services.</p>
+            <h3>API integrations</h3>
+            <p>Connect your website or app to business tools, booking services, or existing APIs.</p>
           </div>
           <ApiVisual reducedMotion={reduceMotion} />
           <ArrowRight className="expertise-arrow" size={15} aria-hidden="true" />

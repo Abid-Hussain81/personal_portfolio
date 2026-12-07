@@ -66,7 +66,7 @@ const structuredData = {
       "@id": businessId,
       name: siteName,
       url: homeUrl,
-      description: "Hotel web design, direct booking engine integration, and remote engineering for hospitality businesses and agency partners.",
+      description: "Independent web development and website support for businesses and agencies, specializing in hotel websites, direct booking, and travel API integration.",
       founder: { "@id": personId },
       address,
       areaServed: "Worldwide",
