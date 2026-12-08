@@ -13,7 +13,7 @@ export function SkillsPreviewSection() {
               Web development <em>toolkit</em>
             </h2>
             <p className="text-lead">
-              React and Next.js for responsive interfaces, REST and GraphQL for integrations, and WordPress and Elementor for site maintenance.
+              React and Next.js for web apps, REST and GraphQL for integrations, and embeddings, vector search, and n8n for AI and automation work.
             </p>
           </div>
           <Link href="/skills" className="toolkit-full-link">

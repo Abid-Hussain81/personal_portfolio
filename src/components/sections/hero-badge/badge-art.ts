@@ -83,7 +83,8 @@ export function frontArtwork(photo: HTMLImageElement, profile: BadgeProfile, com
     ctx.restore();
 
     text(ctx, profile.name, inset, 441, "600 49px Arial, sans-serif");
-    text(ctx, profile.title, inset, 505, "500 22px Arial, sans-serif", muted);
+    text(ctx, profile.title[0], inset, 498, "500 21px Arial, sans-serif", muted);
+    text(ctx, profile.title[1], inset, 522, "500 21px Arial, sans-serif", muted);
 
     const { left, top, width: buttonWidth, height: buttonHeight } = resumeArea;
     fillRounded(ctx, left, top, buttonWidth, buttonHeight, 10, "#d9e5d2");

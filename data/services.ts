@@ -34,6 +34,13 @@ export const services: Service[] = [
     featured: true,
   },
   {
+    id: "ai-automation",
+    title: "AI Search & Workflow Automation",
+    description: "Build a document assistant that can point readers to its sources, add semantic search to your catalog, or automate tasks between your app and other tools with n8n and webhooks.",
+    icon: "code",
+    group: "web-development",
+  },
+  {
     id: "figma-to-code",
     title: "Figma to React Development",
     description: "Turn your designs into responsive pages and reusable components, with accessible controls and layouts that work across screen sizes.",

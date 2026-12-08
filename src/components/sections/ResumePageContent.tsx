@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import { ArrowUpRight, Award, Download } from "lucide-react";
 import { profile } from "@/data/profile";
+import { aiAutomationProjects } from "@/data/projects";
 import { resume } from "@/data/resume";
 import { Container } from "@/components/layout/Container";
 import { InteriorPanel, InteriorReveal } from "@/components/layout/InteriorPage";
@@ -27,6 +28,19 @@ export function ResumePageContent() {
               </ul>
             </article></InteriorReveal>)}
           </div>
+        </InteriorPanel>
+        <InteriorPanel>
+          <h2>Selected AI and automation projects</h2>
+          <ul className="mt-5 space-y-5">
+            {aiAutomationProjects.map(project => (
+              <li key={project.id}>
+                <h3 className="text-base font-medium">
+                  <Link className="action-text" href={`/projects#${project.id}`}>{project.title} <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">{project.contribution}</p>
+              </li>
+            ))}
+          </ul>
         </InteriorPanel>
       </div>
       <div className="interior-stack">

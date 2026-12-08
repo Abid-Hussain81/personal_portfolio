@@ -2,8 +2,10 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { InteriorPanel } from "@/components/layout/InteriorPage";
+import { aiAutomationProjects } from "@/data/projects";
 
 const caseStudies = [
+  ...aiAutomationProjects,
   {
     id: "hotel-details-and-availability",
     type: "Anonymized production work",
@@ -23,7 +25,7 @@ const caseStudies = [
     contribution: "I built a sample booking flow with a date picker, sample room availability, a booking review and a confirmation screen.",
     outcome: "Try choosing dates, reviewing the booking and seeing a sample confirmation.",
     tools: ["Next.js", "React", "TypeScript"],
-    href: "/#capabilities",
+    href: "/#booking-demo",
     linkText: "Try the reservation demo",
   },
   {
@@ -47,7 +49,7 @@ export function WorkOverview() {
           <InteriorPanel key={study.id} className="flex h-full flex-col items-start" tone="sage">
             <article aria-labelledby={study.id} className="flex h-full flex-col items-start">
               <p className="text-eyebrow text-[var(--sage-body)]">{study.type}</p>
-              <h2 className="text-h3 mt-2" id={study.id}>{study.title}</h2>
+              <h2 className="text-h3 mt-2 scroll-mt-28" id={study.id}>{study.title}</h2>
               <dl className="mt-4 grid gap-4 text-sm leading-relaxed text-muted-foreground">
                 <div><dt className="font-semibold text-foreground">Challenge</dt><dd>{study.challenge}</dd></div>
                 <div><dt className="font-semibold text-foreground">My contribution</dt><dd>{study.contribution}</dd></div>

@@ -9,6 +9,7 @@ import language from "@fortawesome/fontawesome-free/svgs/solid/language.svg";
 import layers from "@fortawesome/fontawesome-free/svgs/solid/layer-group.svg";
 import rocket from "@fortawesome/fontawesome-free/svgs/solid/rocket.svg";
 import shield from "@fortawesome/fontawesome-free/svgs/solid/shield-halved.svg";
+import workflow from "@fortawesome/fontawesome-free/svgs/solid/diagram-project.svg";
 import window from "@fortawesome/fontawesome-free/svgs/regular/window-maximize.svg";
 import wrench from "@fortawesome/fontawesome-free/svgs/solid/wrench.svg";
 
@@ -18,6 +19,7 @@ export const serviceIcons: Partial<Record<string, IconAsset>> = {
   "api-integrations": layers,
   "web-applications": code,
   "wordpress-maintenance": wordpress,
+  "ai-automation": workflow,
   "figma-to-code": figma,
   "multilingual-websites": language,
   "deployment-support": rocket,

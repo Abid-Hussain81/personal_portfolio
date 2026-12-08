@@ -10,7 +10,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
   title: "Contact & Free Website Audit",
-  description: `Request a free website audit or contact ${profile.name} about web development, WordPress maintenance, TravelTech integrations, or agency support.`,
+  description: `Contact ${profile.name} about custom web development, API integrations, AI search, or workflow automation. You can also request a free website audit.`,
   path: "/contact",
 });
 
@@ -19,8 +19,8 @@ export default function ContactPage() {
     <InteriorPage className="contact-page">
       <InteriorHero
         title="Let’s talk about"
-        accent="your web project."
-        description="Get feedback on your website, discuss a new build, or bring me in to support your agency or development team."
+        accent="your project."
+        description="Discuss a web app, API integration, AI feature, or workflow you want to automate. If you’d like feedback on an existing website, request a free audit."
       />
       <Container className="interior-content">
         <div className="contact-layout">
@@ -35,7 +35,7 @@ export default function ContactPage() {
             <div id="contact-form">
               <InteriorPanel className="contact-form-panel">
                 <h2 id="project-heading">Tell me about your project</h2>
-                <p>Share what you want to build or improve. Include a website link and your target timeline if you have them.</p>
+                <p>Share what you want to build or improve, the tools your team already uses, and your target timeline.</p>
                 <ContactForm className="interior-contact-form" />
               </InteriorPanel>
             </div>

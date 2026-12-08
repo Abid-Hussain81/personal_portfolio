@@ -6,10 +6,10 @@ import { PortraitFlip } from "@/components/animations/PortraitFlip";
 import { Container } from "@/components/layout/Container";
 import { HeroBadge } from "@/components/sections/hero-badge/HeroBadge";
 
-const specialties = ["API Integrations", "Web Development", "TravelTech"];
+const specialties = ["API Integrations", "Web Development", "AI & Automation", "TravelTech"];
 const badgeProfile = {
   name: profile.name,
-  title: profile.specialization,
+  title: profile.roleParts,
   location: profile.location,
   // The fixed-size Next image URL uses the 2x candidate, sized for the badge texture.
   photoUrl: getImageProps({ src: "/Profile.jpg", alt: "", width: 192, height: 226 }).props.src,
@@ -29,8 +29,8 @@ export function HeroSection() {
             </p>
             <p className="hero-intro">Hi, I&apos;m {profile.name}.</p>
             <h1 id="hero-heading" className="text-display hero-heading">
-              <span>API integrations</span>{" "}
-              <span className="hero-heading-accent">&amp; custom web apps.</span>
+              <span>{profile.roleParts[0]}</span>{" "}
+              <span className="hero-heading-accent"><span className="sr-only">| </span>{profile.roleParts[1]}</span>
             </h1>
             <p className="hero-description">{profile.subheadline}</p>
             <div className="hero-actions">
@@ -52,7 +52,7 @@ export function HeroSection() {
                       <div className="portrait-image"><Image src="/Profile.jpg" alt="" fill sizes="(min-width: 1024px) 260px, 208px" className="object-cover" loading="eager" fetchPriority="high" /></div>
                       <figcaption className="portrait-caption">
                         <p className="portrait-name">{profile.name}</p>
-                        <p className="portrait-role">{badgeProfile.title}</p>
+                        <p className="portrait-role">{profile.role}</p>
                       </figcaption>
                     </figure>
                   }

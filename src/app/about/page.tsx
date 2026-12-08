@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Check, Download, MapPin } from "lucide-react";
 import { profile, stats } from "@/data/profile";
 import { Container } from "@/components/layout/Container";
@@ -14,8 +15,8 @@ import { CollaborationModels } from "@/components/sections/CollaborationModels";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Abid Hussain, Full-Stack Web Developer",
-  description: `Meet ${profile.name}, a full-stack web developer in ${profile.location} who works with businesses and agencies on websites, web apps, and TravelTech integrations.`,
+  title: `${profile.name}, Full-Stack Developer & AI Engineer`,
+  description: `Meet ${profile.name}, a full-stack developer in ${profile.location} building web apps, document assistants, and n8n workflows, with a specialty in TravelTech.`,
   path: "/about",
 });
 
@@ -23,9 +24,8 @@ export default function AboutPage() {
   return (
     <InteriorPage>
       <InteriorHero
-        title="Full-stack web developer"
-        accent="specializing in TravelTech."
-        description="I build websites and web applications for businesses and agencies, from WordPress sites to React applications and hotel booking integrations."
+        title="About Abid Hussain"
+        description="I build custom web apps and API integrations for businesses and agencies. My work spans hotel booking, AI-powered search, and workflow automation."
       />
 
       <Container className="interior-content">
@@ -35,6 +35,14 @@ export default function AboutPage() {
               <InteriorPanel>
                 <h2>About my work</h2>
                 <p className="interior-body">{profile.about}</p>
+              </InteriorPanel>
+            </InteriorReveal>
+
+            <InteriorReveal>
+              <InteriorPanel tone="sage">
+                <h2>How I use AI and automation</h2>
+                <p className="interior-body">Folio uses embeddings to find relevant passages in PDFs and answer questions from them. Zibra uses embeddings to help shoppers find fashion products by meaning as well as keywords. I’ve also used n8n to connect application events to automated workflows.</p>
+                <Link href="/projects#folio-document-assistant" className="action-text mt-3">See the projects <ArrowRight size={16} aria-hidden="true" /></Link>
               </InteriorPanel>
             </InteriorReveal>
 
@@ -95,7 +103,7 @@ export default function AboutPage() {
                   />
                 </div>
                 <h2 className="about-profile-name">{profile.name}</h2>
-                <p className="about-profile-role">{profile.specialization}</p>
+                <p className="about-profile-role">{profile.role}</p>
                 <p className="about-profile-role flex items-center gap-2">
                   <MapPin size={16} aria-hidden="true" />
                   {profile.location}

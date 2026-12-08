@@ -12,7 +12,7 @@ export function FeaturedServicesSection() {
           <div className="expertise-intro">
             <div>
               <p className="expertise-eyebrow">Expertise</p>
-              <h2 className="text-h2" id="expertise-heading">Web services and TravelTech</h2>
+              <h2 className="text-h2" id="expertise-heading">Web development and integrations</h2>
             </div>
             <Link className="action-text" href="/services">
               Explore all services <ArrowRight size={14} aria-hidden="true" />
@@ -20,6 +20,9 @@ export function FeaturedServicesSection() {
           </div>
         </ScrollReveal>
         <ExpertiseGrid />
+        <Link className="action-text mt-5" href="/services#ai-automation">
+          Explore AI search and workflow automation <ArrowRight size={14} aria-hidden="true" />
+        </Link>
       </Container>
     </section>
   );

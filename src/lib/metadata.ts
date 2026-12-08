@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { profile } from "@/data/profile";
 
 export const siteDescription =
-  "I help businesses and agencies integrate APIs and payment gateways, build custom websites and apps, and develop and maintain WordPress sites. For travel teams, I connect hotel suppliers and build direct booking flows with live room availability checks.";
+  "I connect APIs and payment gateways, build custom web apps, and integrate AI search, document assistants, and workflow automation. I specialize in hotel booking and travel supplier integrations.";
 
 export const siteName = "AabiDev";
 export const siteTitleTemplate = `%s | ${siteName}`;
-export const homepageTitle = `Full-Stack Web Development & TravelTech | ${siteName}`;
+export const homepageTitle = `${profile.role} | ${siteName}`;
 
 type PageMetadataOptions = {
   title?: string;
@@ -27,7 +27,7 @@ export function createMetadata({
   const url = new URL(path, profile.siteUrl).href;
   const socialImage = image
     ? { url: new URL(image, profile.siteUrl).href, alt: pageTitle }
-    : { url: new URL("/social-preview", profile.siteUrl).href, width: 1200, height: 630, alt: `${profile.name}, ${profile.specialization}` };
+    : { url: new URL("/social-preview", profile.siteUrl).href, width: 1200, height: 630, alt: `${profile.name}, ${profile.role}` };
 
   return {
     ...(title ? { title } : {}),

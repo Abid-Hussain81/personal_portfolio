@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: testimonials.length ? "Client Testimonials" : "Work History & Project Examples",
     description: testimonials.length
       ? "Read feedback from clients and collaborators about working with Abid Hussain."
-      : "Find Abid Hussain’s work history, TravelTech case studies and LinkedIn profile.",
+      : "Find Abid Hussain’s work history, AI and automation projects, TravelTech case studies, and LinkedIn profile.",
     path: "/testimonials",
   }),
   robots: { index: testimonials.length > 0, follow: true },
@@ -27,7 +27,7 @@ export default function TestimonialsPage() {
       <>
         <PageHeader
           title="Work history and project examples"
-          description="See the teams I’ve worked with and what I contributed to web development and TravelTech projects."
+          description="See the teams I’ve worked with and explore my projects in web development, AI, automation, and TravelTech."
         />
         <Container className="section-pad">
           <div className="flex flex-wrap gap-6">

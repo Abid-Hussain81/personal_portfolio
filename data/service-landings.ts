@@ -23,6 +23,7 @@ export const serviceNavigationLinks = [
   { href: "/services/api-integration", label: "API & Supplier Integrations" },
   { href: "/services#web-applications", label: "Custom Web Development" },
   { href: "/services#wordpress-maintenance", label: "WordPress Development & Maintenance" },
+  { href: "/services#ai-automation", label: "AI Search & Workflow Automation" },
   { href: "/services#multilingual-websites", label: "Multilingual Websites" },
   { href: "/services#deployment-support", label: "Website Deployment" },
   ...serviceLandings.map(service => ({

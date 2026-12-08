@@ -13,7 +13,7 @@ const models = [
   {
     title: "White-label agency partnerships",
     Icon: Handshake,
-    description: "Bring me in for React and Next.js development, API integrations, or PHP and CodeIgniter support. I work with your designers and developers through pull requests, CI checks, and documented handoffs.",
+    description: "Bring me in for React and Next.js development, API integrations, or AI search and workflow automation. I work with your designers and developers through pull requests, CI checks, and documented handoffs.",
     href: "/contact#contact-form",
     action: "Discuss a partnership",
   },

@@ -13,9 +13,9 @@ import { ServiceAuditLink } from "./service-landing-page";
 import "./services-overview.css";
 
 export const metadata: Metadata = createMetadata({
-  title: "Web Development, WordPress & TravelTech Services",
+  title: "Web Development, AI & Automation Services",
   description:
-    "API, supplier, and payment gateway integrations, custom web development, and WordPress and Elementor support for businesses, agencies, and TravelTech teams.",
+    "Get API and payment integrations, custom web development, WordPress support, AI search, and workflow automation for businesses and agencies.",
   path: "/services",
 });
 
@@ -102,9 +102,9 @@ export default function ServicesPage() {
   return (
     <InteriorPage className="services-overview">
       <InteriorHero
-        title="Web development"
-        accent="services."
-        description="I connect APIs and travel suppliers, build websites and web apps, and develop and maintain WordPress sites for businesses and agencies. My TravelTech work includes hotel websites and direct booking systems."
+        title="Web development, AI"
+        accent="and automation services."
+        description="I connect APIs and payment gateways, build websites and apps, and develop and maintain WordPress sites. I can also add AI search or automate a workflow in your existing app. My TravelTech services cover hotel websites and direct booking."
       >
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link href="/contact#contact-form" className="action-primary">
@@ -112,6 +112,9 @@ export default function ServicesPage() {
           </Link>
           <Link href="#traveltech" className="action-text">
             Explore TravelTech services <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
+          </Link>
+          <Link href="#ai-automation" className="action-text">
+            Explore AI and automation <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
           </Link>
         </div>
       </InteriorHero>

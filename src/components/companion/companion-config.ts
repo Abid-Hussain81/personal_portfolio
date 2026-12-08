@@ -31,7 +31,7 @@ type Suggestion = { id: string; text: string; label: string; href: string; actio
 export const greetings = {
   hero: { id: "hero", text: "Hey! Let me show you around.", label: "Explore my work", href: "/projects", action: "portfolio" },
   expertise: { id: "expertise", text: "Need help building something for your team?", label: "Explore services", href: "/services", action: "portfolio" },
-  capabilities: { id: "capabilities", text: "Try the interactive booking demo!", label: "Explore demos", href: "/#capabilities", action: "portfolio" },
+  capabilities: { id: "capabilities", text: "Try asking the document assistant a question.", label: "Explore demos", href: "/#capabilities", action: "portfolio" },
   approach: { id: "approach", text: "Curious how we could work together?", label: "See the approach", href: "/#approach", action: "portfolio" },
   experience: { id: "experience", text: "Want to know more about Abid?", label: "View experience", href: "/#experience", action: "portfolio" },
   toolkit: { id: "toolkit", text: "Looking for a React or Next.js developer?", label: "Explore skills", href: "/skills", action: "portfolio" },

@@ -1,8 +1,36 @@
 export const capabilityDemos = [
   {
+    id: "document-assistant",
+    title: "Get answers from your documents",
+    description: "Try a sample of Folio, my PDF assistant. Ask about a returns policy and see the source behind an answer, or what happens when the document doesn’t cover your question.",
+    preview: "Ask a sample question",
+    architecture: {
+      flow: [
+        { title: "Index the document", detail: "Split PDFs into passages and embed them with their page references." },
+        { title: "Retrieve relevant passages", detail: "Search for text that matches the meaning of the question." },
+        { title: "Answer from the source", detail: "Give Gemini the passages to work from and decline when there isn’t enough evidence." },
+      ],
+      stack: ["FastAPI", "Text embeddings", "Pinecone", "Gemini"],
+    },
+  },
+  {
+    id: "webhook",
+    title: "Connect apps with webhooks",
+    description: "Send a sample event or check its delivery status. See how an app can respond when a workflow is accepted, rate-limited, or temporarily unavailable.",
+    preview: "Webhook delivery",
+    architecture: {
+      flow: [
+        { title: "Send the event", detail: "Send an event ID that the receiving workflow can use to recognize repeat deliveries." },
+        { title: "Read the response", detail: "Distinguish an accepted event from a rate limit or service outage." },
+        { title: "Retry with the same ID", detail: "Keep the event ID stable so a retry can update the same delivery instead of creating a duplicate." },
+      ],
+      stack: ["Webhooks", "HTTP status codes", "JSON fixtures"],
+    },
+  },
+  {
     id: "booking",
-    title: "Take reservations on your hotel website",
-    description: "Give guests a direct way to check availability, compare rooms and see their stay total before they book. Try the reservation flow with sample dates and rates.",
+    title: "Direct hotel booking",
+    description: "Choose dates, compare available rooms, and review the stay total before confirming a sample reservation.",
     preview: "Book a stay",
     architecture: {
       flow: [
@@ -11,34 +39,6 @@ export const capabilityDemos = [
         { title: "Confirm the selection", detail: "Carry the chosen room, dates and total into the confirmation." },
       ],
       stack: ["Next.js", "React state", "TypeScript"],
-    },
-  },
-  {
-    id: "dashboard",
-    title: "Show guests which rooms are available",
-    description: "See how a booking integration can show available rooms and rates, or give guests a clear next step when a provider is unavailable.",
-    preview: "Room lookup",
-    architecture: {
-      flow: [
-        { title: "Build the request", detail: "Pair a GET endpoint with a sample response scenario." },
-        { title: "Wait for a response", detail: "Show pending state while the simulated request resolves." },
-        { title: "Render the result", detail: "Pair the HTTP status with the formatted JSON body." },
-      ],
-      stack: ["React state", "HTTP status codes", "JSON fixtures"],
-    },
-  },
-  {
-    id: "design-system",
-    title: "Responsive website components",
-    description: "See how page components adapt across screen sizes.",
-    preview: "Component library",
-    architecture: {
-      flow: [
-        { title: "Map design tokens", detail: "Translate typography, color and spacing into shared CSS values." },
-        { title: "Compose typed components", detail: "Use the same card component with different project data." },
-        { title: "Adapt the layout", detail: "Let the preview container control the grid columns." },
-      ],
-      stack: ["Figma", "Next.js", "TypeScript", "CSS container queries"],
     },
   },
 ] as const;

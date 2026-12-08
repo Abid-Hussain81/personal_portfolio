@@ -6,13 +6,7 @@
   justify-content: space-between;
   gap: .65rem 2rem;
 }
-.capabilities-eyebrow { margin-bottom: .55rem; color: var(--accent); }
 .capabilities-intro h2 { text-wrap: pretty; }
-.capabilities-intro h2 em {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  color: var(--primary);
-}
 .capabilities-intro .text-lead { margin-top: .65rem; }
 .capabilities-contact { flex-shrink: 0; }
 
@@ -31,6 +25,7 @@
   gap: 1.15rem;
   min-width: 0;
   height: 100%;
+  scroll-margin-top: 7rem;
   padding: clamp(.85rem, 2vw, 1.5rem);
   border: 1px solid var(--border);
   border-radius: 1.25rem;
@@ -172,7 +167,7 @@
 .capability-date-trigger svg { flex: none; color: var(--accent); }
 .capability-date-trigger:is(:hover, [aria-expanded="true"]) { border-color: var(--sage-action-edge); }
 .capability-date-picker + .capability-stay-note { margin-top: .55rem; }
-.capability-entry-featured:has(.capability-calendar) { z-index: 2; }
+.capability-entry:has(.capability-calendar) { z-index: 2; }
 .capability-calendar {
   position: absolute;
   z-index: 1;
@@ -314,35 +309,15 @@
 .capability-json [data-token="string"] { color: #c4e1ab; }
 .capability-json [data-token="number"] { color: #f3dd98; }
 
-.capability-component-preview {
-  container: capability-projects / inline-size;
-  width: 100%;
-  min-height: 12.5rem;
-  margin-inline: auto;
-  padding: .75rem;
-  border: 1px solid var(--sage-edge);
-  border-radius: .6rem;
-  background: #fcfaf2;
+.capability-document-result { display: grid; align-content: start; gap: .4rem; min-height: 10rem; }
+.capability-document-result blockquote {
+  margin: .25rem 0 0;
+  padding: .35rem 0 .35rem .7rem;
+  border-inline-start: 2px solid var(--sage-edge);
+  color: var(--sage-body);
+  font-size: .8125rem;
 }
-.capability-component-preview[data-compact="true"] { width: min(100%, 13rem); }
-.capability-projects-title { font-size: .9rem; font-weight: 650; }
-.capability-project-grid { display: grid; gap: .5rem; margin-top: .55rem; }
-.capability-project-tile {
-  display: grid;
-  gap: .12rem;
-  min-width: 0;
-  padding: .6rem;
-  border: 1px solid var(--sage-edge);
-  border-radius: .45rem;
-  background: var(--card);
-  font-size: .81rem;
-  line-height: 1.3;
-}
-.capability-project-tile span, .capability-project-tile small { color: var(--sage-body); }
-.capability-project-tile small { margin-top: .3rem; font-size: .71rem; }
-@container capability-projects (min-width: 14.25rem) {
-  .capability-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+.capability-document-result cite { font-style: normal; font-weight: 650; }
 
 .capability-implementation { display: grid; gap: .65rem; }
 .capability-implementation h5 { font-size: .875rem; font-weight: 650; }

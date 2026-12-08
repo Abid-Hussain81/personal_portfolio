@@ -4,9 +4,9 @@ import { ResumePageContent } from "@/components/sections/ResumePageContent";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Full-Stack Web Development Experience & Resume",
+  title: "Full-Stack, AI & Automation Experience and Resume",
   description:
-    "Read Abid Hussain’s work history in React, Next.js, WordPress maintenance and travel API integrations. Download his resume as a PDF.",
+    "Read Abid Hussain’s work history and see selected projects in semantic search, document assistants, and n8n automation. Download the résumé as a PDF.",
   path: "/resume",
 });
 
@@ -14,9 +14,9 @@ export default function ResumePage() {
   return (
     <InteriorPage className="experience-page">
       <InteriorHero
-        title="Web development"
-        accent="experience"
-        description="My work building responsive applications, maintaining WordPress sites and integrating APIs for travel platforms."
+        title="Experience"
+        accent="and résumé."
+        description="My work on production web apps and travel API integrations, plus projects in AI search, document question answering, and workflow automation."
       />
       <ResumePageContent />
     </InteriorPage>

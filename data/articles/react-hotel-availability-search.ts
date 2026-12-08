@@ -107,7 +107,7 @@ export function RoomResults({ query, loadRooms, editDates, selectRoom }) {
         "Select a room and change the dates again. Clear the selected offer before advancing to checkout. The new stay needs its own availability check.",
       ],
       links: [
-        { label: "Try the portfolio’s sample direct booking flow", href: "/#capabilities" },
+        { label: "Try the portfolio’s sample direct booking flow", href: "/#booking-demo" },
         { label: "Recheck a room’s price and availability before checkout", href: "/blog/hotel-booking-price-recheck" },
         { label: "Get help integrating a hotel availability API", href: "/services/api-integration" },
       ],

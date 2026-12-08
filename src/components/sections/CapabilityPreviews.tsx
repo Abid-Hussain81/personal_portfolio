@@ -154,23 +154,35 @@ export function BookingPreview() {
 }
 
 const endpoints = {
-  "/availability": { label: "Room availability", body: { availableRooms: 2, currency: "USD", from: 128 } },
-  "/rooms": { label: "Room options", body: { rooms: ["Garden double", "Terrace suite"], count: 2 } },
+  "/events": {
+    label: "Send an event",
+    method: "POST",
+    status: "202 Accepted",
+    message: "The workflow accepted the event and queued it for processing.",
+    body: { eventId: "evt_demo_014", status: "queued" },
+  },
+  "/events/evt_demo_014": {
+    label: "Check delivery status",
+    method: "GET",
+    status: "200 OK",
+    message: "The event was processed and a test notification receipt was recorded.",
+    body: { eventId: "evt_demo_014", status: "processed", receipt: "recorded" },
+  },
 } as const;
 
 const apiResponses = {
-  healthy: { label: "Normal service", status: "200 OK", error: null, message: null },
+  healthy: { label: "Normal service", error: null },
   unavailable: {
     label: "Service outage",
     status: "503 Unavailable",
     error: { code: "SERVICE_UNAVAILABLE", retryAfter: 30 },
-    message: "The booking service is temporarily unavailable. Guests can try again shortly.",
+    message: "The workflow is temporarily unavailable. Try the same request again in 30 seconds.",
   },
   limited: {
     label: "Busy service",
-    status: "429 Rate limit",
+    status: "429 Too Many Requests",
     error: { code: "RATE_LIMIT", retryAfter: 60 },
-    message: "The booking service is busy. Guests can try again shortly.",
+    message: "The workflow has reached its rate limit. Wait 60 seconds before retrying.",
   },
 } as const;
 
@@ -190,17 +202,15 @@ function JsonResponse({ value }: { value: object }) {
   );
 }
 
-export function DashboardPreview({ children }: { children: ReactNode }) {
-  const [endpoint, setEndpoint] = useState<Endpoint>("/availability");
+export function WebhookPreview({ children }: { children: ReactNode }) {
+  const [endpoint, setEndpoint] = useState<Endpoint>("/events");
   const [scenario, setScenario] = useState<Scenario>("healthy");
   const [pending, setPending] = useState(false);
   const [response, setResponse] = useState({ endpoint, scenario });
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const result = apiResponses[response.scenario];
-  const roomData = endpoints[response.endpoint].body;
-  const roomSummary = "availableRooms" in roomData
-    ? `${roomData.availableRooms} rooms available from ${money.format(roomData.from)} per night.`
-    : `Room options include ${roomData.rooms.join(" and ")}.`;
+  const request = endpoints[response.endpoint];
+  const displayedEndpoint = pending ? endpoint : response.endpoint;
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -217,7 +227,7 @@ export function DashboardPreview({ children }: { children: ReactNode }) {
     <>
       <div className="capability-request-fields">
         <label>
-          Look up
+          Request
           <select value={endpoint} disabled={pending} onChange={event => setEndpoint(event.target.value as Endpoint)}>
             {(Object.keys(endpoints) as Endpoint[]).map(path => (
               <option value={path} key={path}>{endpoints[path].label}</option>
@@ -233,21 +243,21 @@ export function DashboardPreview({ children }: { children: ReactNode }) {
           </select>
         </label>
         <button type="button" className="capability-primary-button" aria-disabled={pending} onClick={runRequest}>
-          {pending ? "Checking…" : "Run check"}
+          {pending ? "Sending…" : "Run request"}
         </button>
       </div>
       <p className="capability-result" role="status">
-        {pending ? "Checking sample room data…" : result.message ?? roomSummary}
+        {pending ? "Waiting for the simulated response…" : result.error ? result.message : request.message}
       </p>
       <CapabilityTechnicalView>
         <div className="capability-response-heading">
-          <code>GET {pending ? endpoint : response.endpoint}</code>
+          <code>{endpoints[displayedEndpoint].method} {displayedEndpoint}</code>
           <span data-status={pending ? "pending" : result.error ? "error" : "success"}>
-            {pending ? "Waiting for response" : result.status}
+            {pending ? "Waiting for response" : result.error ? result.status : request.status}
           </span>
         </div>
         <div className="capability-response" aria-busy={pending}>
-          {pending ? <p>Sending simulated request…</p> : <JsonResponse value={result.error ?? roomData} />}
+          {pending ? <p>Sending simulated request…</p> : <JsonResponse value={result.error ?? request.body} />}
         </div>
         {children}
       </CapabilityTechnicalView>
@@ -255,37 +265,49 @@ export function DashboardPreview({ children }: { children: ReactNode }) {
   );
 }
 
-const projects = [
-  { name: "Client portal", area: "Account views", status: "In progress" },
-  { name: "Booking dashboard", area: "Reservation views", status: "In review" },
+const sampleQuestions = [
+  {
+    label: "Return window",
+    question: "How long do I have to return an item?",
+    answer: "You can return unused items within 30 days of delivery with proof of purchase.",
+    source: "Unused items are eligible for return within 30 days of delivery. Proof of purchase is required.",
+  },
+  {
+    label: "Refund timing",
+    question: "When will I get my refund?",
+    answer: "Once the store approves your return, allow five to ten business days for the refund.",
+    source: "Approved returns are refunded to the original payment method within five to ten business days.",
+  },
+  {
+    label: "Gift exchanges",
+    question: "Can I exchange a gift without a receipt?",
+    answer: "The sample policy doesn’t cover gift exchanges without a receipt. Ask the store for help.",
+    source: null,
+  },
 ] as const;
 
-function ProjectTile({ project }: { project: (typeof projects)[number] }) {
-  return (
-    <li className="capability-project-tile">
-      <strong>{project.name}</strong>
-      <span>{project.area}</span>
-      <small>{project.status}</small>
-    </li>
-  );
-}
-
-export function DesignSystemPreview() {
-  const [compact, setCompact] = useState(false);
+export function DocumentAssistantPreview() {
+  const [active, setActive] = useState(0);
+  const selected = sampleQuestions[active];
 
   return (
     <>
-      <div className="capability-segmented" role="group" aria-label="Preview viewport">
-        <button type="button" aria-pressed={!compact} onClick={() => setCompact(false)}>Desktop</button>
-        <button type="button" aria-pressed={compact} onClick={() => setCompact(true)}>Mobile</button>
+      <div className="capability-segmented" role="group" aria-label="Sample document questions">
+        {sampleQuestions.map(({ label }, index) => (
+          <button key={label} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>
+            {label}
+          </button>
+        ))}
       </div>
-      <div className="capability-component-preview" data-compact={compact}>
-        <div className="capability-projects">
-          <strong className="capability-projects-title">Projects</strong>
-          <ul className="capability-project-grid">
-            {projects.map(project => <ProjectTile project={project} key={project.name} />)}
-          </ul>
-        </div>
+      <div className="capability-result capability-document-result" aria-live="polite">
+        <strong>{selected.question}</strong>
+        <p>{selected.answer}</p>
+        {selected.source && (
+          <blockquote>
+            <cite>Sample returns policy, p. 1</cite>
+            <p>{selected.source}</p>
+          </blockquote>
+        )}
       </div>
     </>
   );

@@ -117,3 +117,39 @@ const projectDrafts: Project[] = [
 
 export const projects = projectDrafts.filter((project) => project.published === true);
 export const featuredProjects = projects.filter((p) => p.featured);
+
+export const aiAutomationProjects = [
+  {
+    id: "folio-document-assistant",
+    type: "AI project",
+    title: "Folio PDF document assistant",
+    challenge: "Help readers find answers in a collection of PDFs without opening every document.",
+    contribution: "I built a PDF question-answering app that chunks and embeds documents, retrieves relevant passages, and passes them to Gemini to generate an answer.",
+    outcome: "Readers can ask for page references. If the documents provide too little evidence, the assistant explains that it couldn’t find an answer.",
+    tools: ["React", "FastAPI", "Gemini", "Pinecone"],
+    href: "/services#ai-automation",
+    linkText: "Explore document assistant development",
+  },
+  {
+    id: "zibra-product-search",
+    type: "Full-stack search project",
+    title: "Zibra fashion product search",
+    challenge: "Help shoppers find relevant fashion products when they describe an item differently from the store’s catalog.",
+    contribution: "I built hybrid search that combines keyword matches with text embeddings in Typesense. The app applies its product eligibility rules before ranking results.",
+    outcome: "Shoppers can search by product terms or describe what they want. Both kinds of match contribute to the same ranked list.",
+    tools: ["Next.js", "NestJS", "Typesense", "Text embeddings"],
+    href: "/services#ai-automation",
+    linkText: "Explore product search development",
+  },
+  {
+    id: "borrowing-workflow-automation",
+    type: "Automation prototype",
+    title: "Borrowing request workflow automation",
+    challenge: "Send a borrowing event to a workflow and record its result without adding duplicate activity when it retries.",
+    contribution: "I connected a Convex borrowing app to n8n with signed webhooks and used event IDs to deduplicate notification receipts.",
+    outcome: "A local borrowing request triggered n8n and returned a test notification receipt to the app.",
+    tools: ["Convex", "n8n", "Webhooks"],
+    href: "/contact#contact-form",
+    linkText: "Discuss workflow automation",
+  },
+] as const;

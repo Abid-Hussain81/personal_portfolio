@@ -2,9 +2,17 @@
 
 ## Identity and purpose
 
-- Abid Hussain, **Full Stack Developer (Frontend Focused)**, based in Lahore, Pakistan.
-- The portfolio presents Abid as a full-stack web developer for businesses and agencies, specializing in TravelTech. The current booking guides show that specialization with concrete examples.
+- Abid Hussain, **Full-Stack Developer | AI & Automation Engineer**, based in Lahore, Pakistan.
+- The portfolio presents Abid’s work in full-stack development, API integrations, AI search, and workflow automation. TravelTech remains his industry specialty. The published booking guides show that specialty in practice.
 - GitHub profile is [Abid-Hussain81](https://github.com/Abid-Hussain81). Public links and profile copy are maintained in `data/profile.ts`.
+
+## December 8, 2026 positioning update
+
+The website and downloadable résumé use Abid’s approved title. The Projects page presents Folio’s PDF question answering, Zibra’s hybrid product search, and a locally tested borrowing automation prototype. Describe Zibra’s embedding-based search separately from its rule-based recommendations. Describe the borrowing workflow as a local prototype with a test notification receipt. The existing hotel service pages and published booking guides retain their focus. No new articles or routes were added as part of this update.
+
+Before the production push, all 14 sitemap URLs passed local checks for distinct title and description tags, canonical URLs, Open Graph and Twitter metadata, and valid JSON-LD. Chrome checks covered the hero at widths from 320px to 1440px, the AI toolkit tab, mobile interior pages, and the updated résumé download. Google indexing of the refreshed copy is unverified.
+
+The homepage demo section now leads with a simulated Folio document assistant and a sample webhook workflow. The reservation demo remains available at `/#booking-demo`, linked from Projects and the hotel availability article. The production build and local browser checks verified the new demos and booking confirmation.
 
 ## December 7, 2026 content positioning
 

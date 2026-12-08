@@ -24,7 +24,7 @@ export function Footer() {
               <span className="footer-brand-mark"><BrandMark /></span>
               {siteName}
             </Link>
-            <p className="footer-role">{profile.specialization} specializing in TravelTech.</p>
+            <p className="footer-role">{profile.role}</p>
             <p className="footer-location">{profile.location} · Remote worldwide</p>
             <div className="footer-contact">
               <Link className="footer-project-link" href="/contact#contact-form">
@@ -42,7 +42,7 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <nav aria-label="Web development services">
+          <nav aria-label="Services">
             <Link className="footer-label footer-services-link" href="/services">
               Services <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
