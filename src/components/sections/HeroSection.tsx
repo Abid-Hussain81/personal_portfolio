@@ -7,12 +7,13 @@ import { Container } from "@/components/layout/Container";
 import { HeroBadge } from "@/components/sections/hero-badge/HeroBadge";
 
 const specialties = ["SaaS MVPs", "Online payments", "Booking platforms", "AI chatbots"];
+const badgePhoto = "/hero/abid-neutral.webp";
 const badgeProfile = {
   name: profile.name,
-  title: profile.roleParts,
+  title: ["Next.js Developer", "Booking Platforms & SaaS MVPs"] as const,
   location: profile.location,
   // The fixed-size Next image URL uses the 2x candidate, sized for the badge texture.
-  photoUrl: getImageProps({ src: "/Profile.jpg", alt: "", width: 192, height: 226 }).props.src,
+  photoUrl: getImageProps({ src: badgePhoto, alt: "", width: 192, height: 226 }).props.src,
   resumeUrl: profile.resumeUrl,
   specialties,
 };
@@ -52,10 +53,10 @@ export function HeroSection() {
                 <PortraitFlip
                   front={
                     <figure>
-                      <div className="portrait-image"><Image src="/Profile.jpg" alt="" fill sizes="(min-width: 1024px) 260px, 208px" className="object-cover" loading="eager" fetchPriority="high" /></div>
+                      <div className="portrait-image"><Image src={badgePhoto} alt="" fill sizes="(min-width: 456px) 240px, 224px" className="object-cover" loading="eager" fetchPriority="high" /></div>
                       <figcaption className="portrait-caption">
                         <p className="portrait-name">{profile.name}</p>
-                        <p className="portrait-role">{profile.role}</p>
+                        <p className="portrait-role">{badgeProfile.title[0]}<br />{badgeProfile.title[1]}</p>
                       </figcaption>
                     </figure>
                   }
