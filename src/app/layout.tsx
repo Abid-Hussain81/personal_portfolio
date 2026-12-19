@@ -66,7 +66,7 @@ const structuredData = {
       "@id": businessId,
       name: siteName,
       url: homeUrl,
-      description: "Independent web development, API integration, AI search, and workflow automation for businesses and agencies, with a specialty in TravelTech and direct hotel booking.",
+      description: "Development of booking platforms, SaaS products and AI chatbots, including travel supplier integrations, authentication and payments.",
       founder: { "@id": personId },
       address,
       areaServed: "Worldwide",

@@ -6,7 +6,7 @@ import { PortraitFlip } from "@/components/animations/PortraitFlip";
 import { Container } from "@/components/layout/Container";
 import { HeroBadge } from "@/components/sections/hero-badge/HeroBadge";
 
-const specialties = ["API Integrations", "Web Development", "AI & Automation", "TravelTech"];
+const specialties = ["Booking platforms", "SaaS products", "AI chatbots", "API integrations"];
 const badgeProfile = {
   name: profile.name,
   title: profile.roleParts,
@@ -29,18 +29,21 @@ export function HeroSection() {
             </p>
             <p className="hero-intro">Hi, I&apos;m {profile.name}.</p>
             <h1 id="hero-heading" className="text-display hero-heading">
-              <span>{profile.roleParts[0]}</span>{" "}
-              <span className="hero-heading-accent"><span className="sr-only">| </span>{profile.roleParts[1]}</span>
+              <span>I build booking platforms &amp; SaaS products</span>{" "}
+              <span className="hero-heading-accent">with Next.js.</span>
             </h1>
             <p className="hero-description">{profile.subheadline}</p>
             <div className="hero-actions">
-              <Link className="action-primary" href="/contact#audit-form">
-                Get a Free Website Audit <ArrowUpRight size={15} aria-hidden="true" />
+              <Link className="action-primary" href="/projects">
+                View my work <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
-              <Link className="action-text hero-action-secondary" href="/projects">
-                Explore My Work <ArrowUpRight size={15} aria-hidden="true" />
+              <Link className="action-text hero-action-secondary" href="/contact#contact-form">
+                Contact me <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>
+            <p className="mt-5 text-sm font-medium text-[var(--sage-body)] text-balance">
+              React · Next.js · TypeScript · Postgres · GraphQL
+            </p>
           </div>
           <div className="hero-studio">
             <div className="hero-studio-set" aria-hidden="true" />

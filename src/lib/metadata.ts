@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { profile } from "@/data/profile";
 
 export const siteDescription =
-  "I connect APIs and payment gateways, build custom web apps, and integrate AI search, document assistants, and workflow automation. I specialize in hotel booking and travel supplier integrations.";
+  "I build booking platforms and SaaS products with Next.js. Frontend contributor to feriendeals.ch, a Swiss hotel booking platform. Stripe, Clerk, AI chatbots, and Figma to code.";
 
 export const siteName = "AabiDev";
 export const siteTitleTemplate = `%s | ${siteName}`;
-export const homepageTitle = `${profile.role} | ${siteName}`;
+export const homepageTitle = `${profile.name} — Booking Platforms & SaaS Developer | Next.js`;
 
 type PageMetadataOptions = {
   title?: string;

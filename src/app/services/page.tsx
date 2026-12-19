@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { services, type Service } from "@/data/services";
+import { featuredServices, services, type FeaturedService, type Service } from "@/data/services";
 import { ServiceIcon, serviceFlowIcons, serviceIcons } from "@/components/icons/ServiceIcons";
 import { Container } from "@/components/layout/Container";
 import {
@@ -13,9 +13,9 @@ import { ServiceAuditLink } from "./service-landing-page";
 import "./services-overview.css";
 
 export const metadata: Metadata = createMetadata({
-  title: "Web Development, AI & Automation Services",
+  title: "Booking Platform, SaaS & AI Chatbot Development",
   description:
-    "Get API and payment integrations, custom web development, WordPress support, AI search, and workflow automation for businesses and agencies.",
+    "Build a travel booking platform, launch a SaaS MVP with sign-in and payments, or add a chatbot that answers from your documents.",
   path: "/services",
 });
 
@@ -26,10 +26,8 @@ const detailLinks: Partial<Record<string, { href: string; label: string }>> = {
   "website-performance": { href: "/services/hotel-website-speed-optimization", label: "Explore hotel website speed optimization" },
 };
 
-const webServices = services.filter(service => service.group === "web-development");
-const travelServices = services.filter(service => service.group === "traveltech");
-const primaryServices = webServices.slice(0, 3);
-const supportingServices = webServices.slice(3);
+const supportingServices = services.filter(service => !service.featured && service.group === "web-development");
+const travelServices = services.filter(service => !service.featured && service.group === "traveltech");
 
 function SupplierFlow() {
   return (
@@ -52,24 +50,26 @@ function ServiceTitle({ service }: { service: Service }) {
   );
 }
 
-function ServiceFeature({ service }: { service: Service }) {
+function ServiceFeature({ service }: { service: FeaturedService }) {
   const detail = detailLinks[service.id];
-  const isIntegration = service.id === "api-integrations";
+  const isBooking = service.id === "booking-platforms";
 
   return (
-    <article id={service.id} className={`services-feature${isIntegration ? " services-feature-lead" : ""}`}>
+    <article id={service.id} className={`services-feature${isBooking ? " services-feature-lead" : ""}`}>
       <div>
         <ServiceTitle service={service} />
         <p>{service.description}</p>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
+          {service.deliverables.map(item => <li key={item}>{item}</li>)}
+        </ul>
       </div>
-      {isIntegration && <SupplierFlow />}
-      <Link
-        className="action-text services-feature-action"
-        href={detail?.href ?? "/contact#contact-form"}
-        aria-label={detail ? undefined : `Discuss ${service.title}`}
-      >
-        {detail?.label ?? "Discuss this service"} <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
-      </Link>
+      {isBooking && <SupplierFlow />}
+      <div className="flex flex-wrap gap-x-5">
+        <Link className="action-text services-feature-action" href="/contact#contact-form">
+          {service.action} <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
+        </Link>
+        {detail && <Link className="action-text services-feature-action" href={detail.href}>{detail.label}</Link>}
+      </div>
     </article>
   );
 }
@@ -102,9 +102,9 @@ export default function ServicesPage() {
   return (
     <InteriorPage className="services-overview">
       <InteriorHero
-        title="Web development, AI"
-        accent="and automation services."
-        description="I connect APIs and payment gateways, build websites and apps, and develop and maintain WordPress sites. I can also add AI search or automate a workflow in your existing app. My TravelTech services cover hotel websites and direct booking."
+        title="Booking platforms,"
+        accent="SaaS and AI chatbots."
+        description="I can build your first product or join your team to improve a specific part of it, from checking a room rate to handling a subscription renewal."
       >
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link href="/contact#contact-form" className="action-primary">
@@ -113,17 +113,18 @@ export default function ServicesPage() {
           <Link href="#traveltech" className="action-text">
             Explore TravelTech services <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
           </Link>
-          <Link href="#ai-automation" className="action-text">
+          <Link href="#search-automation" className="action-text">
             Explore AI and automation <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
           </Link>
         </div>
       </InteriorHero>
       <Container className="interior-content services-overview-content">
         <section id="web-development" aria-labelledby="web-development-title" className="services-overview-section">
-          <h2 id="web-development-title">Web development &amp; support</h2>
+          <h2 id="web-development-title">What I can build for you</h2>
           <div className="services-feature-grid">
-            {primaryServices.map(service => <ServiceFeature key={service.id} service={service} />)}
+            {featuredServices.map(service => <ServiceFeature key={service.id} service={service} />)}
           </div>
+          <h2 className="mt-12">Integrations and ongoing support</h2>
           <ServiceRows items={supportingServices} />
         </section>
 

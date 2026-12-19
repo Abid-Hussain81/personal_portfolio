@@ -10,7 +10,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
   title: "Contact & Free Website Audit",
-  description: `Contact ${profile.name} about custom web development, API integrations, AI search, or workflow automation. You can also request a free website audit.`,
+  description: `Contact ${profile.name} about a booking platform, SaaS MVP or AI chatbot. You can also request a free website audit.`,
   path: "/contact",
 });
 
@@ -18,25 +18,25 @@ export default function ContactPage() {
   return (
     <InteriorPage className="contact-page">
       <InteriorHero
-        title="Let’s talk about"
-        accent="your project."
-        description="Discuss a web app, API integration, AI feature, or workflow you want to automate. If you’d like feedback on an existing website, request a free audit."
+        title="Have a booking platform"
+        accent="or SaaS idea?"
+        description="Tell me what you want to build, and I will reply with next steps. You can also ask about adding a chatbot or connecting an existing app to a new service."
       />
       <Container className="interior-content">
         <div className="contact-layout">
           <div className="interior-stack lg:col-start-2 lg:row-start-1">
+            <div id="contact-form">
+              <InteriorPanel className="contact-form-panel">
+                <h2 id="project-heading">Tell me about your project</h2>
+                <p>Share the first thing your customers need to do, what you already have and your target timeline.</p>
+                <ContactForm className="interior-contact-form" />
+              </InteriorPanel>
+            </div>
             <div id="audit-form">
               <InteriorPanel className="contact-form-panel">
                 <h2 id="audit-heading">Get a free website audit</h2>
                 <p>Share your website and I’ll email you feedback on mobile usability, page speed, and how easily visitors can take the next step. If your site takes bookings, I’ll also review the booking flow.</p>
                 <AuditForm />
-              </InteriorPanel>
-            </div>
-            <div id="contact-form">
-              <InteriorPanel className="contact-form-panel">
-                <h2 id="project-heading">Tell me about your project</h2>
-                <p>Share what you want to build or improve, the tools your team already uses, and your target timeline.</p>
-                <ContactForm className="interior-contact-form" />
               </InteriorPanel>
             </div>
           </div>

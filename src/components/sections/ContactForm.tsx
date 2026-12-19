@@ -106,14 +106,14 @@ export function ContactForm({ className }: ContactFormProps) {
         <label htmlFor="subject" className="mb-2 block text-sm font-medium text-foreground">
           Subject <span className="text-primary">*</span>
         </label>
-        <input id="subject" aria-required="true" aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "subject-error" : undefined} {...register("subject")} placeholder="Website update or agency partnership" className={inputClass + (errors.subject ? " border-red-500" : "")} />
+        <input id="subject" aria-required="true" aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "subject-error" : undefined} {...register("subject")} placeholder="Booking platform, SaaS MVP or chatbot" className={inputClass + (errors.subject ? " border-red-500" : "")} />
         {errors.subject && <p id="subject-error" role="alert" className="mt-1 text-sm text-red-600">{errors.subject.message}</p>}
       </div>
       <div className="mt-5">
         <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">
           Message <span className="text-primary">*</span>
         </label>
-        <textarea id="message" aria-required="true" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} {...register("message")} rows={5} placeholder="Share your website URL and what you’d like to improve." className={`${inputClass} resize-none ${errors.message ? "border-red-500" : ""}`} />
+        <textarea id="message" aria-required="true" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} {...register("message")} rows={5} placeholder="What should your customers be able to do? Share any designs, links or deadlines." className={`${inputClass} resize-none ${errors.message ? "border-red-500" : ""}`} />
         {errors.message && <p id="message-error" role="alert" className="mt-1 text-sm text-red-600">{errors.message.message}</p>}
       </div>
       {/* Honeypot field */}

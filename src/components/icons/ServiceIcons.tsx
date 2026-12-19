@@ -1,3 +1,4 @@
+import chat from "@fortawesome/fontawesome-free/svgs/solid/comments.svg";
 import figma from "@fortawesome/fontawesome-free/svgs/brands/figma.svg";
 import wordpress from "@fortawesome/fontawesome-free/svgs/brands/wordpress-simple.svg";
 import arrow from "@fortawesome/fontawesome-free/svgs/solid/arrow-right.svg";
@@ -19,7 +20,8 @@ export const serviceIcons: Partial<Record<string, IconAsset>> = {
   "api-integrations": layers,
   "web-applications": code,
   "wordpress-maintenance": wordpress,
-  "ai-automation": workflow,
+  "ai-automation": chat,
+  "search-automation": workflow,
   "figma-to-code": figma,
   "multilingual-websites": language,
   "deployment-support": rocket,

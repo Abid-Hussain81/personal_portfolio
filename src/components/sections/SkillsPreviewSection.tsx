@@ -10,10 +10,10 @@ export function SkillsPreviewSection() {
         <ToolkitWorkspace>
           <div className="toolkit-heading">
             <h2 className="text-h2" id="toolkit-heading">
-              Web development <em>toolkit</em>
+              My development <em>toolkit</em>
             </h2>
             <p className="text-lead">
-              React and Next.js for web apps, REST and GraphQL for integrations, and embeddings, vector search, and n8n for AI and automation work.
+              I use Next.js and TypeScript to build the screens customers see, GraphQL to fetch live data, and Stripe and Clerk for payments and sign-in.
             </p>
           </div>
           <Link href="/skills" className="toolkit-full-link">

@@ -1,57 +1,54 @@
 ﻿"use client";
 
 import { useInView } from "framer-motion";
-import { ArrowRight, Box, Braces, Code2, Database, Gauge, Image, Layers3, Network, PanelsTopLeft, Pause, Play, ShieldCheck, Terminal, Webhook, Workflow, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowRight, Braces, Code2, CreditCard, Database, Gauge, Image, Layers3, Network, PanelsTopLeft, Pause, Play, ShieldCheck, Webhook, Workflow, type LucideIcon } from "lucide-react";
 import type { StaticImageData } from "next/image";
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import bootstrap from "@fortawesome/fontawesome-free/svgs/brands/bootstrap.svg";
 import css from "@fortawesome/fontawesome-free/svgs/brands/css3-alt.svg";
 import docker from "@fortawesome/fontawesome-free/svgs/brands/docker.svg";
-import elementor from "@fortawesome/fontawesome-free/svgs/brands/elementor.svg";
 import figma from "@fortawesome/fontawesome-free/svgs/brands/figma.svg";
 import git from "@fortawesome/fontawesome-free/svgs/brands/git-alt.svg";
 import github from "@fortawesome/fontawesome-free/svgs/brands/github.svg";
 import html from "@fortawesome/fontawesome-free/svgs/brands/html5.svg";
 import javascript from "@fortawesome/fontawesome-free/svgs/brands/js.svg";
 import node from "@fortawesome/fontawesome-free/svgs/brands/node-js.svg";
-import php from "@fortawesome/fontawesome-free/svgs/brands/php.svg";
-import wordpress from "@fortawesome/fontawesome-free/svgs/brands/wordpress-simple.svg";
 import { skillCategories } from "@/data/skills";
 
 const categories = [
   {
     id: "frontend",
+    groups: ["core"],
+    title: "Core stack",
+    descriptor: "Booking & SaaS products",
+    layer: "Product",
+    icon: Layers3,
+    description: "I turn designs into working products with live search, customer accounts, payments and chat support.",
+    steps: ["Design", "Build", "Launch"],
+  },
+  {
+    id: "backend",
     groups: ["frontend"],
     title: "Frontend",
     descriptor: "Interfaces & interactions",
     layer: "Interface",
-    icon: Layers3,
-    description: "Build responsive screens from reusable components and keep interface state in sync with live data.",
+    icon: Braces,
+    description: "I build responsive forms and keep search results in sync when guests change their dates or group size.",
     steps: ["Components", "App state", "Responsive screens"],
   },
   {
-    id: "backend",
-    groups: ["backend"],
-    title: "Backend & APIs",
-    descriptor: "Logic & connected services",
-    layer: "Services",
-    icon: Braces,
-    description: "Connect application logic to booking providers and other services through consistent API responses.",
-    steps: ["Request", "Business logic", "API response"],
-  },
-  {
     id: "data-auth",
-    groups: ["ai", "data-auth"],
-    title: "AI, data & automation",
+    groups: ["backend", "ai"],
+    title: "Backend, APIs & AI",
     descriptor: "Search, storage & workflows",
-    layer: "AI & data",
+    layer: "Backend",
     icon: Database,
     description: "Use embeddings to find relevant documents and products, store application records, and trigger workflows through webhooks.",
     steps: ["Index content", "Retrieve evidence", "Trigger workflows"],
   },
   {
     id: "tools",
-    groups: ["tools", "wordpress"],
+    groups: ["tools"],
     title: "Workflow & performance",
     descriptor: "Delivery & optimization",
     layer: "Delivery",
@@ -71,7 +68,7 @@ const toolkit = categories.map(category => ({
 type ToolkitCategory = (typeof toolkit)[number];
 
 const logos: Partial<Record<string, StaticImageData | string>> = {
-  "React.js": "/hero/react.svg",
+  React: "/hero/react.svg",
   "Next.js": "/hero/nextjs.svg",
   TypeScript: "/hero/typescript.svg",
   "Tailwind CSS": "/hero/tailwind-css.svg",
@@ -79,21 +76,18 @@ const logos: Partial<Record<string, StaticImageData | string>> = {
   HTML5: html,
   CSS3: css,
   Bootstrap: bootstrap,
-  PHP: php,
   "Node.js": node,
   Git: git,
   GitHub: github,
-  Figma: figma,
+  "Figma to code": figma,
   Docker: docker,
-  WordPress: wordpress,
-  Elementor: elementor,
 };
 
 const toolIcons: Partial<Record<string, LucideIcon>> = {
   "shadcn/ui": PanelsTopLeft,
   "TanStack Query": Network,
   "REST APIs": Braces,
-  "MySQL": Database,
+  "Stripe": CreditCard,
   "PostgreSQL": Database,
   "Prisma ORM": Database,
   "Clerk": ShieldCheck,
@@ -101,13 +95,9 @@ const toolIcons: Partial<Record<string, LucideIcon>> = {
   "Webhooks": Webhook,
   "n8n": Workflow,
   "Postman": Network,
-  "VS Code": Terminal,
   "Lighthouse": Gauge,
   "Google PageSpeed Insights": Gauge,
   "Image Optimization": Image,
-  "Theme & Plugin Management": Box,
-  "Compatibility Testing": ShieldCheck,
-  "Website Troubleshooting": Wrench,
 };
 
 function TechnologyIcon({ name }: { name: string }) {

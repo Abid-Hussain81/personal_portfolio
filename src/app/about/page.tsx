@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Download, MapPin } from "lucide-react";
+import { skillCategories } from "@/data/skills";
 import { profile, stats } from "@/data/profile";
 import { Container } from "@/components/layout/Container";
 import {
@@ -25,7 +26,7 @@ export default function AboutPage() {
     <InteriorPage>
       <InteriorHero
         title="About Abid Hussain"
-        description="I build custom web apps and API integrations for businesses and agencies. My work spans hotel booking, AI-powered search, and workflow automation."
+        description="I build booking platforms and SaaS products with Next.js. My work also includes document assistants, product search and workflow automation."
       />
 
       <Container className="interior-content">
@@ -137,7 +138,7 @@ export default function AboutPage() {
               <InteriorPanel tone="lilac">
                 <h2>Tools I use</h2>
                 <ul className="interior-chips">
-                  {profile.focus.map((tech) => <li key={tech}>{tech}</li>)}
+                  {skillCategories[0].skills.map(({ name }) => <li key={name}>{name}</li>)}
                 </ul>
               </InteriorPanel>
             </InteriorReveal>

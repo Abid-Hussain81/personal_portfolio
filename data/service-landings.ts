@@ -1,3 +1,5 @@
+import { featuredServices } from "./services";
+
 export const serviceLandings = [
   {
     slug: "hotel-website-design",
@@ -20,10 +22,9 @@ export type ServiceLanding = (typeof serviceLandings)[number];
 export type ServiceLandingSlug = ServiceLanding["slug"];
 
 export const serviceNavigationLinks = [
+  ...featuredServices.map(service => ({ href: `/services#${service.id}`, label: service.title })),
   { href: "/services/api-integration", label: "API & Supplier Integrations" },
-  { href: "/services#web-applications", label: "Custom Web Development" },
-  { href: "/services#wordpress-maintenance", label: "WordPress Development & Maintenance" },
-  { href: "/services#ai-automation", label: "AI Search & Workflow Automation" },
+  { href: "/services#search-automation", label: "AI Search & Workflow Automation" },
   { href: "/services#multilingual-websites", label: "Multilingual Websites" },
   { href: "/services#deployment-support", label: "Website Deployment" },
   ...serviceLandings.map(service => ({

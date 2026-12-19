@@ -138,7 +138,7 @@ export const aiAutomationProjects = [
     contribution: "I built hybrid search that combines keyword matches with text embeddings in Typesense. The app applies its product eligibility rules before ranking results.",
     outcome: "Shoppers can search by product terms or describe what they want. Both kinds of match contribute to the same ranked list.",
     tools: ["Next.js", "NestJS", "Typesense", "Text embeddings"],
-    href: "/services#ai-automation",
+    href: "/services#search-automation",
     linkText: "Explore product search development",
   },
   {

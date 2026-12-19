@@ -69,6 +69,7 @@
 }
 .home-page .hero-heading {
   max-width: none;
+  text-wrap: balance;
   margin-top: 1rem;
   font-size: clamp(1.875rem, 8.5vw, 4.1875rem);
   line-height: 1.08;
@@ -233,7 +234,7 @@
 }
 @media (min-width: 1024px) {
   .home-page .hero-grid { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: clamp(2rem, 4vw, 4rem); }
-  .home-page .hero-heading { font-size: clamp(2.875rem, 4.6vw, 4.1875rem); }
+  .home-page .hero-heading { font-size: clamp(2.75rem, 4.5vw, 3.5rem); }
   .hero-badge { height: clamp(28rem, 38vw, 35rem); }
 }
 @media (max-width: 767px) {

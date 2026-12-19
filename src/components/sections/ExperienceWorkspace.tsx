@@ -15,7 +15,7 @@ const scenes = [
     id: "mind-gauge",
     period: "June 2025 – Present",
     label: "Production frontend",
-    stack: ["React.js", "Next.js", "JavaScript", "TypeScript", "PHP", "WordPress", "Elementor"],
+    stack: ["Next.js", "React", "TypeScript", "GraphQL", "REST APIs"],
   },
   {
     id: "gaply",
@@ -139,7 +139,7 @@ export function ExperienceWorkspace() {
             <div>
               <h2 className="text-h2" id={id + "-heading"}>Web development <em>experience</em></h2>
             </div>
-            <p className="text-lead">I’ve worked with designers and backend developers on production web apps, WordPress and Elementor maintenance, and hotel booking integrations.</p>
+            <p className="text-lead">I work with designers and backend developers to turn designs into working products, from hotel search results to checkout.</p>
           </header>
         </ScrollReveal>
         <div className="workspace-layout">

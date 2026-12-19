@@ -1,7 +1,7 @@
 export const mindGaugeTravelTechHighlight = "Used GraphQL to fetch hotel details and check room availability before checkout. Collaborated on the TravelgateX integration.";
 
 export const resume = {
-  summary: "Full-stack developer with 2+ years of experience across freelance and production web development. I build React and Next.js applications, integrate REST and GraphQL APIs, and have worked on hotel availability and booking flows. My AI and automation projects include PDF question answering, hybrid product search, and event-driven workflows with n8n.",
+  summary: "Full-stack developer specializing in booking platforms and SaaS products with Next.js, React and TypeScript. My production work includes hotel search, live availability and checkout. I also build document assistants, product search and automated workflows.",
   experience: [
     {
       id: "mind-gauge", role: "Frontend Developer", company: "The Mind Gauge",
@@ -72,5 +72,5 @@ export const resume = {
       skills: ["JavaScript", "JavaScript Libraries"],
     },
   ],
-  skills: ["React.js & Next.js", "JavaScript & TypeScript", "REST APIs & GraphQL", "Text embeddings & semantic search", "RAG & Gemini", "Pinecone & Typesense", "n8n & webhooks", "Responsive UI & Figma implementation", "Tailwind CSS & Bootstrap", "PHP & CodeIgniter", "Node.js & NestJS", "MySQL & PostgreSQL", "Prisma ORM", "Clerk & JWT Authentication", "Git & Postman", "Lighthouse & PageSpeed Insights", "WordPress & Elementor"],
+  skills: ["Next.js & React", "TypeScript", "PostgreSQL", "GraphQL & REST APIs", "Stripe", "Clerk", "AI chatbot integration", "Figma to code", "Node.js & NestJS", "Prisma ORM", "Text embeddings & semantic search", "RAG & Gemini", "Pinecone & Typesense", "n8n & webhooks", "Tailwind CSS", "Git & Postman", "Lighthouse & PageSpeed Insights", "PHP & CodeIgniter", "MySQL", "WordPress & Elementor"],
 };

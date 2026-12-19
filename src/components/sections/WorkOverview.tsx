@@ -18,17 +18,6 @@ const caseStudies = [
     linkText: "Try the invoice audit demo",
   },
   {
-    id: "hotel-details-and-availability",
-    type: "Anonymized production work",
-    title: "Hotel details and room availability before checkout",
-    challenge: "Guests needed current room availability and hotel details while choosing where to stay.",
-    contribution: "I used GraphQL to fetch hotel details and check room availability before checkout. I also worked with the team on the TravelgateX integration.",
-    outcome: "Guests could see hotel details and check room availability before moving to checkout.",
-    tools: ["GraphQL", "TravelgateX", "Booking flows"],
-    href: "/services/booking-engine-integration",
-    linkText: "Explore booking engine integration",
-  },
-  {
     id: "reservation-demo",
     type: "Interactive portfolio demo",
     title: "Direct hotel booking demo",
@@ -55,6 +44,31 @@ const caseStudies = [
 export function WorkOverview() {
   return (
     <Container className="interior-content">
+      <InteriorPanel tone="sage" className="mb-5">
+        <article id="hotel-details-and-availability" aria-labelledby="feriendeals-title" className="grid scroll-mt-36 gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+          <div>
+            <p className="text-eyebrow text-[var(--sage-body)]">Featured work</p>
+            <h2 id="feriendeals-title" className="text-h3 mt-2 text-balance">FerienDeals.ch — Swiss Hotel Booking Platform (Company Project)</h2>
+            <p className="interior-body">Contributed as Frontend Developer. I built the complete frontend and integrated backend/GraphQL endpoints for hotel search, live availability, and checkout flow. Project owned by my employer.</p>
+            <Link className="action-text mt-4" href="/contact#contact-form">
+              Discuss a booking project <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold">Related booking guides</h3>
+            <ul className="mt-3 space-y-3">
+              <li>
+                <Link className="font-medium underline underline-offset-4" href="/blog/react-hotel-availability-search">Handling hotel availability searches in React</Link>
+                <p className="mt-1 text-sm text-muted-foreground">Show loading, empty and error states. Ignore stale results when guests change dates or party size.</p>
+              </li>
+              <li>
+                <Link className="font-medium underline underline-offset-4" href="/blog/hotel-booking-price-recheck">Rechecking room rates before checkout</Link>
+                <p className="mt-1 text-sm text-muted-foreground">Check the current price and availability, then let the guest review any change.</p>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </InteriorPanel>
       <div className="grid gap-5 lg:grid-cols-2">
         {caseStudies.map((study) => (
           <InteriorPanel key={study.id} className="flex h-full flex-col items-start" tone="sage">
@@ -78,7 +92,7 @@ export function WorkOverview() {
       </div>
       <InteriorPanel className="interior-cta">
         <div>
-          <h2>Need help with a website or integration?</h2>
+          <h2>Have a booking platform or SaaS idea?</h2>
           <p>Tell me what you’re building or where your team needs support. If you want feedback on an existing site, request <Link className="font-semibold underline" href="/contact#audit-form">a free website audit</Link>.</p>
         </div>
         <Link className="action-primary" href="/contact#contact-form">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></Link>

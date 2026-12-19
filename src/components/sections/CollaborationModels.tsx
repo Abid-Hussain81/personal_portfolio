@@ -4,11 +4,11 @@ import { Container } from "@/components/layout/Container";
 
 const models = [
   {
-    title: "Website projects for businesses",
+    title: "Product development for founders",
     Icon: Briefcase,
-    description: "Build or redesign your website, maintain a WordPress or Elementor site, or add language versions your team can update.",
-    href: "/contact#audit-form",
-    action: "Get a Free Website Audit",
+    description: "Start with the first task a customer needs to complete, like booking a stay or signing up for a paid plan. I’ll help you scope that flow, build it and test it before launch.",
+    href: "/contact#contact-form",
+    action: "Discuss your first release",
   },
   {
     title: "White-label agency partnerships",

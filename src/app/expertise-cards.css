@@ -1,7 +1,7 @@
 ﻿.expertise-section { padding-block: clamp(3.75rem, 7vw, 6rem); }
 .expertise-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem 2rem; }
 .expertise-intro .text-h2 { margin-top: .8rem; font-weight: 600; }
-.expertise-eyebrow, .expertise-badge {
+.expertise-eyebrow {
   display: inline-flex; width: fit-content; padding: .22rem .6rem; border-radius: 99px;
   background: #dce6d4; color: #364f35; font-size: .7rem; font-weight: 650; letter-spacing: .055em; line-height: 1.6;
 }
@@ -16,27 +16,19 @@
   padding: clamp(1.125rem, 2.4vw, 1.75rem); border: 1px solid var(--expertise-edge);
   border-radius: 1.15rem; background: #fcfaf5; color: #28352a; box-shadow: 0 7px 20px #32392908;
 }
-.expertise-card-development { --expertise-edge: #d0d9c8; background: #edf1e7; }
-.expertise-card-api { --expertise-edge: #d8dacc; background: #efeee6; }
-.expertise-card-compact { min-height: 9.75rem; }
-.expertise-card h3 { font-size: clamp(1.18rem, 1.8vw, 1.4rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.16; text-wrap: balance; }
-.expertise-feature-copy h3 { margin-top: .65rem; font-size: clamp(1.55rem, 2.7vw, 2.15rem); }
-.expertise-card p { margin-top: .35rem; font-size: .875rem; line-height: 1.55; color: #51574c; text-wrap: pretty; }
-.expertise-arrow { position: absolute; top: 1.85rem; right: 1.75rem; transition: transform .25s ease; }
-.expertise-card-api .expertise-feature-copy, .expertise-card-compact h3 { padding-right: 1.15rem; }
-.expertise-card:hover .expertise-arrow { transform: translateX(3px); }
-.expertise-card:focus-visible { outline: 2px solid #526645; outline-offset: 4px; }
-.expertise-compact-link { display: inline-flex; gap: .55rem; align-items: baseline; }
-.expertise-compact-link svg { flex-shrink: 0; }
-.expertise-compact-link::after { position: absolute; inset: 0; content: ""; }
-.expertise-feature-links { display: flex; flex-wrap: wrap; gap: .2rem 1.15rem; margin-top: auto; }
+.expertise-card[data-service="booking-platforms"] { --expertise-edge: #d0d9c8; background: #edf1e7; }
+.expertise-card[data-service="web-applications"] { --expertise-edge: #d8dacc; background: #efeee6; }
+.expertise-card h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.16; text-wrap: balance; }
+.expertise-card p { margin-top: .65rem; font-size: .975rem; line-height: 1.55; color: #51574c; text-wrap: pretty; }
+.expertise-visual { display: grid; padding-block: .25rem; align-items: center; min-height: 8.5rem; }
+.expertise-feature-links { margin-top: auto; padding-top: 1rem; }
 .expertise-feature-links a {
   display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem;
-  color: #364e36; font-size: .8rem; font-weight: 650;
+  color: #364e36; font-size: .95rem; font-weight: 650;
   text-decoration: underline; text-decoration-color: #a6b69e; text-underline-offset: .25rem;
 }
 .expertise-feature-links a:hover { color: #182d1b; text-decoration-color: currentColor; }
-.expertise-development { display: grid; place-items: center; min-height: 8.3rem; margin-block: .7rem .25rem; perspective: 38rem; }
+.expertise-development { display: grid; place-items: center; min-height: 8.3rem; padding-top: .6rem; perspective: 38rem; }
 .expertise-development-deck { position: relative; width: min(77%, 17rem); height: 5.35rem; transform-style: preserve-3d; }
 .expertise-slot {
   position: absolute; inset: 0; border: 1px solid #bfcbb7; border-radius: .65rem; padding: .65rem .8rem;
@@ -53,7 +45,7 @@
 .expertise-slot-tags span:nth-child(2) { border-color: #adc1a5; background: #d8e7d3; font-weight: 650; }
 .expertise-api-flow {
   position: relative; isolation: isolate; display: flex; align-items: center;
-  justify-content: space-between; gap: .25rem; min-height: 7rem; margin-top: auto;
+  justify-content: space-between; gap: .25rem; min-height: 7rem;
 }
 .expertise-api-flow > span {
   display: inline-flex; align-items: center; gap: .27rem; z-index: 1; padding: .34rem .47rem;
@@ -69,7 +61,7 @@
 .expertise-api-rail span::before { content: ""; display: block; width: .43rem; height: .3rem; border-radius: 99px; background: #3d7248; box-shadow: 0 0 .5rem .15rem #76a06e8c; }
 .expertise-api-flow[data-playing="true"] .expertise-api-rail span { animation: expertise-pulse 2.4s ease-in-out infinite; }
 @keyframes expertise-pulse { 0% { transform: translateX(0); opacity: 0; } 18%, 82% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
-.expertise-chip-scene { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; padding-top: .8rem; perspective: 16rem; transform-style: preserve-3d; }
+.expertise-chip-scene { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; justify-content: center; perspective: 16rem; transform-style: preserve-3d; }
 .expertise-chip { box-shadow: 0 3px 6px #48534210; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .expertise-card::before, .expertise-card::after {
@@ -85,20 +77,12 @@
   .expertise-grid[data-spotlight="true"] .expertise-card::before { opacity: .95; }
   .expertise-grid[data-spotlight="true"] .expertise-card::after { opacity: .12; }
 }
-@media (min-width: 768px) {
-  .expertise-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .expertise-entry-development, .expertise-entry-api { grid-column: span 3; }
-  .expertise-entry-compact { grid-column: span 2; }
+@media (min-width: 960px) {
+  .expertise-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .expertise-feature-copy { min-height: 9.5rem; }
 }
-@media (min-width: 1024px) {
-  .expertise-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .expertise-entry-api { grid-column: span 7; }
-  .expertise-entry-development { grid-column: span 5; }
-  .expertise-entry-compact { grid-column: span 4; }
-}
-@media (max-width: 390px) {
+@media (max-width: 390px), (min-width: 960px) and (max-width: 1100px) {
   .expertise-api-flow > span { padding-inline: .33rem; font-size: .69rem; }
-  .expertise-arrow { right: 1.15rem; top: 1.3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .expertise-card-entry { opacity: 1 !important; transform: none !important; }
