@@ -1,5 +1,5 @@
 .experience-workspace { background: var(--background); }
-.workspace-intro { display: grid; gap: 1rem; margin-bottom: clamp(1.6rem, 4vw, 2.8rem); }
+.workspace-intro { display: grid; gap: 1rem; margin-bottom: var(--section-content-gap); }
 .workspace-intro .text-eyebrow { margin-bottom: .55rem; color: var(--accent); }
 .workspace-intro h2 { text-wrap: pretty; }
 .workspace-intro h2 em {

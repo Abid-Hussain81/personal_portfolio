@@ -1,5 +1,15 @@
 # Blog plan
 
+## December 19, 2026 publication log
+
+Published [Hotel website traffic but no bookings? 5 mobile checks](https://www.aabidev.site/blog/hotel-direct-booking-mobile-checklist) in `41f843b`. This is the completed version of the mobile checklist draft. Maintain the published copy in `data/articles/hotel-direct-booking-mobile-checklist.ts`.
+
+The intended reader is an independent hotel owner or agency seeing visits and Book Now clicks with few direct reservations. The target query is “hotel website traffic but no bookings”. [Lodging Engine](https://lodgingengine.com/academy/hotel-websites/hotel-website-traffic-but-no-bookings) and [Viktorum](https://www.viktorum.com/hotel-website-not-converting-bookings/) address this problem. [Cloudbeds](https://myfrontdesk.cloudbeds.com/hc/en-us/articles/52668171875739-Booking-Engine-Settings-FAQ) and [Google Analytics](https://support.google.com/analytics/answer/10071811?hl=en) informed the booking link and reporting checks. The worked example lets readers change one date in the portfolio demo and compare availability. Search volume is unverified.
+
+Lint, TypeScript, production build and local Chrome checks passed. Tested the article from 320px to 1440px, the Direct bookings filter, the audit link and the sample inventory for 18 April 2027 with checkout on 21, 23 and 24 April. The demo returned two, one and zero rooms respectively.
+
+Verified HTTP 200 on the canonical domain, rendered article and internal links, incoming links from the listing and both hotel design and booking integration pages, title, description, canonical, social tags, robots, BlogPosting, BreadcrumbList, 1200 × 630 cover and sitemap entry with lastmod among 15 URLs. Google indexing, rankings, traffic and inquiries remain unverified. Check the canonical URL and query impressions in Search Console when available.
+
 ## December 6, 2026 launch log
 
 Abid authorized publishing the two completed evergreen guides as soon as the release checks pass. The authoring format is TypeScript under `data/articles/`. The landing page links to each article, with additional entry points from the main navigation and the relevant service pages. Public article images live under `public/blog/covers/`.

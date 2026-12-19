@@ -1,5 +1,5 @@
 .home-page .process-showcase-heading { max-width: 46rem; }
-.home-page .process-showcase { margin-top: clamp(2rem, 5vw, 4rem); }
+.home-page .process-showcase { margin-top: var(--section-content-gap); }
 .home-page .process-steps { display: grid; gap: .85rem; margin: 0; padding: 0; list-style: none; }
 .home-page .process-step-entry {
   --step-accent: #506347;

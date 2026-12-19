@@ -1,5 +1,7 @@
 /* Warm glass, scoped to the overview page. */
 .home-page {
+  --section-py: clamp(1.5rem, 3vw, 2.5rem);
+  --section-content-gap: clamp(1rem, 2vw, 1.5rem);
   --glass-surface: rgba(255, 254, 250, .72);
   --glass-edge: rgba(255, 255, 255, .88);
   position: relative;
@@ -38,7 +40,7 @@
 .home-page .hero-section {
   position: relative;
   overflow: clip;
-  padding-block: var(--page-top) clamp(2.5rem, 5vw, 4.75rem);
+  padding-block: var(--page-top) var(--section-py);
   background: #f7f5ef;
 }
 .home-page .hero-grid { display: grid; align-items: center; gap: 2rem; }

@@ -13,20 +13,22 @@
 .capabilities-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2vw, 1.5rem);
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  gap: 1rem;
+  margin-top: var(--section-content-gap);
 }
+/* Expanding a demo should not stretch its neighbour. */
+.capabilities-grid:has(details[open], .capability-thank-you) { align-items: start; }
 .capability-entry { grid-column: 1 / -1; }
-.capability-entry, .capability-entry > div { min-width: 0; height: 100%; }
+.capability-entry, .capability-entry > div { min-width: 0; }
 .capability-entry:focus-within > div { opacity: 1 !important; }
 .capability-card {
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: 1.15rem;
+  gap: .75rem;
   min-width: 0;
   height: 100%;
   scroll-margin-top: 7rem;
-  padding: clamp(.85rem, 2vw, 1.5rem);
+  padding: clamp(.75rem, 1.6vw, 1.125rem);
   border: 1px solid var(--border);
   border-radius: 1.25rem;
   background: var(--card);
@@ -68,9 +70,7 @@
   color: var(--sage-ink);
 }
 
-.capability-pane-stack { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-.capability-pane-stack > div { grid-area: 1 / 1; min-width: 0; }
-.capability-pane-stack > [inert] { visibility: hidden; }
+.capability-pane-stack > [inert] { display: none; }
 .capability-stage {
   border: 1px solid var(--sage-edge);
   border-radius: .85rem;
@@ -79,8 +79,8 @@
 .capability-surface {
   display: flex;
   flex-direction: column;
-  gap: .75rem;
-  padding: clamp(.8rem, 1.85vw, 1.35rem);
+  gap: .5rem;
+  padding: clamp(.65rem, 1.25vw, 1rem);
   color: var(--sage-ink);
 }
 .capability-surface-heading {
@@ -114,7 +114,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: .25rem .65rem;
-  padding-bottom: .45rem;
+  padding-bottom: .15rem;
   border-bottom: 1px solid var(--sage-edge);
   list-style: none;
 }
@@ -140,7 +140,7 @@
 }
 .capability-booking-steps [aria-current="step"] span { background: #344430; border-color: #344430; color: white; }
 .capability-booking-steps [aria-current="step"]:disabled { opacity: 1; }
-.capability-booking-body { min-height: 10.8rem; }
+.capability-booking-body { min-width: 0; }
 .capability-date-picker { position: relative; }
 .capability-date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .capability-date-label, .capability-request-fields label { font-size: .8125rem; font-weight: 550; min-width: 0; }
@@ -232,7 +232,7 @@
   border-bottom: 1px solid var(--sage-edge);
 }
 .capability-booking-summary dd { text-align: end; font-weight: 600; }
-.capability-booking-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin-top: auto; }
+.capability-booking-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; }
 .capability-booking-actions > :only-child { margin-inline-start: auto; }
 .capability-thank-you {
   display: grid;
@@ -309,7 +309,7 @@
 .capability-json [data-token="string"] { color: #c4e1ab; }
 .capability-json [data-token="number"] { color: #f3dd98; }
 
-.capability-document-result { display: grid; align-content: start; gap: .4rem; min-height: 10rem; }
+.capability-document-result { display: grid; gap: .4rem; }
 .capability-document-result blockquote {
   margin: .25rem 0 0;
   padding: .35rem 0 .35rem .7rem;
@@ -351,16 +351,20 @@
     grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
     grid-template-rows: auto;
     align-items: stretch;
-    gap: clamp(1.35rem, 3vw, 2.75rem);
+    gap: var(--section-content-gap);
   }
   .capability-entry-featured .capability-card-header { align-self: center; padding-inline: clamp(.5rem, 1.5vw, 1.35rem) 0; }
 }
 
 @media (max-width: 479px) {
+  .capability-booking-steps { justify-content: space-between; gap: .15rem; }
+  .capability-booking-steps button { min-width: 2.75rem; justify-content: center; gap: .2rem; padding-inline: 0; }
   .capability-request-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .capability-request-fields button { grid-column: 1 / -1; justify-self: start; }
 }
 
 @media (max-width: 359px) {
+  .capability-booking-steps span { display: none; }
+  .capability-booking-steps [aria-current="step"] { background: var(--sage-action); }
   .capability-date-fields, .capability-request-fields { grid-template-columns: minmax(0, 1fr); }
 }
