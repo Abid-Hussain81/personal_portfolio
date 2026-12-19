@@ -1,4 +1,7 @@
-export type ServiceIconName = "code" | "layout" | "rocket" | "briefcase" | "pen-tool" | "layers" | "mail" | "shield" | "wrench";
+import type { InquiryTopic } from "@/lib/companion-inquiry";
+import type { ServiceLandingSlug } from "./service-landings";
+
+export type ServiceIconName = "code" | "credit-card" | "layout" | "rocket" | "briefcase" | "pen-tool" | "layers" | "mail" | "shield" | "wrench";
 export type Service = {
   id: string;
   title: string;
@@ -10,48 +13,54 @@ export type Service = {
 
 export const featuredServices = [
   {
+    id: "web-applications",
+    title: "SaaS MVP development",
+    description: "Your prototype works in a demo. Can a customer sign up, pay and use it on their own?",
+    deliverables: [
+      "A two-week build for one agreed workflow",
+      "Sign-in, a dashboard and saved data",
+      "Stripe checkout for one plan",
+    ],
+    action: "See what fits in two weeks",
+    slug: "saas-mvp-development",
+    topic: "saas",
+    icon: "code",
+    group: "web-development",
+    featured: true,
+  },
+  {
+    id: "online-payments",
+    title: "Online payment integration",
+    description: "A customer paid, but the order still says pending. Should they try again?",
+    deliverables: [
+      "Stripe or Payzone checkout",
+      "Payment checks before a retry",
+      "Order updates even if the customer closes the tab",
+    ],
+    action: "Explore payment integration",
+    slug: "payment-gateway-integration",
+    topic: "payments",
+    icon: "credit-card",
+    group: "web-development",
+    featured: true,
+  },
+  {
     id: "booking-platforms",
     title: "Booking & travel platforms",
-    description: "For travel agencies and tour operators taking bookings on their own sites.",
+    description: "Guests choose a room, then see a different price or lose their dates at checkout.",
     deliverables: [
-      "Hotel search by dates and guests",
-      "Live availability from suppliers such as TravelgateX",
-      "A final price and availability check before checkout",
+      "Hotel search with live supplier availability",
+      "Dates and guest counts carried into checkout",
+      "A final rate check with alternatives if the room sells out",
     ],
-    action: "Discuss a booking platform",
+    action: "Improve my booking flow",
+    slug: "booking-engine-integration",
+    topic: "traveltech",
     icon: "briefcase",
     group: "traveltech",
     featured: true,
   },
-  {
-    id: "web-applications",
-    title: "SaaS MVP development",
-    description: "For founders ready to turn a prototype into a paid product.",
-    deliverables: [
-      "A responsive Next.js dashboard built from Figma",
-      "Clerk sign-in and user data in Postgres",
-      "Stripe payments or subscriptions",
-    ],
-    action: "Plan your SaaS MVP",
-    icon: "code",
-    group: "web-development",
-    featured: true,
-  },
-  {
-    id: "ai-automation",
-    title: "AI chatbots for business",
-    description: "For teams that answer the same customer questions every day.",
-    deliverables: [
-      "Answers based on your website or PDFs",
-      "Links to sources and a way to reach your team",
-      "A chat widget that collects leads for follow-up",
-    ],
-    action: "Discuss a chatbot",
-    icon: "code",
-    group: "web-development",
-    featured: true,
-  },
-] satisfies (Service & { deliverables: string[]; action: string })[];
+] satisfies (Service & { deliverables: string[]; action: string; slug: ServiceLandingSlug; topic: InquiryTopic })[];
 
 export type FeaturedService = (typeof featuredServices)[number];
 
@@ -60,8 +69,15 @@ export const services: Service[] = [
   {
     id: "api-integrations",
     title: "API & Supplier Integrations",
-    description: "Connect your website or app to third-party APIs, booking providers, travel suppliers, and payment gateways like Stripe and Payzone.",
+    description: "When a supplier times out or returns an old price, I trace the request, fix how your app handles the response and give customers a way to retry.",
     icon: "layers",
+    group: "web-development",
+  },
+  {
+    id: "ai-automation",
+    title: "AI chatbots for business",
+    description: "If your team keeps answering the same questions, I can add a chatbot that cites your policies and passes unanswered questions to a person.",
+    icon: "code",
     group: "web-development",
   },
   {
@@ -102,7 +118,7 @@ export const services: Service[] = [
   {
     id: "backend-support",
     title: "Web App Maintenance & Support",
-    description: "Get help with an existing codebase, from fixing React or PHP bugs to updating app features and troubleshooting backend issues.",
+    description: "Stuck with an unfinished feature or a recurring bug? I reproduce the issue, fix the affected code and add a test so your team can release the change with confidence.",
     icon: "wrench",
     group: "web-development",
   },

@@ -1,14 +1,80 @@
 import type { ServiceLandingSlug } from "@/data/service-landings";
+import type { InquiryTopic } from "@/lib/companion-inquiry";
 
 export type ServiceLandingContent = {
   description: string;
   intro: string;
   sections: ReadonlyArray<{ heading: string; body: string }>;
-  auditDescription: string;
+  inquiry?: { title: string; action: string; topic: InquiryTopic };
+  ctaDescription: string;
   relatedLinks: ReadonlyArray<{ href: string; label: string }>;
 };
 
 export const serviceLandingContent = {
+  "saas-mvp-development": {
+    description:
+      "Turn a prototype into a paid SaaS MVP in two weeks. See the scope, launch requirements and handoff for a Next.js app with sign-in and Stripe checkout.",
+    intro:
+      "If you still have to walk every new customer through your prototype, start with one task they can do on their own. I can build and deploy that first paid version in two weeks once we agree on the scope and access is ready.",
+    sections: [
+      {
+        heading: "What fits in two weeks?",
+        body: "One type of customer, one core task and one paid plan. For example, a consultant can sign up, subscribe, create a quote and find it again in a dashboard. Team permissions, data migrations and custom integrations need a separate estimate.",
+      },
+      {
+        heading: "Before we start",
+        body: "We agree on what a customer should be able to do and how we’ll test it. The two weeks start when your content, design direction, hosting access and approved Stripe account are ready. I’ll ask you to review the first preview during week one. Delayed feedback or added features can move the launch date.",
+      },
+      {
+        heading: "Week one — try the core workflow",
+        body: "I build the main screens in Next.js, add sign-in with Clerk and save each customer’s work in Postgres. You get a preview to try on your phone and desktop. In the quote example, you can create a quote, sign out and come back to edit it.",
+      },
+      {
+        heading: "Week two — take payments and launch",
+        body: "I connect Stripe Checkout to your plan and tie access to the subscription status. We test successful and declined payments, then check that a returning customer can pick up where they left off. I deploy the app and hand over the code and a short guide to running it.",
+      },
+    ],
+    inquiry: { title: "Will your MVP fit in two weeks?", action: "Discuss my MVP", topic: "saas" },
+    ctaDescription:
+      "Tell me who will pay, what they need to do and when you want to launch. I’ll suggest what fits in the first release and what can wait.",
+    relatedLinks: [
+      { href: "/services/payment-gateway-integration", label: "Plan checkout and subscriptions" },
+      { href: "/projects#supplier-invoice-auditor", label: "See a focused workflow in the invoice auditor demo" },
+      { href: "/services/api-integration", label: "Connect an external service" },
+    ],
+  },
+  "payment-gateway-integration": {
+    description:
+      "Integrate Stripe or Payzone with your app. Fix orders stuck on pending, handle payment retries and keep SaaS access in sync with Stripe subscriptions.",
+    intro:
+      "Your customer has a payment receipt, but your app still says “pending.” I connect checkout to your order, booking or subscription so customers know what happened and your team can resolve a mismatch before asking anyone to pay again.",
+    sections: [
+      {
+        heading: "One-time payments for orders and bookings",
+        body: "I check what your Stripe or Payzone account supports, then connect each checkout to an order. For travel platforms, I track payment and supplier confirmation separately so a paid reservation that still needs confirmation is visible to your team.",
+      },
+      {
+        heading: "Paid, but still pending",
+        body: "A customer might close the tab before returning to your site. I verify signed Stripe webhooks on the server and check the latest payment status when updates arrive out of order. Your team can match the payment reference to the order and see what still needs attention.",
+      },
+      {
+        heading: "Retries without a second charge",
+        body: "If checkout times out, I check the original payment before offering another attempt. For Stripe requests, I reuse an idempotency key when retrying the same operation. I also test double clicks and repeated notifications so one payment doesn’t trigger fulfilment twice.",
+      },
+      {
+        heading: "Subscription renewals and access",
+        body: "When a renewal fails, customers need a way to update their payment method. We agree on a grace period and when access should end. I connect your app to Stripe Billing and test failed renewals, recovered payments and cancellations against those rules.",
+      },
+    ],
+    inquiry: { title: "Where does checkout break down?", action: "Discuss my checkout", topic: "payments" },
+    ctaDescription:
+      "Tell me which gateway you use, what the customer sees and what your app records. Leave out card details, customer data and API keys.",
+    relatedLinks: [
+      { href: "/services/saas-mvp-development", label: "Launch a paid SaaS MVP" },
+      { href: "/services/booking-engine-integration", label: "Connect payments to a booking flow" },
+      { href: "/services/api-integration", label: "Troubleshoot an API integration" },
+    ],
+  },
   "hotel-website-design": {
     description:
       "Custom website design for boutique hotels and luxury resorts, with mobile-first room pages, direct booking, and support for multiple languages and currencies.",
@@ -32,7 +98,7 @@ export const serviceLandingContent = {
         body: "I can set up language-specific pages and navigation for the translations you supply. When your booking system supports multiple currencies, I can display available rates and show which currency guests will pay in before checkout.",
       },
     ],
-    auditDescription:
+    ctaDescription:
       "Share your hotel or agency website. I’ll look at how guests explore rooms on mobile and where they can start a reservation.",
     relatedLinks: [
       { href: "/blog/hotel-direct-booking-mobile-checklist", label: "Check why hotel website visits aren’t turning into bookings" },
@@ -45,7 +111,7 @@ export const serviceLandingContent = {
     description:
       "Develop a direct hotel booking flow, connect compatible PMS and channel manager APIs, and get TravelgateX integration support.",
     intro:
-      "I connect hotel websites to reservation systems and build direct booking flows that keep dates, rates, and guest choices clear from room selection through confirmation.",
+      "When a room price changes at checkout, guests need to know why. I help hotels and travel agencies connect live availability, keep dates and guest counts through checkout, and recheck the rate before payment where the supplier allows it.",
     sections: [
       {
         heading: "Direct booking flow development",
@@ -64,12 +130,12 @@ export const serviceLandingContent = {
         body: "Keep the selected dates and room in view, show taxes and fees before payment, and help guests recover if a rate expires or a room becomes unavailable. Tracking drop-off by step helps you see where guests leave and whether changes improve booking completion.",
       },
     ],
-    auditDescription:
+    ctaDescription:
       "Share your website and I’ll review the path from room selection to checkout, including what happens when a reservation moves to an external provider.",
     relatedLinks: [
       { href: "/blog/hotel-direct-booking-mobile-checklist", label: "Test your mobile booking flow in five steps" },
       { href: "/services/api-integration", label: "Explore API integration for booking workflows" },
-      { href: "/services/api-integration#payment-gateway-integration", label: "Connect a payment gateway to your checkout" },
+      { href: "/services/payment-gateway-integration", label: "Connect a payment gateway to your checkout" },
       { href: "/blog/hotel-booking-price-recheck", label: "How to recheck room rates before checkout" },
       { href: "/services/hotel-website-design", label: "Design a hotel website around direct booking" },
       { href: "/projects", label: "View hotel and travel-tech projects" },
@@ -98,7 +164,7 @@ export const serviceLandingContent = {
         body: "A responsive mobile site can make it easier for guests to compare rooms and finish booking. I focus on the screens guests use before checkout and compare performance and booking completion before and after changes when analytics are available.",
       },
     ],
-    auditDescription:
+    ctaDescription:
       "Share your website and I’ll look for the images, scripts, or booking widgets with the biggest impact on the mobile experience.",
     relatedLinks: [
       { href: "/services/hotel-website-design", label: "Explore custom hotel website design" },

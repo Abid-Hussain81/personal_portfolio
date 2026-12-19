@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { InteriorHero, InteriorPage, InteriorPanel } from "@/components/layout/InteriorPage";
 import { mindGaugeTravelTechHighlight } from "@/data/resume";
+import { contactHref } from "@/lib/companion-inquiry";
 import { createMetadata } from "@/lib/metadata";
 import { ServiceStructuredData } from "../service-landing-page";
 
@@ -23,10 +24,10 @@ export default function ApiIntegrationPage() {
       <InteriorHero
         title="API & supplier"
         accent="integrations."
-        description="I connect REST and GraphQL APIs to websites and web apps for businesses, agencies, and product teams. I can build a new integration or help troubleshoot an existing one. My TravelTech experience includes hotel availability and booking workflows."
+        description="A supplier times out, or a slow response replaces the price a customer just selected. I trace where your app loses track of the request, fix the integration and help customers recover without starting over."
       >
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Link className="action-primary" href="/contact#contact-form">
+          <Link className="action-primary" href={contactHref("integration")}>
             Discuss your integration <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
           <Link className="action-text" href="/services">
@@ -70,11 +71,11 @@ export default function ApiIntegrationPage() {
           <InteriorPanel>
             <h2>Online payment gateway integration</h2>
             <p className="interior-body">
-              I integrate Stripe, Payzone, and other payment gateways for online purchases and bookings. I verify payment status on the server and give customers a clear next step when a payment is declined or interrupted.
+              If the gateway says paid while your app still shows a pending order, I trace the payment from checkout to the order update and check how your app handles retries.
             </p>
-            <p className="interior-body">
-              I use idempotency to prevent duplicate charges when a payment request is retried. Where the provider supports webhooks, I use them to keep the order or booking status in sync with the payment.
-            </p>
+            <Link className="action-text mt-3" href="/services/payment-gateway-integration">
+              Explore online payment integration <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </InteriorPanel>
         </div>
 
@@ -93,7 +94,7 @@ export default function ApiIntegrationPage() {
             <h2>Have an API to connect?</h2>
             <p>Share the provider, the workflow you&apos;re building, and where you need help.</p>
           </div>
-          <Link className="action-primary" href="/contact#contact-form">
+          <Link className="action-primary" href={contactHref("integration")}>
             Discuss your integration <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </InteriorPanel>

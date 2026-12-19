@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useReducedMotion, type Transition, type Variants } from "framer-motion";
-import { AppWindow, ArrowRight, Code, Layers, MessageCircle } from "lucide-react";
+import { AppWindow, ArrowRight, Code, CreditCard, Layers } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
@@ -125,10 +125,10 @@ export function ExpertiseGrid() {
             <div className="expertise-visual">
               {service.id === "booking-platforms" && <ApiVisual reducedMotion={reduceMotion} />}
               {service.id === "web-applications" && <DevelopmentVisual />}
-              {service.id === "ai-automation" && (
+              {service.id === "online-payments" && (
                 <div className="expertise-chip-scene" aria-hidden="true">
-                  <MessageCircle size={18} />
-                  {["Question", "Source", "Answer"].map((chip, position) => (
+                  <CreditCard size={18} />
+                  {["Checkout", "Verified", "Paid"].map((chip, position) => (
                     <motion.span className="expertise-chip" key={chip} custom={position} variants={badgeLift}>{chip}</motion.span>
                   ))}
                 </div>
@@ -138,7 +138,7 @@ export function ExpertiseGrid() {
               {service.deliverables.map(item => <li key={item}>{item}</li>)}
             </ul>
             <div className="expertise-feature-links">
-              <Link href="/contact#contact-form">{service.action} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <Link href={`/services/${service.slug}`}>{service.action} <ArrowRight size={14} aria-hidden="true" /></Link>
             </div>
           </motion.article>
         </ScrollReveal>

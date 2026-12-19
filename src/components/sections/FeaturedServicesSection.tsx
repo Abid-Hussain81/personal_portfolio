@@ -12,7 +12,7 @@ export function FeaturedServicesSection() {
           <div className="expertise-intro">
             <div>
               <p className="expertise-eyebrow">Expertise</p>
-              <h2 className="text-h2" id="expertise-heading">What I can build for you</h2>
+              <h2 className="text-h2" id="expertise-heading">What’s holding up your launch?</h2>
             </div>
             <Link className="action-text" href="/services">
               Explore all services <ArrowRight size={14} aria-hidden="true" />

@@ -10,7 +10,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
   title: "Contact & Free Website Audit",
-  description: `Contact ${profile.name} about a booking platform, SaaS MVP or AI chatbot. You can also request a free website audit.`,
+  description: `Contact ${profile.name} about a two-week SaaS MVP, online payments, booking, automation or agency support. You can also request a free website audit.`,
   path: "/contact",
 });
 
@@ -18,9 +18,9 @@ export default function ContactPage() {
   return (
     <InteriorPage className="contact-page">
       <InteriorHero
-        title="Have a booking platform"
-        accent="or SaaS idea?"
-        description="Tell me what you want to build, and I will reply with next steps. You can also ask about adding a chatbot or connecting an existing app to a new service."
+        title="What do you want to"
+        accent="launch or fix?"
+        description="Tell me what a customer should be able to do and what’s getting in the way. I’ll reply with next steps and flag any dependencies that could affect the timeline."
       />
       <Container className="interior-content">
         <div className="contact-layout">
@@ -28,7 +28,7 @@ export default function ContactPage() {
             <div id="contact-form">
               <InteriorPanel className="contact-form-panel">
                 <h2 id="project-heading">Tell me about your project</h2>
-                <p>Share the first thing your customers need to do, what you already have and your target timeline.</p>
+                <p>For an MVP, share the first feature and your target date. For a payment or booking issue, include the provider and what happened at checkout.</p>
                 <ContactForm className="interior-contact-form" />
               </InteriorPanel>
             </div>

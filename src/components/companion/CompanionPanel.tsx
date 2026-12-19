@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, ChevronRight, Compass, FileText, Globe, Handshake, Mail, MessageCircle, Network, Plane, Shapes, Wrench, X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, ChevronRight, CreditCard, Compass, FileText, Globe, Handshake, Mail, MessageCircle, Network, Plane, Shapes, Wrench, X, type LucideIcon } from "lucide-react";
 import type { RefObject } from "react";
 import { companionContactHref, companionWhatsAppHref, hiringTopics, projectTopics, type InquiryTopic } from "@/lib/companion-inquiry";
 import type { CompanionEvent } from "@/lib/companion-analytics";
@@ -11,7 +11,7 @@ export type PanelView =
 
 type Destination = { id: string; label: string; Icon: LucideIcon; href?: string; event?: CompanionEvent; external?: boolean; category?: InquiryTopic };
 
-const projectIcons = { website: Globe, traveltech: Plane, integration: Network, improvements: Wrench, other: Shapes };
+const projectIcons = { saas: Shapes, payments: CreditCard, chatbot: MessageCircle, website: Globe, traveltech: Plane, integration: Network, improvements: Wrench, other: Shapes };
 const hiringIcons = { "full-time": BriefcaseBusiness, freelance: Shapes, contract: FileText, agency: Handshake };
 
 const shortcuts: Destination[] = [

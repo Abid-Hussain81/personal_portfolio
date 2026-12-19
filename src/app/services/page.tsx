@@ -8,20 +8,22 @@ import {
   InteriorHero,
   InteriorPanel,
 } from "@/components/layout/InteriorPage";
+import { contactHref } from "@/lib/companion-inquiry";
 import { createMetadata } from "@/lib/metadata";
 import { ServiceAuditLink } from "./service-landing-page";
 import "./services-overview.css";
 
 export const metadata: Metadata = createMetadata({
-  title: "Booking Platform, SaaS & AI Chatbot Development",
+  title: "SaaS MVP, Online Payments & Booking Services",
   description:
-    "Build a travel booking platform, launch a SaaS MVP with sign-in and payments, or add a chatbot that answers from your documents.",
+    "Scope a two-week SaaS MVP, integrate Stripe or Payzone, or fix booking, payment and supplier API issues in an existing app.",
   path: "/services",
 });
 
 const detailLinks: Partial<Record<string, { href: string; label: string }>> = {
   "hotel-websites": { href: "/services/hotel-website-design", label: "Explore hotel website design" },
-  "booking-platforms": { href: "/services/booking-engine-integration", label: "Explore booking engine integration" },
+  "ai-automation": { href: contactHref("chatbot"), label: "Discuss a chatbot" },
+  "backend-support": { href: contactHref("improvements"), label: "Discuss an existing app" },
   "api-integrations": { href: "/services/api-integration", label: "Explore API & supplier integrations" },
   "website-performance": { href: "/services/hotel-website-speed-optimization", label: "Explore hotel website speed optimization" },
 };
@@ -29,14 +31,14 @@ const detailLinks: Partial<Record<string, { href: string; label: string }>> = {
 const supportingServices = services.filter(service => !service.featured && service.group === "web-development");
 const travelServices = services.filter(service => !service.featured && service.group === "traveltech");
 
-function SupplierFlow() {
+function MvpFlow() {
   return (
     <div className="services-supplier-flow" aria-hidden="true">
-      <span className="services-flow-node"><ServiceIcon asset={serviceFlowIcons.window} />Web app</span>
+      <span className="services-flow-node"><ServiceIcon asset={serviceFlowIcons.window} />Sign in</span>
       <span className="services-flow-connector" />
-      <span className="services-flow-node services-flow-node-primary"><ServiceIcon asset={serviceFlowIcons.code} />API</span>
+      <span className="services-flow-node services-flow-node-primary"><ServiceIcon asset={serviceFlowIcons.code} />Checkout</span>
       <span className="services-flow-connector" />
-      <span className="services-flow-node"><ServiceIcon asset={serviceFlowIcons.layers} />Supplier</span>
+      <span className="services-flow-node"><ServiceIcon asset={serviceFlowIcons.layers} />Access</span>
     </div>
   );
 }
@@ -51,11 +53,10 @@ function ServiceTitle({ service }: { service: Service }) {
 }
 
 function ServiceFeature({ service }: { service: FeaturedService }) {
-  const detail = detailLinks[service.id];
-  const isBooking = service.id === "booking-platforms";
+  const isMvp = service.id === "web-applications";
 
   return (
-    <article id={service.id} className={`services-feature${isBooking ? " services-feature-lead" : ""}`}>
+    <article id={service.id} className={`services-feature${isMvp ? " services-feature-lead" : ""}`}>
       <div>
         <ServiceTitle service={service} />
         <p>{service.description}</p>
@@ -63,12 +64,12 @@ function ServiceFeature({ service }: { service: FeaturedService }) {
           {service.deliverables.map(item => <li key={item}>{item}</li>)}
         </ul>
       </div>
-      {isBooking && <SupplierFlow />}
+      {isMvp && <MvpFlow />}
       <div className="flex flex-wrap gap-x-5">
-        <Link className="action-text services-feature-action" href="/contact#contact-form">
+        <Link className="action-text services-feature-action" href={`/services/${service.slug}`}>
           {service.action} <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
         </Link>
-        {detail && <Link className="action-text services-feature-action" href={detail.href}>{detail.label}</Link>}
+        <Link className="action-text services-feature-action" href={contactHref(service.topic)} aria-label={`Discuss ${service.title}`}>Discuss this service</Link>
       </div>
     </article>
   );
@@ -102,19 +103,19 @@ export default function ServicesPage() {
   return (
     <InteriorPage className="services-overview">
       <InteriorHero
-        title="Booking platforms,"
-        accent="SaaS and AI chatbots."
-        description="I can build your first product or join your team to improve a specific part of it, from checking a room rate to handling a subscription renewal."
+        title="SaaS development,"
+        accent="payments and booking."
+        description="I help founders launch a first paid product and help teams fix checkout problems, from failed renewals to room prices that change at the last step."
       >
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link href="/contact#contact-form" className="action-primary">
             Discuss your project <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
           </Link>
-          <Link href="#traveltech" className="action-text">
-            Explore TravelTech services <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
+          <Link href="/services/saas-mvp-development" className="action-text">
+            See the two-week plan <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
           </Link>
-          <Link href="#search-automation" className="action-text">
-            Explore AI and automation <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
+          <Link href="/services/payment-gateway-integration" className="action-text">
+            Explore online payments <ServiceIcon asset={serviceFlowIcons.arrow} className="services-arrow-icon" />
           </Link>
         </div>
       </InteriorHero>

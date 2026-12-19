@@ -1,3 +1,4 @@
+import card from "@fortawesome/fontawesome-free/svgs/solid/credit-card.svg";
 import chat from "@fortawesome/fontawesome-free/svgs/solid/comments.svg";
 import figma from "@fortawesome/fontawesome-free/svgs/brands/figma.svg";
 import wordpress from "@fortawesome/fontawesome-free/svgs/brands/wordpress-simple.svg";
@@ -19,6 +20,7 @@ type IconAsset = string | { src: string };
 export const serviceIcons: Partial<Record<string, IconAsset>> = {
   "api-integrations": layers,
   "web-applications": code,
+  "online-payments": card,
   "wordpress-maintenance": wordpress,
   "ai-automation": chat,
   "search-automation": workflow,

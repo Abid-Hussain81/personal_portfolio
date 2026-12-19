@@ -66,7 +66,7 @@ const structuredData = {
       "@id": businessId,
       name: siteName,
       url: homeUrl,
-      description: "Development of booking platforms, SaaS products and AI chatbots, including travel supplier integrations, authentication and payments.",
+      description: "SaaS MVP development, online payment integration and booking platforms, including travel supplier APIs and AI chatbots.",
       founder: { "@id": personId },
       address,
       areaServed: "Worldwide",

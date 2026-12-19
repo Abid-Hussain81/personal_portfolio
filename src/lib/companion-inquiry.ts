@@ -1,5 +1,8 @@
 export const projectTopics = {
+  saas: "SaaS MVP development",
+  payments: "Online payment integration",
   website: "Website or web application",
+  chatbot: "AI chatbot integration",
   traveltech: "TravelTech or booking platform",
   integration: "API integration",
   improvements: "Existing platform improvements",
@@ -18,10 +21,14 @@ export type InquiryTopic = keyof typeof topics;
 
 type Query = Pick<URLSearchParams, "get">;
 
-export function readCompanionInquiry(query: Query) {
+export function contactHref(topic: InquiryTopic) {
+  return `/contact?topic=${topic}#contact-form`;
+}
+
+export function readInquiry(query: Query) {
   const topic = query.get("topic");
   const referred = query.get("via") === "bit";
-  const category = referred && topic && Object.hasOwn(topics, topic) ? topic as InquiryTopic : undefined;
+  const category = topic && Object.hasOwn(topics, topic) ? topic as InquiryTopic : undefined;
   return { referred, category, subject: category ? topics[category] : undefined };
 }
 

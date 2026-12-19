@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { useForm, type UseFormGetFieldState, type UseFormResetField } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { readCompanionInquiry } from "@/lib/companion-inquiry";
+import { readInquiry } from "@/lib/companion-inquiry";
 import { trackCompanion } from "@/lib/companion-analytics";
 
 type ContactFormProps = {
@@ -31,14 +31,14 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 
-function CompanionSubject({ resetField, getFieldState }: {
+function InquirySubject({ resetField, getFieldState }: {
   resetField: UseFormResetField<FormData>;
   getFieldState: UseFormGetFieldState<FormData>;
 }) {
   const query = useSearchParams();
-  const { subject } = readCompanionInquiry(query);
+  const { subject } = readInquiry(query);
   useEffect(() => {
-    if (subject && !getFieldState("subject").isDirty) resetField("subject", { defaultValue: subject });
+    if (!getFieldState("subject").isDirty) resetField("subject", { defaultValue: subject ?? "" });
   }, [getFieldState, resetField, subject]);
   return null;
 }
@@ -62,7 +62,7 @@ export function ContactForm({ className }: ContactFormProps) {
   });
 
   const onSubmit = async (data: FormData) => {
-    const inquiry = readCompanionInquiry(new URLSearchParams(window.location.search));
+    const inquiry = readInquiry(new URLSearchParams(window.location.search));
     setLoading(true);
     setDeliveryError(false);
     try {
@@ -84,7 +84,7 @@ export function ContactForm({ className }: ContactFormProps) {
 
   return (
     <form aria-labelledby="project-heading" data-contact-form data-active={isDirty || loading} onSubmit={handleSubmit(onSubmit)} className={cn("rounded-lg border border-border bg-white p-6  sm:p-8", className)}>
-      <Suspense><CompanionSubject resetField={resetField} getFieldState={getFieldState} /></Suspense>
+      <Suspense><InquirySubject resetField={resetField} getFieldState={getFieldState} /></Suspense>
       {deliveryError && <div role="alert" className="mb-6 rounded-lg border border-border bg-secondary p-4 text-sm text-muted-foreground">Your message could not be sent. Please try again or <a className="font-medium text-primary underline underline-offset-4" href={"mailto:" + profile.email}>email me directly</a>. Your draft is still here.</div>}
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -106,14 +106,14 @@ export function ContactForm({ className }: ContactFormProps) {
         <label htmlFor="subject" className="mb-2 block text-sm font-medium text-foreground">
           Subject <span className="text-primary">*</span>
         </label>
-        <input id="subject" aria-required="true" aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "subject-error" : undefined} {...register("subject")} placeholder="Booking platform, SaaS MVP or chatbot" className={inputClass + (errors.subject ? " border-red-500" : "")} />
+        <input id="subject" aria-required="true" aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "subject-error" : undefined} {...register("subject")} placeholder="SaaS MVP, payments or booking flow" className={inputClass + (errors.subject ? " border-red-500" : "")} />
         {errors.subject && <p id="subject-error" role="alert" className="mt-1 text-sm text-red-600">{errors.subject.message}</p>}
       </div>
       <div className="mt-5">
         <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">
           Message <span className="text-primary">*</span>
         </label>
-        <textarea id="message" aria-required="true" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} {...register("message")} rows={5} placeholder="What should your customers be able to do? Share any designs, links or deadlines." className={`${inputClass} resize-none ${errors.message ? "border-red-500" : ""}`} />
+        <textarea id="message" aria-required="true" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} {...register("message")} rows={5} placeholder="What should customers be able to do? Where do they get stuck? Please leave out passwords, API keys and card details." className={`${inputClass} resize-none ${errors.message ? "border-red-500" : ""}`} />
         {errors.message && <p id="message-error" role="alert" className="mt-1 text-sm text-red-600">{errors.message.message}</p>}
       </div>
       {/* Honeypot field */}

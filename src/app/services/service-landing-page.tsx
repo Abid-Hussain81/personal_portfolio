@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { InteriorHero, InteriorPage, InteriorPanel } from "@/components/layout/InteriorPage";
+import { contactHref } from "@/lib/companion-inquiry";
 import { profile } from "@/data/profile";
 import type { ServiceLanding } from "@/data/service-landings";
 import type { ServiceLandingContent } from "./landing-content";
@@ -49,6 +50,13 @@ export function ServiceLandingPage({
   service: ServiceLanding;
   content: ServiceLandingContent;
 }) {
+  const { inquiry } = content;
+  const primaryAction = inquiry ? (
+    <Link className="action-primary" href={contactHref(inquiry.topic)}>
+      {inquiry.action} <ArrowUpRight size={18} aria-hidden="true" />
+    </Link>
+  ) : <ServiceAuditLink />;
+
   return (
     <InteriorPage>
       <ServiceStructuredData
@@ -58,7 +66,7 @@ export function ServiceLandingPage({
       />
       <InteriorHero title={service.title} description={content.intro}>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <ServiceAuditLink />
+          {primaryAction}
           <Link className="action-text" href="/services">
             <ArrowLeft size={16} aria-hidden="true" /> All services
           </Link>
@@ -77,10 +85,10 @@ export function ServiceLandingPage({
 
         <InteriorPanel tone="sage" className="interior-cta">
           <div>
-            <h2>What could improve on your site?</h2>
-            <p>{content.auditDescription}</p>
+            <h2>{inquiry?.title ?? "What could improve on your site?"}</h2>
+            <p>{content.ctaDescription}</p>
           </div>
-          <ServiceAuditLink />
+          {primaryAction}
         </InteriorPanel>
 
         <InteriorPanel className="mt-6">
