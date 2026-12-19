@@ -1,7 +1,9 @@
 import { reactHotelAvailabilitySearch } from "./articles/react-hotel-availability-search";
 import { hotelBookingPriceRecheck } from "./articles/hotel-booking-price-recheck";
+import { hotelDirectBookingMobileChecklist } from "./articles/hotel-direct-booking-mobile-checklist";
 
 export type BlogCategory =
+  | "Direct bookings"
   | "Development"
   | "Design"
   | "Tutorial"
@@ -35,6 +37,7 @@ export type BlogPost = {
 
 export const blogCategories: Array<BlogCategory | "All"> = [
   "All",
+  "Direct bookings",
   "Development",
   "Design",
   "Tutorial",
@@ -124,7 +127,7 @@ const blogDrafts: BlogPost[] = [
   },
 ];
 
-export const blogPosts = [reactHotelAvailabilitySearch, hotelBookingPriceRecheck, ...blogDrafts]
+export const blogPosts = [hotelDirectBookingMobileChecklist, reactHotelAvailabilitySearch, hotelBookingPriceRecheck, ...blogDrafts]
   .filter(post => post.published === true && Boolean(post.content?.trim()))
   .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 export const featuredPost = blogPosts.find((post) => post.featured);

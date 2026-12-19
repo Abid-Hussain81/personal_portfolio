@@ -35,6 +35,7 @@ export const serviceLandingContent = {
     auditDescription:
       "Share your hotel or agency website. I’ll look at how guests explore rooms on mobile and where they can start a reservation.",
     relatedLinks: [
+      { href: "/blog/hotel-direct-booking-mobile-checklist", label: "Check why hotel website visits aren’t turning into bookings" },
       { href: "/services/booking-engine-integration", label: "Integrate a hotel booking engine" },
       { href: "/services/hotel-website-speed-optimization", label: "Improve website speed" },
       { href: "/projects", label: "View hotel and travel-tech projects" },
@@ -66,6 +67,7 @@ export const serviceLandingContent = {
     auditDescription:
       "Share your website and I’ll review the path from room selection to checkout, including what happens when a reservation moves to an external provider.",
     relatedLinks: [
+      { href: "/blog/hotel-direct-booking-mobile-checklist", label: "Test your mobile booking flow in five steps" },
       { href: "/services/api-integration", label: "Explore API integration for booking workflows" },
       { href: "/services/api-integration#payment-gateway-integration", label: "Connect a payment gateway to your checkout" },
       { href: "/blog/hotel-booking-price-recheck", label: "How to recheck room rates before checkout" },

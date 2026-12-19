@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     ...metadata,
+    robots: { index: true, follow: true, "max-image-preview": "large" },
     authors: [{ name: post.author, url: authorUrl }],
     openGraph: {
       ...metadata.openGraph,
