@@ -7,6 +7,17 @@ import { aiAutomationProjects } from "@/data/projects";
 const caseStudies = [
   ...aiAutomationProjects,
   {
+    id: "supplier-invoice-auditor",
+    type: "Automation demo",
+    title: "Supplier Invoice Auditor",
+    challenge: "Help reviewers catch quantity and price discrepancies before approving supplier invoices.",
+    contribution: "I built a Next.js and Convex app that uses unpdf and parsing rules to prefill invoice details from text-based PDFs. Reviewers confirm the extracted fields and link the invoice to its purchase order and delivery receipt.",
+    outcome: "The three-way audit flags discrepancies such as an invoice billing 12 units when only 10 were received. Reviewers can record an approval or rejection in the audit history.",
+    tools: ["Next.js", "TypeScript", "Convex", "unpdf"],
+    href: "https://invoice-audit.aabidev.site/",
+    linkText: "Try the invoice audit demo",
+  },
+  {
     id: "hotel-details-and-availability",
     type: "Anonymized production work",
     title: "Hotel details and room availability before checkout",
