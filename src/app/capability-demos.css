@@ -32,7 +32,7 @@
   border: 1px solid var(--border);
   border-radius: 1.25rem;
   background: var(--card);
-  box-shadow: 0 9px 24px #45483109;
+  box-shadow: 0 9px 24px #223f6009;
 }
 .capability-card-header { min-width: 0; }
 .capability-card-header p {
@@ -74,7 +74,7 @@
 .capability-stage {
   border: 1px solid var(--sage-edge);
   border-radius: .85rem;
-  background: #f2f5ec;
+  background: #f1f6ff;
 }
 .capability-surface {
   display: flex;
@@ -102,8 +102,8 @@
   line-height: 1.25;
   transition: background-color .15s;
 }
-.capability-primary-button { background: #344430; color: white; }
-.capability-primary-button:hover { background: #475a40; }
+.capability-primary-button { background: var(--cta); color: white; }
+.capability-primary-button:hover { background: var(--cta-hover); }
 .capability-quiet-button { color: var(--sage-ink); }
 .capability-quiet-button:hover { background: var(--sage-action); }
 .capability-card :is(button:disabled, button[aria-disabled="true"], select:disabled) { cursor: default; opacity: .55; }
@@ -138,7 +138,7 @@
   border-radius: 50%;
   font-size: .68rem;
 }
-.capability-booking-steps [aria-current="step"] span { background: #344430; border-color: #344430; color: white; }
+.capability-booking-steps [aria-current="step"] span { background: var(--cta); border-color: var(--cta); color: white; }
 .capability-booking-steps [aria-current="step"]:disabled { opacity: 1; }
 .capability-booking-body { min-width: 0; }
 .capability-date-picker { position: relative; }
@@ -178,7 +178,7 @@
   border: 1px solid var(--sage-edge);
   border-radius: .7rem;
   background: var(--card);
-  box-shadow: 0 12px 28px #34443026;
+  box-shadow: 0 12px 28px #1d52b326;
 }
 .capability-calendar[data-field="departure"] { inset-inline: auto 0; }
 .capability-calendar-header {
@@ -199,9 +199,9 @@
 .capability-calendar th { padding-bottom: .3rem; text-align: center; color: var(--sage-body); font-size: .72rem; }
 .capability-calendar td button { width: 100%; min-height: 2.35rem; font-size: .8125rem; }
 .capability-calendar [data-outside="true"] { color: var(--muted); }
-.capability-calendar [data-stay="true"] { background: #e8efe3; }
+.capability-calendar [data-stay="true"] { background: #e4efff; }
 .capability-calendar button:hover:not(:disabled) { background: var(--sage-action); }
-.capability-calendar td button[aria-pressed="true"] { background: #344430; color: white; }
+.capability-calendar td button[aria-pressed="true"] { background: var(--cta); color: white; }
 .capability-stay-note { color: var(--sage-body); font-size: .8125rem; }
 .capability-room-list { display: grid; gap: .35rem; margin-top: .4rem; min-width: 0; }
 .capability-room {
@@ -295,8 +295,8 @@
   min-height: 8.25rem;
   padding: .75rem;
   border-radius: .55rem;
-  background: #293127;
-  color: #f3f0e6;
+  background: var(--foreground);
+  color: #eff5ff;
 }
 .capability-response p { font-size: .8125rem; }
 .capability-json {

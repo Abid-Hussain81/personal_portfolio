@@ -1,14 +1,14 @@
 .bit-widget,
 .bit-concepts {
-  --bit-outline: #465044;
-  --bit-cream: #f6edde;
-  --bit-sage: #b9c9ae;
-  --bit-sage-deep: #748575;
-  --bit-visor: #31433b;
-  --bit-visor-line: #667e6d;
-  --bit-terra: #a95037;
-  --bit-russet: #c68666;
-  --bit-eye: #e5efdb;
+  --bit-outline: #223d60;
+  --bit-cream: #f1f6ff;
+  --bit-sage: #b6d4fa;
+  --bit-sage-deep: #6f94be;
+  --bit-visor: #19365b;
+  --bit-visor-line: #577fae;
+  --bit-terra: #275cc4;
+  --bit-russet: #568cdc;
+  --bit-eye: #e5f5ff;
   --bit-ease: cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -38,7 +38,7 @@
 }
 .bit-character { display: block; width: 100%; height: auto; overflow: visible; }
 .bit-launcher .bit-character { pointer-events: none; }
-.bit-shadow { fill: #2d392b; opacity: .19; }
+.bit-shadow { fill: #163562; opacity: .19; }
 .bit-pose, .bit-head, .bit-eyes, .bit-hand { transform-box: fill-box; }
 .bit-pose { transform-origin: center bottom; animation: bit-breathe 4.8s ease-in-out infinite; }
 .bit-eyes { transform-origin: center; animation: bit-blink 6.6s ease-in-out infinite; }
@@ -72,7 +72,7 @@
   bottom: calc(100% + 9px);
   border: 1px solid var(--sage-edge);
   background: var(--card);
-  box-shadow: 0 14px 36px #333c2621, 0 2px 7px #333c260c;
+  box-shadow: 0 14px 36px #183e6b21, 0 2px 7px #183e6b0c;
   transform-origin: right bottom;
 }
 .bit-panel {

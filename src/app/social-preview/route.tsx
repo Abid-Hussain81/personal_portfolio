@@ -14,17 +14,17 @@ export function GET() {
           width: "100%",
           height: "100%",
           padding: 80,
-          background: "linear-gradient(125deg, #f7f5f0 48%, #e6eee1)",
-          color: "#272822",
+          background: "linear-gradient(125deg, #f9f9f6 48%, #e9f2ff)",
+          color: "#162742",
         }}
       >
         <div style={{ display: "flex", fontSize: 72, fontWeight: 700, letterSpacing: -3 }}>
           {profile.name}
         </div>
-        <div style={{ display: "flex", marginTop: 16, fontSize: 36, color: "#294b46" }}>
+        <div style={{ display: "flex", marginTop: 16, fontSize: 36, color: "#133969" }}>
           {profile.role}
         </div>
-        <div style={{ display: "flex", marginTop: 42, fontSize: 26, color: "#4e5046" }}>
+        <div style={{ display: "flex", marginTop: 42, fontSize: 26, color: "#43546c" }}>
           {profile.tagline}
         </div>
       </div>

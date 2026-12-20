@@ -10,7 +10,7 @@ const attachment = 1.68;
 const anchorHeight = 3;
 const minimumHang = 0.42;
 const restingHeight = anchorHeight - attachment - 1.14;
-const swivelMaterial = { color: "#817761", specular: "#d9d2c3", shininess: 38 };
+const swivelMaterial = { color: "#63768f", specular: "#d9e6f5", shininess: 38 };
 type BadgePointer = ThreeEvent<PointerEvent>;
 type Press = { id: number; x: number; y: number; resume: boolean };
 
@@ -214,7 +214,7 @@ export function BadgeRig({ front, back, resumeUrl, compact, flipped, onFlip, onR
       >
         {/* Drei's extrusion extends to 0.16 with this radius. Scale Z to keep the printed faces flush. */}
         <RoundedBox args={[2.2, 3.1, 0.08]} radius={0.12} smoothness={compact ? 3 : 5} scale-z={0.5}>
-          <meshPhongMaterial color="#dadac8" specular="#818075" shininess={28} />
+          <meshPhongMaterial color="#d2dded" specular="#7286a1" shininess={28} />
         </RoundedBox>
         <mesh position={[0, 0, 0.041]}>
           <planeGeometry args={[...faceSize]} />
@@ -236,7 +236,7 @@ export function BadgeRig({ front, back, resumeUrl, compact, flipped, onFlip, onR
           <meshPhongMaterial {...swivelMaterial} />
         </mesh>
         <RoundedBox args={[0.25, 0.035, 0.024]} radius={0.009} position={[0, 1.52, 0.072]}>
-          <meshPhongMaterial color="#b8af98" shininess={22} />
+          <meshPhongMaterial color="#a6b8cd" shininess={22} />
         </RoundedBox>
       </group>
       <BadgeRibbon anchorHeight={anchorHeight} badge={artwork} attachment={attachment} />

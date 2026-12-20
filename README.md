@@ -43,7 +43,7 @@ The contact form uses the existing server-side Gmail SMTP integration. Configure
 
 ## Design and release
 
-The interface uses warm ivory, charcoal, olive and rust with a symbol-based header and a concise founder-facing introduction. Geist fonts are self-hosted with their original licenses, so builds do not fetch Google Fonts. The standard development and production scripts use Next.js with its native compiler; no Webpack override is required.
+The interface uses off-white, midnight navy, ice blue and royal blue with a symbol-based header and a concise founder-facing introduction. Geist fonts are self-hosted with their original licenses, so builds do not fetch Google Fonts. The standard development and production scripts use Next.js with its native compiler; no Webpack override is required.
 
 The production site is https://www.aabidev.site/. Pushes to main use the existing Git-to-Vercel deployment integration.
 

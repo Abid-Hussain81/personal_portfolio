@@ -73,8 +73,8 @@ function Studio({ profile, flipped, onFlip, onReady, mobile }: Omit<SceneProps, 
   return (
     <>
       <ambientLight intensity={1} />
-      <directionalLight color="#fff4dd" intensity={1.25} position={[-2.8, 4.2, 3.5]} />
-      <directionalLight color="#dfe8d6" intensity={0.65} position={[3.5, 1.1, -2.5]} />
+      <directionalLight color="#fffdf9" intensity={1.25} position={[-2.8, 4.2, 3.5]} />
+      <directionalLight color="#dfeaff" intensity={0.65} position={[3.5, 1.1, -2.5]} />
       <BadgeRig front={front} back={back} resumeUrl={profile.resumeUrl} compact={compact} flipped={flipped} onFlip={onFlip} onReady={onReady} />
     </>
   );

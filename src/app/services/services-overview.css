@@ -35,7 +35,7 @@
 }
 
 .services-feature-lead {
-  background: radial-gradient(ellipse at 100% 100%, #d2e1cb, transparent 78%), var(--sage-surface);
+  background: radial-gradient(ellipse at 100% 100%, #ccdef2, transparent 78%), var(--sage-surface);
   border-color: var(--sage-edge);
   color: var(--sage-ink);
 }
@@ -107,7 +107,7 @@
   padding: 1.15rem clamp(.5rem, 2vw, 1rem);
   border: 1px solid var(--sage-edge);
   border-radius: .875rem;
-  background: #fffefa72;
+  background: #ffffff72;
 }
 
 .services-flow-node {

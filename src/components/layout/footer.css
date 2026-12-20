@@ -1,8 +1,8 @@
 .site-footer {
-  --footer-ink: #f7f5f0;
-  --footer-muted: #c6d6cd;
-  --footer-edge: #47635a;
-  background: #213b36;
+  --footer-ink: #f9f9f6;
+  --footer-muted: #c1d3eb;
+  --footer-edge: #37557d;
+  background: #122842;
   color: var(--footer-ink);
 }
 
@@ -83,7 +83,7 @@
 }
 
 .footer-project-link:hover {
-  background: #e6eee1;
+  background: var(--sage-surface);
 }
 
 .footer-project-link svg {

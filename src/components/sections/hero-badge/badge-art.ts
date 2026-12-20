@@ -4,8 +4,8 @@ import type { BadgeProfile } from "./HeroBadge";
 const width = 440;
 const height = 620;
 const inset = 28;
-const ink = "#303b2d";
-const muted = "#52644b";
+const ink = "#172d4b";
+const muted = "#405b7e";
 
 export const resumeArea = { left: inset, top: 552, width: width - inset * 2, height: 44 };
 export const faceSize = [2.16, 3.06] as const;
@@ -53,7 +53,7 @@ function pills(ctx: CanvasRenderingContext2D, items: string[], top: number) {
       x = inset;
       y += 42;
     }
-    fillRounded(ctx, x, y, w, 35, 17, "#e6ebdd");
+    fillRounded(ctx, x, y, w, 35, 17, "#e3eeff");
     text(ctx, item, x + 14, y + 7, font, muted);
     x += w + 8;
   }
@@ -65,12 +65,12 @@ function faceBackground(ctx: CanvasRenderingContext2D, top: string, bottom: stri
   color.addColorStop(1, bottom);
   ctx.fillStyle = color;
   ctx.fillRect(0, 0, width, height);
-  fillRounded(ctx, 191, 16, 58, 8, 4, "#9da18b");
+  fillRounded(ctx, 191, 16, 58, 8, 4, "#7991b0");
 }
 
 export function frontArtwork(photo: HTMLImageElement, profile: BadgeProfile, compact: boolean) {
   return canvasFace(compact, ctx => {
-    faceBackground(ctx, "#fffcf3", "#f0f0e5");
+    faceBackground(ctx, "#ffffff", "#f0f5fc");
     const portrait = { x: inset, y: 42, w: width - inset * 2, h: 365 };
     const scale = Math.max(portrait.w / photo.naturalWidth, portrait.h / photo.naturalHeight);
     const pixelWidth = photo.naturalWidth * scale;
@@ -87,7 +87,7 @@ export function frontArtwork(photo: HTMLImageElement, profile: BadgeProfile, com
     text(ctx, profile.title[1], inset, 521, "500 24px Arial, sans-serif", muted);
 
     const { left, top, width: buttonWidth, height: buttonHeight } = resumeArea;
-    fillRounded(ctx, left, top, buttonWidth, buttonHeight, 10, "#d9e5d2");
+    fillRounded(ctx, left, top, buttonWidth, buttonHeight, 10, "#d7e8ff");
     text(ctx, "Download resume", left + 16, top + 10, "600 22px Arial, sans-serif");
     text(ctx, "↗", width - inset - 38, top + 9, "24px Arial, sans-serif");
   });
@@ -95,10 +95,10 @@ export function frontArtwork(photo: HTMLImageElement, profile: BadgeProfile, com
 
 export function backArtwork(profile: BadgeProfile, touch: boolean, compact: boolean) {
   return canvasFace(compact, ctx => {
-    faceBackground(ctx, "#fffbf1", "#dce7d5");
+    faceBackground(ctx, "#f9fbff", "#dceaff");
     text(ctx, profile.name, inset, 76, "italic 53px Georgia, serif");
     text(ctx, profile.location, inset, 141, "500 23px Arial, sans-serif", muted);
-    ctx.fillStyle = "#a9b49c";
+    ctx.fillStyle = "#8caacc";
     ctx.fillRect(inset, 190, width - inset * 2, 1);
     text(ctx, "Core focus", inset, 237, "600 23px Arial, sans-serif");
     pills(ctx, profile.specialties, 285);

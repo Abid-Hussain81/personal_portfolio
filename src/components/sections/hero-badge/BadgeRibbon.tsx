@@ -24,18 +24,18 @@ function weaveTexture() {
   canvas.height = 48;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.fillStyle = "#899674";
+    ctx.fillStyle = "#5686cf";
     ctx.fillRect(0, 0, 64, 48);
     for (let y = 0; y < 48; y += 4) {
-      ctx.fillStyle = "#eef1e650";
+      ctx.fillStyle = "#e6f2ff50";
       ctx.fillRect(0, y, 64, 1);
-      ctx.fillStyle = "#2d3b2b55";
+      ctx.fillStyle = "#132e5b55";
       ctx.fillRect(0, y + 2, 64, 1);
-      ctx.fillStyle = "#d0d7c2";
+      ctx.fillStyle = "#c3dafe";
       ctx.fillRect(6, y + 1, 2, 2);
       ctx.fillRect(56, y + 1, 2, 2);
     }
-    ctx.fillStyle = "#2d3b2b32";
+    ctx.fillStyle = "#132e5b32";
     for (let x = 0; x < 64; x += 3) ctx.fillRect(x, 0, 1, 48);
   }
   const texture = new CanvasTexture(canvas);

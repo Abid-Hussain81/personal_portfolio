@@ -2,8 +2,8 @@
 
 export const experienceDisplays = {
   "mind-gauge": {
-    tint: "#e2ebe8",
-    edge: "#d0dfd8",
+    tint: "#e6f0ff",
+    edge: "#ccdef6",
     preview: assets + "/mind-gauge.webp",
     mobilePreview: assets + "/mind-gauge-mobile.webp",
   },

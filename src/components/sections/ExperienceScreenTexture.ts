@@ -61,11 +61,11 @@ const rooms = [
 ] as const;
 
 function booking(p: Painter, { width, height, phone }: ScreenSize) {
-  const ink = "#163336";
-  const subtle = "#3f6265";
-  const teal = "#17655c";
-  const edge = "#d7e4df";
-  const paper = "#f4f8f5";
+  const ink = "#162742";
+  const subtle = "#345474";
+  const teal = "#2056bb";
+  const edge = "#d6e0ed";
+  const paper = "#f5f9ff";
   p.shape(0, 0, width, height, paper);
 
   if (phone) {
@@ -80,7 +80,7 @@ function booking(p: Painter, { width, height, phone }: ScreenSize) {
     p.text("Apr 18–21", 48, 340, 29, ink, 700);
     p.text("Guests", 232, 301, 23, subtle);
     p.text("2 adults", 232, 340, 26, ink, 700);
-    p.shape(28, 442, 336, 180, "#e6f0ea", 18, edge);
+    p.shape(28, 442, 336, 180, "#e9f2ff", 18, edge);
     p.text("Pátio House", 48, 468, 36, ink, 700);
     p.text("Old Town · Lisbon", 48, 519, 23, subtle);
     p.text("From €128 / night", 48, 567, 25, teal, 650);
@@ -92,22 +92,22 @@ function booking(p: Painter, { width, height, phone }: ScreenSize) {
     return;
   }
 
-  p.shape(0, 0, 178, height, "#183c3c");
-  p.shape(21, 26, 34, 34, "#c3e6d9", 8);
-  p.text("S", 30, 29, 24, "#1e524b", 750);
-  p.text("Staydesk", 65, 32, 22, "#f7fcf9", 700);
-  p.text("WORKSPACE", 23, 104, 15, "#a9ccca", 700);
-  p.shape(14, 142, 150, 40, "#2c5550", 7);
-  p.text("Availability", 25, 148, 20, "#f7fcf9", 700);
-  p.text("Reservations", 25, 200, 19, "#c3dcd6");
-  p.text("Properties", 25, 245, 19, "#c3dcd6");
-  p.text("Pátio House", 24, height - 59, 18, "#d5e8df", 650);
+  p.shape(0, 0, 178, height, "#143a72");
+  p.shape(21, 26, 34, 34, "#c3dcff", 8);
+  p.text("S", 30, 29, 24, "#1b447d", 750);
+  p.text("Staydesk", 65, 32, 22, "#f7fbff", 700);
+  p.text("WORKSPACE", 23, 104, 15, "#aec9e7", 700);
+  p.shape(14, 142, 150, 40, "#294d7c", 7);
+  p.text("Availability", 25, 148, 20, "#f7fbff", 700);
+  p.text("Reservations", 25, 200, 19, "#c5d9f5");
+  p.text("Properties", 25, 245, 19, "#c5d9f5");
+  p.text("Pátio House", 24, height - 59, 18, "#d7e6ff", 650);
 
   const x = 207;
   p.shape(178, 0, width - 178, 64, "#ffffff");
   p.rule(178, 63, width - 178, edge);
   p.text("Reservations  /  Availability", x, 20, 19, subtle, 600);
-  p.shape(890, 15, 34, 34, "#d5eae3", 17);
+  p.shape(890, 15, 34, 34, "#ddeaff", 17);
   p.text("AM", 897, 23, 14, teal, 750);
   p.text("Room availability", x, 89, 43, ink, 720);
   p.text("Pátio House · Old Town, Lisbon", x, 151, 22, subtle, 550);
@@ -131,7 +131,7 @@ function booking(p: Painter, { width, height, phone }: ScreenSize) {
     p.text(room.details, x + 16, y + 31, 16, subtle);
     p.text(room.price, x + 421, y + 13, 23, ink, 700);
     p.text("/ night", x + 478, y + 20, 16, subtle);
-    p.shape(x + 569, y + 13, 138, 30, "#e6f2eb", 6);
+    p.shape(x + 569, y + 13, 138, 30, "#e9f2ff", 6);
     p.text(room.status, x + 585, y + 17, 17, teal, 650);
   });
 }

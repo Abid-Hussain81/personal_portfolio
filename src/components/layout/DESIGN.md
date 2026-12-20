@@ -2,7 +2,7 @@
 
 ## Visual atmosphere and palette
 
-Close each page with a deep sage footer that uses the same type, shapes, and spacing as the portfolio. Use a full-width dark sage surface (#213b36), warm on-dark ink (#f7f5f0), quieter text (#c6d6cd), and muted green borders (#47635a). A light sage (#d5e4d0) button is the primary action. Use the site's existing Geist font and real brand mark.
+Close each page with a navy footer (#122842), off-white ink (#f9f9f6), muted text (#c1d3eb) and blue borders (#37557d). Use a light blue (#d6e7ff) button for the primary action. Keep the site's existing Geist font and brand mark.
 
 ## Content and structure
 

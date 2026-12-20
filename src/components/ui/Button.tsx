@@ -14,7 +14,7 @@ type ButtonProps = ComponentPropsWithoutRef<"button"> & {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border border-[var(--sage-action-edge)] bg-[var(--sage-action)] text-[var(--sage-ink)] hover:bg-[var(--sage-action-hover)]",
+    "border border-transparent bg-[var(--cta)] text-primary-foreground hover:bg-[var(--cta-hover)]",
   secondary:
     "bg-secondary text-foreground border border-border hover:border-primary/40 hover:text-primary hover:bg-primary/5",
   outline:

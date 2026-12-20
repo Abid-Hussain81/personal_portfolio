@@ -45,8 +45,8 @@
   --toolkit-ink: var(--sage-ink);
 }
 [data-toolkit-category="backend"] {
-  --toolkit-fill: #eeeee4;
-  --toolkit-edge: #d9decc;
+  --toolkit-fill: #f0f5fc;
+  --toolkit-edge: #d4e1f3;
   --toolkit-ink: var(--sage-ink);
 }
 [data-toolkit-category="data-auth"] {
@@ -128,7 +128,7 @@
   border: 1px solid var(--border);
   border-radius: 1.25rem;
   background: var(--card);
-  box-shadow: 0 10px 22px #303d2910;
+  box-shadow: 0 10px 22px #16346210;
 }
 .toolkit-tabs {
   --toolkit-tab-gap: .35rem;
@@ -171,7 +171,7 @@
   padding: .58rem .62rem;
   color: var(--muted-foreground);
   text-align: left;
-  border: 1px solid #dedfd47d;
+  border: 1px solid #d6e0ed7d;
   border-radius: .71rem;
   transition: color .18s, border-color .18s, box-shadow .18s;
 }
