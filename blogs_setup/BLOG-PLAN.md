@@ -1,5 +1,11 @@
 # Blog plan
 
+## December 20, 2026 Search Console check
+
+The December 14 indexed examples included the blog listing, the React hotel search article and the hotel price recheck article. The last reported sitemap read was December 17 with 14 pages. The live sitemap now contains 17 URLs.
+
+On December 20 Google confirmed priority crawl queue requests for the [mobile hotel checklist](https://www.aabidev.site/blog/hotel-direct-booking-mobile-checklist), [SaaS MVP development](https://www.aabidev.site/services/saas-mvp-development), [payment integration](https://www.aabidev.site/services/payment-gateway-integration), [booking integration](https://www.aabidev.site/services/booking-engine-integration) and [hotel speed optimization](https://www.aabidev.site/services/hotel-website-speed-optimization). All five were live and reported as unknown in URL Inspection before submission. Indexing remains unconfirmed. Recheck the Google Index view and sitemap read date on December 27. Avoid repeat requests for unchanged pages.
+
 ## December 19, 2026 publication log
 
 Published [Hotel website traffic but no bookings? 5 mobile checks](https://www.aabidev.site/blog/hotel-direct-booking-mobile-checklist) in `41f843b`. This is the completed version of the mobile checklist draft. Maintain the published copy in `data/articles/hotel-direct-booking-mobile-checklist.ts`.

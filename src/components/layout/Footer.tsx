@@ -19,7 +19,7 @@ export function Footer() {
     <footer className="site-footer">
       <Container>
         <div className="footer-main">
-          <div className="footer-intro">
+          <div className="footer-intro" data-nosnippet="">
             <Link className="footer-brand" href="/" aria-label={`${siteName} home`}>
               <span className="footer-brand-mark"><BrandMark /></span>
               {siteName}

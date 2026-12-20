@@ -7,7 +7,7 @@ export const profile = {
   location: "Lahore, Pakistan",
   tagline: "SaaS MVPs · Online payments · Booking platforms",
   availability: "Available for remote projects and agency partnerships",
-  subheadline: "Have a prototype but no way to charge customers? I can deliver a focused SaaS MVP in two weeks, with sign-in, one core workflow and Stripe checkout. We agree on scope and access before the clock starts.",
+  subheadline: "I help founders launch a SaaS MVP in two weeks once scope and access are in place. I also build booking platforms with Next.js, Stripe and travel APIs.",
   about: "I’m a full-stack developer in Lahore, Pakistan. I work with travel teams on hotel search and checkout, and with founders on the first version of a SaaS product. My frontend work includes connecting hotel details and live room availability to the booking flow.",
   email: "dev.abidhussain@gmail.com",
   linkedin: "https://www.linkedin.com/in/abid-hussain-6853043a1/",

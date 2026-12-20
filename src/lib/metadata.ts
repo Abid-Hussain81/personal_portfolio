@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { profile } from "@/data/profile";
 
-export const siteDescription =
-  "Launch a focused SaaS MVP in two weeks with Next.js, sign-in and Stripe checkout. I also fix payment failures and build booking platforms for travel teams.";
+export const siteDescription = profile.subheadline;
 
 export const siteName = "AabiDev";
 export const siteTitleTemplate = `%s | ${siteName}`;

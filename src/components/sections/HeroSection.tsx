@@ -2,6 +2,7 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { profile } from "@/data/profile";
+import { siteName } from "@/lib/metadata";
 import { PortraitFlip } from "@/components/animations/PortraitFlip";
 import { Container } from "@/components/layout/Container";
 import { HeroBadge } from "@/components/sections/hero-badge/HeroBadge";
@@ -28,7 +29,7 @@ export function HeroSection() {
               <span className="status-dot" aria-hidden="true" />
               {profile.availability}
             </p>
-            <p className="hero-intro">Hi, I&apos;m {profile.name}.</p>
+            <p className="hero-intro">I’m {profile.name}, the developer behind {siteName}.</p>
             <h1 id="hero-heading" className="text-display hero-heading">
               <span>I build SaaS MVPs &amp; booking platforms</span>{" "}
               <span className="hero-heading-accent">with Next.js.</span>

@@ -144,7 +144,7 @@ export function ExperienceWorkspace() {
         </ScrollReveal>
         <div className="workspace-layout">
           <ScrollReveal className="workspace-navigation" distance={12} delay={.14} once>
-            <div className="workspace-selectors" ref={controls} role="group" aria-label="Experience workspaces" onKeyDown={handleSelectorKey}
+            <div className="workspace-selectors" data-nosnippet="" ref={controls} role="group" aria-label="Experience workspaces" onKeyDown={handleSelectorKey}
               style={{ "--workspace-index": index } as CSSProperties}>
               {experiences.map((job, position) => (
                 <button key={job.id} type="button" aria-pressed={job.id === active} aria-controls={id + "-details"} onClick={() => setActive(job.id)}>
@@ -159,14 +159,16 @@ export function ExperienceWorkspace() {
           <div className="workspace-details" id={id + "-details"} aria-live="polite">
             {experiences.map(job => (
               <article className="workspace-detail" key={job.id} data-active={job.id === active} aria-hidden={job.id !== active} inert={job.id !== active}>
-                <p className="workspace-period">
-                  {job.id === "mind-gauge" && <span className="workspace-current"><i />Current role</span>}
-                  {job.period}
-                </p>
-                <h3>{job.company}</h3>
-                <p className="workspace-role">{job.role}</p>
-                <p className="workspace-location">{job.id === "gaply" ? "Remote, part-time alongside The Mind Gauge" : job.location}</p>
-                <p className="workspace-description">{job.highlights[0]}</p>
+                <div data-nosnippet="">
+                  <p className="workspace-period">
+                    {job.id === "mind-gauge" && <span className="workspace-current"><i />Current role</span>}
+                    {job.period}
+                  </p>
+                  <h3>{job.company}</h3>
+                  <p className="workspace-role">{job.role}</p>
+                  <p className="workspace-location">{job.id === "gaply" ? "Remote, part-time alongside The Mind Gauge" : job.location}</p>
+                  <p className="workspace-description">{job.highlights[0]}</p>
+                </div>
                 {job.featuredHighlight && (
                   <div className="workspace-highlight">
                     <h4>TravelTech highlight</h4>
