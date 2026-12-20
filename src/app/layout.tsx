@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
+import { PublicOnly } from "@/components/layout/PublicOnly";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { CompanionLoader } from "@/components/companion/CompanionLoader";
@@ -88,10 +89,12 @@ export default function RootLayout({
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <ThemeProvider>
-          <Header />
+          <PublicOnly><Header /></PublicOnly>
           <main className="min-h-screen">{children}</main>
-          <Footer />
-          {showCompanion && <CompanionLoader whatsapp={profile.whatsappUrl} />}
+          <PublicOnly>
+            <Footer />
+            {showCompanion && <CompanionLoader whatsapp={profile.whatsappUrl} />}
+          </PublicOnly>
         </ThemeProvider>
       </body>
     </html>
