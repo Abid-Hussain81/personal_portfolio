@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/indexnow-state.json
 
 # next.js
 /.next/

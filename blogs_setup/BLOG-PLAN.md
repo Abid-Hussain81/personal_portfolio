@@ -1,5 +1,9 @@
 # Blog plan
 
+## December 20, 2026 IndexNow setup
+
+The live verification file matched the repository. IndexNow returned HTTP 202 for the homepage and HTTP 200 for the SaaS MVP and payment integration pages. Actual indexing remains unconfirmed. Two production scans of the 17 sitemap URLs found no changes between scans. The GitHub Actions workflow is locally tested. Verify its first production run in Actions before relying on automatic notifications for articles.
+
 ## December 20, 2026 Search Console check
 
 The December 14 indexed examples included the blog listing, the React hotel search article and the hotel price recheck article. The last reported sitemap read was December 17 with 14 pages. The live sitemap now contains 17 URLs.

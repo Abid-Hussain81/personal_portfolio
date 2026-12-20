@@ -1,0 +1,49 @@
+name: IndexNow
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  notify:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       github.event.client_payload.environment == 'production')
+    concurrency:
+      group: indexnow-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Test change detection
+        run: node --test scripts/indexnow.test.mjs
+      - name: Restore last successful production snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh run list --workflow=indexnow.yml --branch=main --status=success --limit=1 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ -n "$previous" ]]; then
+            available=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous/artifacts" --jq '.artifacts[] | select(.name == "indexnow-state" and .expired == false) | .id')
+            if [[ -n "$available" ]]; then
+              gh run download "$previous" --name indexnow-state
+            else
+              echo "::warning::Snapshot missing or expired. Starting a fresh baseline."
+            fi
+          fi
+      - name: Check production and notify IndexNow
+        run: node scripts/indexnow.mjs --sync
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: indexnow-state
+          path: indexnow-state.json
+          if-no-files-found: error
+          overwrite: true

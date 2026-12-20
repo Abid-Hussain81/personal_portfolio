@@ -46,3 +46,13 @@ The contact form uses the existing server-side Gmail SMTP integration. Configure
 The interface uses warm ivory, charcoal, olive and rust with a symbol-based header and a concise founder-facing introduction. Geist fonts are self-hosted with their original licenses, so builds do not fetch Google Fonts. The standard development and production scripts use Next.js with its native compiler; no Webpack override is required.
 
 The production site is https://www.aabidev.site/. Pushes to main use the existing Git-to-Vercel deployment integration.
+
+### IndexNow
+
+After Vercel reports a successful production deployment, GitHub Actions compares the public sitemap and rendered pages with the previous successful run's `indexnow-state` artifact. The first run or a missing snapshot establishes a baseline without submitting every page. Later runs submit added, changed and removed URLs. The workflow uses the existing public verification file at `/bingindexnowkey.txt` and requires no additional Vercel secrets.
+
+Check **Actions → IndexNow** for results. Use **Run workflow** on `main` to check production manually if the deployment event was missed. A successful submission confirms receipt only. Check indexing separately in Bing Webmaster Tools.
+
+- `node scripts/indexnow.mjs --check` validates the live site without submitting URLs or saving state.
+- `node scripts/indexnow.mjs --submit /services` submits that specific live sitemap page. Use only for a real change missed by automation.
+- `node --test scripts/indexnow.test.mjs` runs offline tests.
