@@ -111,6 +111,7 @@ export const serviceLandingContent = {
     ctaDescription:
       "Share your hotel or agency website. I’ll review three areas: how guests compare rooms on a phone, page speed, and the path to starting a direct reservation. You’ll receive practical observations and suggested next steps by email.",
     relatedLinks: [
+      { href: "/blog/hotel-website-design-cost", label: "Compare hotel website design and booking integration costs" },
       { href: "/blog/hotel-direct-booking-mobile-checklist", label: "Check why hotel website visits aren’t turning into bookings" },
       { href: "/services/booking-engine-integration", label: "Integrate a hotel booking engine" },
       { href: "/services/hotel-website-speed-optimization", label: "Improve website speed" },
