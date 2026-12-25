@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/Header";
 import { PublicOnly } from "@/components/layout/PublicOnly";
 import { Footer } from "@/components/layout/Footer";
@@ -96,6 +97,7 @@ export default function RootLayout({
             {showCompanion && <CompanionLoader whatsapp={profile.whatsappUrl} />}
           </PublicOnly>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
