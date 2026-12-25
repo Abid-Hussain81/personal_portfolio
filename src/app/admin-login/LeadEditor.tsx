@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Copy, Plus, X } from "lucide-react";
-import { actions, channels, shortDate, stages, suggestedStage, today, type Activity, type Lead, type Stage } from "./model";
+import { actions, canContact, channels, contactDecisions, isSuppressed, shortDate, stages, suggestedStage, today, type Activity, type ContactDecision, type Lead, type Stage } from "./model";
 
 export default function LeadEditor({lead, close, save}: {
   lead?: Lead;
@@ -11,12 +11,20 @@ export default function LeadEditor({lead, close, save}: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [stage,setStage] = useState<Stage>(lead?.stage || "Research");
+  const [decision,setDecision] = useState<ContactDecision>(lead?.decision ?? (lead?.stage === "Do not contact" ? "Do not contact" : "Unreviewed"));
   const [logging,setLogging] = useState(false);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
-  const [copied,setCopied] = useState(false);
+  const [copied,setCopied] = useState("");
   const [id] = useState(() => lead?.id ?? crypto.randomUUID());
   const day = today();
+  const blocked = isSuppressed({stage,decision});
+  const copyAllowed = Boolean(lead && canContact(lead) && canContact({stage,decision}));
+  async function copy(value: string, key: string) {
+    if (!copyAllowed || !value) return;
+    try { await navigator.clipboard.writeText(value); setCopied(key); }
+    catch { setError("Select and copy the saved text manually."); }
+  }
 
   useEffect(() => {
     const el = dialog.current!;
@@ -29,7 +37,7 @@ export default function LeadEditor({lead, close, save}: {
     const { action, date, channel, note, ...fields } = Object.fromEntries(new FormData(event.currentTarget));
     setError(""); setBusy(true);
     try {
-      await save({ ...fields, stage, id, version: lead?.version ?? 0,
+      await save({ ...fields, stage, decision, id, version: lead?.version ?? 0,
         activity: logging ? { action, date, channel, note } : undefined });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to save. Please try again.");
@@ -47,12 +55,13 @@ export default function LeadEditor({lead, close, save}: {
         {lead && <div className="tr-reference">
           <p>{lead.contact || "No contact details yet"}</p>
           {lead.url && <a href={lead.url} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a>}
+          {lead.evidenceUrl && <a href={lead.evidenceUrl} target="_blank" rel="noreferrer">Evidence source <ArrowUpRight size={15}/></a>}
+          {lead.email && <p>{lead.email} {lead.verifiedOn ? `· checked ${shortDate(lead.verifiedOn)}` : "· verification pending"}</p>}
           {lead.research && <details><summary>Research {lead.grade && "· Tier " + lead.grade}</summary><p>{lead.research}</p></details>}
-          {lead.draft && <details><summary>Message draft</summary><p>{lead.draft}</p>
-            <button type="button" onClick={async () => {
-              try { await navigator.clipboard.writeText(lead.draft); setCopied(true); }
-              catch { setError("Select and copy the message manually."); }
-            }}><Copy size={15}/>{copied ? "Copied" : "Copy draft"}</button>
+          {(lead.draft || lead.subject) && <details><summary>Saved outreach draft</summary>
+            {lead.subject && <><p><b>Subject:</b> {lead.subject}</p><button type="button" onClick={()=>copy(lead.subject||"","subject")} disabled={!copyAllowed}><Copy size={15}/>{copied==="subject"?"Copied":"Copy subject"}</button></>}
+            {lead.draft && <><p>{lead.draft}</p><button type="button" onClick={()=>copy(lead.draft,"draft")} disabled={!copyAllowed}><Copy size={15}/>{copied==="draft"?"Copied":"Copy draft"}</button></>}
+            {!copyAllowed && <small>Review and save contact eligibility before copying outreach drafts. Do not contact suppressed leads.</small>}
           </details>}
         </div>}
         <details open={!lead}>
@@ -63,8 +72,27 @@ export default function LeadEditor({lead, close, save}: {
             <label>Type<input name="segment" maxLength={80} defaultValue={lead?.segment} placeholder="Agency"/></label>
             <label className="tr-wide">Contact or application route<textarea rows={2} name="contact" maxLength={500} defaultValue={lead?.contact}/></label>
             <label className="tr-wide">Website or source<input name="url" type="url" maxLength={2000} defaultValue={lead?.url} placeholder="https://"/></label>
+            <label className="tr-wide">Business email<input name="email" type="email" maxLength={254} defaultValue={lead?.email} placeholder="Verified public business address"/></label>
+            <label className="tr-wide">Evidence / contact source<input name="evidenceUrl" type="url" maxLength={2000} defaultValue={lead?.evidenceUrl} placeholder="https://"/></label>
+            <label>Verified on<input type="date" name="verifiedOn" max={day} defaultValue={lead?.verifiedOn}/></label>
+            <label>Fit grade<input name="grade" maxLength={20} defaultValue={lead?.grade} placeholder="A / B / C"/></label>
           </div>
         </details>
+        <details>
+          <summary>Edit research and email draft</summary>
+          <div className="tr-form-grid">
+            <label className="tr-wide">Research / opportunity<textarea name="research" rows={5} maxLength={12000} defaultValue={lead?.research} placeholder="Observed issue, evidence, why this prospect fits"/></label>
+            <label className="tr-wide">Email subject<input name="subject" maxLength={200} defaultValue={lead?.subject}/></label>
+            <label className="tr-wide">Message draft<textarea name="draft" rows={7} maxLength={5000} defaultValue={lead?.draft}/></label>
+          </div>
+        </details>
+        <section className="tr-review">
+          <h3>Contact eligibility</h3>
+          <p>Check the contact source, business type, applicable marketing rules and any opt-out. Approving here is a manual review, not an automated compliance check.</p>
+          <label>Outreach decision<select value={decision} onChange={e=>{const value=e.target.value as ContactDecision;setDecision(value);if(value==="Do not contact")setStage("Do not contact");}}>{contactDecisions.map(v=><option key={v}>{v}</option>)}</select></label>
+          <label>Review reason / opt-out note<textarea name="decisionNote" rows={2} maxLength={1000} required={decision==="Approved"&&!blocked} defaultValue={lead?.decisionNote} placeholder="Source checked, eligibility basis, or reason to stop contact"/></label>
+          {blocked && <p className="tr-error">Do not contact: excluded from the action queue. To reactivate after a valid opt-in, deliberately change both the decision and stage.</p>}
+        </section>
         <div className="tr-form-grid">
           <label>Stage<select value={stage} onChange={e => setStage(e.target.value as Stage)}>{stages.map(s => <option key={s}>{s}</option>)}</select></label>
           <label>Next date<input name="due" type="date" defaultValue={lead?.due}/></label>
@@ -75,8 +103,8 @@ export default function LeadEditor({lead, close, save}: {
           <div className="tr-form-grid">
             <label>Activity<select name="action" defaultValue="Note" onChange={e => {
               const action = e.target.value as Activity["action"];
-              setStage(suggestedStage[action] ?? lead?.stage ?? "Research");
-            }}>{actions.map(a => <option key={a}>{a}</option>)}</select></label>
+              if(!blocked) setStage(suggestedStage[action] ?? lead?.stage ?? "Research");
+            }}>{actions.map(a => <option key={a} disabled={blocked&&["Application","First contact","Follow-up"].includes(a)}>{a}</option>)}</select></label>
             <label>Date<input type="date" name="date" required defaultValue={day} max={day}/></label>
             <label className="tr-wide">Channel<select name="channel" defaultValue="Other">{channels.map(c => <option key={c}>{c}</option>)}</select></label>
             <label className="tr-wide">Notes or message<textarea name="note" rows={3} maxLength={5000} placeholder="What happened? What did they say?"/></label>
