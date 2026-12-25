@@ -110,7 +110,7 @@ export function AuditForm() {
         </div>
         <input type="text" hidden autoComplete="off" {...register("_gotcha")} />
         <Button type="submit" size="lg" className="interior-button w-full sm:w-fit" disabled={isSubmitting}>
-          {isSubmitting ? "Sending…" : "Get a Free Website Audit"}
+          {isSubmitting ? "Sending…" : "Get a Free 3-Point Website Audit"}
           <Send className="h-4 w-4" aria-hidden="true" />
         </Button>
       </form>

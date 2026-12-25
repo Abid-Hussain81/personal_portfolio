@@ -29,6 +29,14 @@ export function FeaturedServicesSection() {
             See my frontend role <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link className="action-text" href="/services/hotel-website-design">
+            Hotel website design <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+          <Link className="action-text" href="/contact#audit-form">
+            Request a free 3-point booking audit <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
       </Container>
     </section>
   );

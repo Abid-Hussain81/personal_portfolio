@@ -2,6 +2,7 @@ import type { ServiceLandingSlug } from "@/data/service-landings";
 import type { InquiryTopic } from "@/lib/companion-inquiry";
 
 export type ServiceLandingContent = {
+  seoTitle?: string;
   description: string;
   intro: string;
   sections: ReadonlyArray<{ heading: string; body: string }>;
@@ -76,10 +77,11 @@ export const serviceLandingContent = {
     ],
   },
   "hotel-website-design": {
+    seoTitle: "Hotel Website Design & Direct Booking",
     description:
-      "Custom website design for boutique hotels and luxury resorts, with mobile-first room pages, direct booking, and support for multiple languages and currencies.",
+      "Hotel website design for boutique hotels and resorts: mobile-friendly room pages and direct booking with your existing booking engine.",
     intro:
-      "I build websites for boutique hotels and luxury resorts that help guests compare rooms, picture their stay, and check availability from their phone.",
+      "I build websites for independent hotels, boutique hotels and resorts that help guests compare rooms and check availability on their phones. Keep your existing booking engine where it works, and make the path to a direct reservation clearer.",
     sections: [
       {
         heading: "Mobile-first design for hotels and resorts",
@@ -94,12 +96,20 @@ export const serviceLandingContent = {
         body: "Place a visible Check Availability button where guests are ready to act. When your reservation system supports it, I can carry dates or the selected room into booking so guests can pick up where they left off.",
       },
       {
+        heading: "Hotel website redesign and booking handoff",
+        body: "You do not necessarily need a new reservation system. I can review your current room pages, mobile navigation and Book Now links, then scope a redesign or a smaller improvement around the existing booking engine. API access and the provider’s supported features determine which steps can be integrated.",
+      },
+      {
+        heading: "Launch and handover",
+        body: "Before starting, we agree on the pages, room content, booking provider, and access you will supply. We review a responsive preview, check the path into booking, and hand over the agreed changes so your team can maintain the website.",
+      },
+      {
         heading: "Multilingual pages and rate display",
         body: "I can set up language-specific pages and navigation for the translations you supply. When your booking system supports multiple currencies, I can display available rates and show which currency guests will pay in before checkout.",
       },
     ],
     ctaDescription:
-      "Share your hotel or agency website. I’ll look at how guests explore rooms on mobile and where they can start a reservation.",
+      "Share your hotel or agency website. I’ll review three areas: how guests compare rooms on a phone, page speed, and the path to starting a direct reservation. You’ll receive practical observations and suggested next steps by email.",
     relatedLinks: [
       { href: "/blog/hotel-direct-booking-mobile-checklist", label: "Check why hotel website visits aren’t turning into bookings" },
       { href: "/services/booking-engine-integration", label: "Integrate a hotel booking engine" },
@@ -108,8 +118,9 @@ export const serviceLandingContent = {
     ],
   },
   "booking-engine-integration": {
+    seoTitle: "Hotel Booking Engine Integration & Checkout Fixes",
     description:
-      "Develop a direct hotel booking flow, connect compatible PMS and channel manager APIs, and get TravelgateX integration support.",
+      "Connect your hotel website to a compatible booking engine or fix mobile checkout, room availability, rate changes and supplier API handoffs.",
     intro:
       "When a room price changes at checkout, guests need to know why. I help hotels and travel agencies connect live availability, keep dates and guest counts through checkout, and recheck the rate before payment where the supplier allows it.",
     sections: [
@@ -126,12 +137,20 @@ export const serviceLandingContent = {
         body: "I collaborated on a TravelgateX integration, using GraphQL to fetch hotel details and check room availability before checkout. I can help travel-tech teams map supplier responses to booking interfaces and handle availability changes before a guest confirms.",
       },
       {
+        heading: "Fix one booking workflow",
+        body: "If your existing booking flow is failing, start with the affected step. I can reproduce a problem such as lost dates, stale availability, or an unclear rate change, agree on a focused fix, and deliver tested changes with review notes or handover. The booking provider’s access and supported operations determine the scope.",
+      },
+      {
+        heading: "Working with hotel website agencies",
+        body: "I can support your team on a specific React or Next.js booking feature under your brand, using your existing repository and review process. I’ll clarify dependencies before implementation and hand back tested changes without replacing your current tools.",
+      },
+      {
         heading: "Reduce checkout friction",
         body: "Keep the selected dates and room in view, show taxes and fees before payment, and help guests recover if a rate expires or a room becomes unavailable. Tracking drop-off by step helps you see where guests leave and whether changes improve booking completion.",
       },
     ],
     ctaDescription:
-      "Share your website and I’ll review the path from room selection to checkout, including what happens when a reservation moves to an external provider.",
+      "Share your website. I’ll look at the room selection-to-checkout path on mobile, the handoff to your booking engine, and how clearly it shows dates, availability and price. You’ll receive observations and suggested next steps by email.",
     relatedLinks: [
       { href: "/blog/hotel-direct-booking-mobile-checklist", label: "Test your mobile booking flow in five steps" },
       { href: "/services/api-integration", label: "Explore API integration for booking workflows" },

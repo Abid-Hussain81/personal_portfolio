@@ -35,10 +35,10 @@ export function ServiceStructuredData({ title, description, path }: ServiceSeo) 
   );
 }
 
-export function ServiceAuditLink() {
+export function ServiceAuditLink({ label = "Get a Free Website Audit" }: { label?: string } = {}) {
   return (
     <Link className="action-primary" href="/contact#audit-form">
-      Get a Free Website Audit <ArrowUpRight size={18} aria-hidden="true" />
+      {label} <ArrowUpRight size={18} aria-hidden="true" />
     </Link>
   );
 }
@@ -51,11 +51,12 @@ export function ServiceLandingPage({
   content: ServiceLandingContent;
 }) {
   const { inquiry } = content;
+  const bookingFocused = service.slug === "hotel-website-design" || service.slug === "booking-engine-integration";
   const primaryAction = inquiry ? (
     <Link className="action-primary" href={contactHref(inquiry.topic)}>
       {inquiry.action} <ArrowUpRight size={18} aria-hidden="true" />
     </Link>
-  ) : <ServiceAuditLink />;
+  ) : <ServiceAuditLink label={bookingFocused ? "Get a free 3-point booking audit" : undefined} />;
 
   return (
     <InteriorPage>
@@ -74,6 +75,16 @@ export function ServiceLandingPage({
       </InteriorHero>
 
       <Container className="interior-content">
+        {bookingFocused && (
+          <InteriorPanel tone="sage" className="mb-6">
+            <h2>Booking platform experience</h2>
+            <p className="interior-body">On FerienDeals.ch, an employer-owned Swiss hotel booking project, I worked on the frontend, integrating GraphQL endpoints for hotel search, live room availability and checkout. You can also try a sample direct-booking flow built with Next.js.</p>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+              <Link className="action-text" href="/projects#hotel-details-and-availability">See my frontend role <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link className="action-text" href="/#booking-demo">Try the sample booking demo <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            </div>
+          </InteriorPanel>
+        )}
         <div className="grid gap-6 md:grid-cols-2">
           {content.sections.map(({ heading, body }) => (
             <InteriorPanel key={heading}>
@@ -85,7 +96,7 @@ export function ServiceLandingPage({
 
         <InteriorPanel tone="sage" className="interior-cta">
           <div>
-            <h2>{inquiry?.title ?? "What could improve on your site?"}</h2>
+            <h2>{inquiry?.title ?? (bookingFocused ? "Get a free 3-point booking audit" : "What could improve on your site?")}</h2>
             <p>{content.ctaDescription}</p>
           </div>
           {primaryAction}

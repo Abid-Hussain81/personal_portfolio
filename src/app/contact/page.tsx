@@ -34,8 +34,8 @@ export default function ContactPage() {
             </div>
             <div id="audit-form">
               <InteriorPanel className="contact-form-panel">
-                <h2 id="audit-heading">Get a free website audit</h2>
-                <p>Share your website and I’ll email you feedback on mobile usability, page speed, and how easily visitors can take the next step. If your site takes bookings, I’ll also review the booking flow.</p>
+                <h2 id="audit-heading">Get a free 3-point website audit</h2>
+                <p>Share your website and I’ll email you practical feedback on mobile usability, page speed and how easily visitors can take the next step. For hotels and travel websites, the third point includes your booking flow, from room selection into checkout.</p>
                 <AuditForm />
               </InteriorPanel>
             </div>
