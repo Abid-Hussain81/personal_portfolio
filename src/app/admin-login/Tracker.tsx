@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowUpRight, CalendarClock, Check, ChevronRight, Clock3, Database, LockKeyhole, LogOut, MessagesSquare, Plus, Search, Send, UsersRound } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Check, ChevronRight, Clock3, Database, FileUp, LockKeyhole, LogOut, MessagesSquare, Plus, Search, Send, Target, Trophy, UsersRound } from "lucide-react";
 import { BrandMark } from "@/components/layout/BrandMark";
-import { channels, dueForReview, lastContact, shortDate, stages, today, type Lead } from "./model";
+import { campaignProgress, channels, dailyAction, dueForReview, isActive, isSuppressed, lastContact, salesProgress, shortDate, stages, today, type Lead } from "./model";
 import LeadEditor from "./LeadEditor";
+import ImportDialog from "./ImportDialog";
+import type { IntakeResult } from "./intake";
 
 type Snapshot = { leads: Lead[]; local: boolean };
 
@@ -92,8 +94,15 @@ export default function Tracker() {
     }
   }
 
+  async function runImport(op: "preview-import" | "import", rows: unknown[]) {
+    try { return await request<{results: IntakeResult[]; created?: Lead[]}>({op,rows}); }
+    catch (err) { if(err instanceof ApiError && err.status===401){setSnapshot(undefined);setError("Session expired. Sign in to continue.");} throw err; }
+  }
+  function appendImported(leads: Lead[]) {
+    setSnapshot(old => old && {...old,leads:[...leads,...old.leads.filter(l=>!leads.some(item=>item.id===l.id))]});
+  }
   return <div className="tr">
-    {snapshot ? <Dashboard {...snapshot} logout={logout} save={save} /> :
+    {snapshot ? <Dashboard {...snapshot} logout={logout} save={save} runImport={runImport} appendImported={appendImported} /> :
       <div className="tr-auth">
         <form onSubmit={login} className="tr-panel">
           {brand()}
@@ -108,7 +117,10 @@ export default function Tracker() {
   </div>;
 }
 
-function Dashboard({ leads, local, logout, save }: Snapshot & { logout: () => void; save: (data: object) => Promise<void> }) {
+function Dashboard({ leads, local, logout, save, runImport, appendImported }: Snapshot & { logout: () => void; save: (data: object) => Promise<void>; runImport:(op:"preview-import"|"import",rows:unknown[])=>Promise<{results:IntakeResult[];created?:Lead[]}>; appendImported:(leads:Lead[])=>void }) {
+  const [importOpen,setImportOpen] = useState(false);
+  const [goalStart,setGoalStart] = useState("2026-12-25");
+  const [goalEnd,setGoalEnd] = useState("2027-01-24");
   const [editor, setEditor] = useState<Lead | "new">();
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState("");
@@ -124,19 +136,25 @@ function Dashboard({ leads, local, logout, save }: Snapshot & { logout: () => vo
     (a.grade || "Z").localeCompare(b.grade || "Z") || a.name.localeCompare(b.name));
   const due = leads.filter(l => dueForReview(l, day)).sort((a,b) => a.due.localeCompare(b.due));
   const recent = leads.flatMap(lead => lead.history.map(event => ({ lead, event }))).sort((a,b) => b.event.date.localeCompare(a.event.date));
-  const upcoming = leads.filter(l => l.due && !["Won","Closed","Do not contact"].includes(l.stage)).sort((a,b) => a.due.localeCompare(b.due));
+  const upcoming = leads.filter(l => l.due && isActive(l)).sort((a,b) => a.due.localeCompare(b.due));
+  const queue = leads.map(lead=>({lead,action:dailyAction(lead,day)})).filter(item=>item.action).sort((a,b)=>
+    Number(dueForReview(b.lead,day))-Number(dueForReview(a.lead,day)) || (a.lead.due||"9999").localeCompare(b.lead.due||"9999") || (a.lead.grade||"Z").localeCompare(b.lead.grade||"Z") || a.lead.name.localeCompare(b.lead.name));
+  const progress = salesProgress(sorted);
+  const campaign = campaignProgress(leads,goalStart,goalEnd);
   const history = recent.filter(({lead,event}) => (!date || date === event.date) &&
     (!channel || channel === event.channel) &&
     [lead.name, event.note, event.action].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   const metrics = [
     { label: "All prospects", icon: UsersRound, rows: sorted },
-    { label: "Contacted", icon: Send, rows: sorted.filter(l => lastContact(l)) },
-    { label: "Replied", icon: MessagesSquare, rows: sorted.filter(l => l.history.some(e => e.action === "Reply")) },
+    { label: "Contacted", icon: Send, rows: progress.contacted },
+    { label: "Replied", icon: MessagesSquare, rows: progress.replied },
+    { label: "Proposals", icon: Target, rows: progress.proposals },
+    { label: "Won", icon: Trophy, rows: progress.won },
     { label: "Follow-ups due", icon: CalendarClock, rows: due },
   ];
   const filtered = metrics[view].rows.filter(l => (!stage || l.stage === stage) &&
     (!market || l.market === market) && (!segment || l.segment === segment) &&
-    [l.name,l.market,l.contact,l.next,l.segment,l.url].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+    [l.name,l.market,l.contact,l.email,l.next,l.segment,l.url,l.research].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   function reset(index = 0) {
     setHistoryOpen(false); setDate(""); setChannel("");
     setView(index); setStage(""); setQuery(""); setMarket(""); setSegment("");
@@ -151,8 +169,9 @@ function Dashboard({ leads, local, logout, save }: Snapshot & { logout: () => vo
     <div className="tr-wrap tr-body">
       <div className="tr-flex tr-head">
         <div><div className="tr-kicker">{shortDate(day)} · PKT</div><h1>Outreach tracker</h1></div>
-        <button className="tr-primary" onClick={() => open("new")}><Plus size={18}/>Add lead</button>
+        <div className="tr-actions"><button className="tr-outline" onClick={()=>setImportOpen(true)}><FileUp size={17}/>Import leads</button><button className="tr-primary" onClick={() => open("new")}><Plus size={18}/>Add lead</button></div>
       </div>
+      <div className="tr-goal tr-panel"><div><span className="tr-kicker">Client acquisition campaign</span><h2><Target size={19}/>{campaign.won >= 1 ? "Goal reached" : "Land one paying client"}</h2><p>{campaign.contacted} contacted · {campaign.replied} replied · {campaign.proposals} proposals · {campaign.won} won</p><small>Counts dated activity in the chosen period, not historical stages.</small></div><div className="tr-goal-dates"><div className="tr-actions"><label>Start<input type="date" aria-label="Campaign start" value={goalStart} max={goalEnd} onChange={e=>{if(e.target.value&&e.target.value<=goalEnd)setGoalStart(e.target.value);}}/></label><label>End<input type="date" aria-label="Campaign end" value={goalEnd} min={goalStart} onChange={e=>{if(e.target.value&&e.target.value>=goalStart)setGoalEnd(e.target.value);}}/></label></div><b>{campaign.won} / 1 won</b><progress value={Math.min(1,campaign.won)} max={1} aria-label="One-client goal progress"/></div></div>
       <div className="tr-metrics">
         {metrics.map(({label,icon: Icon,rows}, i) => <button key={label} aria-pressed={!historyOpen && i === view} onClick={() => reset(i)}>
           <span>{label}</span><strong>{rows.length}</strong><i><Icon size={19}/></i>
@@ -191,7 +210,7 @@ function Dashboard({ leads, local, logout, save }: Snapshot & { logout: () => vo
             const last = lastContact(lead);
             return <button key={lead.id} className="tr-row" onClick={() => open(lead)}>
               <span className="tr-company"><b>{lead.name}</b><small>{[lead.market,lead.segment].filter(Boolean).join(" · ")}</small></span>
-              <span className="tr-pill" data-stage={lead.stage}>{lead.stage}</span>
+              <span className="tr-pill" data-stage={isSuppressed(lead)?"Do not contact":lead.stage}>{isSuppressed(lead)?"Do not contact":lead.stage}</span>
               <span><em>Last contact </em>{last ? shortDate(last.date) : "No contact"}{last && <small>{last.channel}</small>}</span>
               <span className={dueForReview(lead,day) ? "tr-due" : ""}><em>Next date </em>{shortDate(lead.due)}</span>
               <ChevronRight size={16}/>
@@ -201,6 +220,10 @@ function Dashboard({ leads, local, logout, save }: Snapshot & { logout: () => vo
           </>}
         </section>
         <aside>
+          <section className="tr-panel tr-today"><h2><CalendarClock size={19}/>Today&apos;s action queue <small>{queue.length}</small></h2>
+            {queue.map(({lead,action})=><button key={lead.id} onClick={()=>open(lead)}><small>{lead.due?shortDate(lead.due):"Ready to review"} {lead.grade?`· ${lead.grade}`:""}</small><b>{lead.name}</b>{action}</button>)}
+            {!queue.length&&<p>No actionable leads today. Import qualified research or schedule a follow-up.</p>}
+          </section>
           <section className="tr-panel"><h2><CalendarClock size={19}/>Next up</h2>
             {upcoming.slice(0,5).map(l =>
               <button key={l.id} onClick={() => open(l)}><small className={dueForReview(l,day) ? "tr-due" : ""}>{shortDate(l.due)}</small><b>{l.name}</b>{l.next || "Review prospect"}</button>)}
@@ -213,6 +236,7 @@ function Dashboard({ leads, local, logout, save }: Snapshot & { logout: () => vo
         </aside>
       </div>
     </div>
+    {importOpen && <ImportDialog close={()=>setImportOpen(false)} run={runImport} onImported={leads=>{appendImported(leads);setNotice(`${leads.length} new leads added`);reset();}}/>}
     {editor && <LeadEditor lead={editor === "new" ? undefined : editor} close={() => setEditor(undefined)}
       save={async data => { await save(data); if (editor === "new") reset(); setNotice("Lead saved"); setEditor(undefined); }} />}
   </>;

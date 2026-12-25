@@ -1,8 +1,9 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { actions, channels, stages, today, type Lead } from "../model";
-import { access, listLeads, localMode, update, type Access } from "./store";
+import { actions, channels, stages, today, isSuppressed, type Lead } from "../model";
+import { MAX_BATCH, MAX_REQUEST_BYTES, outreachFields, planIntake } from "../intake";
+import { access, DuplicateLeadError, importLeads, listLeads, localMode, update, type Access } from "./store";
 
 export const runtime = "nodejs";
 const lifetime = 8 * 60 * 60;
@@ -20,6 +21,7 @@ class RequestError extends Error {
 
 function errorResponse(error: unknown) {
   if (error instanceof RequestError) return reply({ error: error.message }, error.status);
+  if (error instanceof DuplicateLeadError) return reply({ error: error.message }, 409);
   return reply({ error: "Tracker storage unavailable. Check the server configuration." }, 503);
 }
 
@@ -75,11 +77,36 @@ const save = z.object({
   url: z.union([z.literal(""), z.string().url().max(2000).regex(/^https?:\/\//i)]),
   stage: z.enum(stages), next: z.string().trim().max(1000),
   due: z.union([date, z.literal("")]), activity: entry.optional(),
+  grade:outreachFields.grade.optional(), research:outreachFields.research.optional(),
+  draft:outreachFields.draft.optional(), subject:outreachFields.subject.optional(),
+  email:outreachFields.email.optional(), evidenceUrl:outreachFields.evidenceUrl.optional(),
+  verifiedOn:outreachFields.verifiedOn.optional(), decision:outreachFields.decision.optional(),
+  decisionNote:outreachFields.decisionNote.optional(),
 });
 const command = z.discriminatedUnion("op", [
   z.object({ op: z.literal("login"), password: z.string().max(512) }),
   z.object({ op: z.literal("logout") }), z.object({ op: z.literal("check") }), save,
+  z.object({ op: z.literal("preview-import"), rows: z.array(z.unknown()).min(1).max(MAX_BATCH) }),
+  z.object({ op: z.literal("import"), rows: z.array(z.unknown()).min(1).max(MAX_BATCH) }),
 ]);
+
+async function readBody(req: NextRequest) {
+  if (Number(req.headers.get("content-length")) > MAX_REQUEST_BYTES) throw new RequestError(413,"Request too large.");
+  const reader = req.body?.getReader();
+  if (!reader) return null;
+  let size = 0;
+  const chunks: Uint8Array[] = [];
+  try {
+    for (;;) {
+      const part = await reader.read();
+      if (part.done) break;
+      size += part.value.byteLength;
+      if (size > MAX_REQUEST_BYTES) { await reader.cancel(); throw new RequestError(413,"Request too large."); }
+      chunks.push(part.value);
+    }
+    try { return JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { return null; }
+  } finally { reader.releaseLock(); }
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -89,13 +116,20 @@ export async function POST(req: NextRequest) {
         (req.headers.has("sec-fetch-site") && req.headers.get("sec-fetch-site") !== "same-origin")) {
       return reply({ error: "Invalid request origin." }, 403);
     }
-    if (Number(req.headers.get("content-length")) > 48000) return reply({ error: "Request too large." }, 413);
-    const parsed = command.safeParse(await req.json().catch(() => null));
+    const parsed = command.safeParse(await readBody(req));
     if (!parsed.success) return reply({ error: "Check the fields, URL and activity date." }, 400);
     const input = parsed.data;
     if (input.op === "login") return await login(req, input.password);
     const id = await authenticate(req);
     if (input.op === "check") return reply({ ok: true });
+    if (input.op === "preview-import") {
+      const planned = planIntake(input.rows,await listLeads(),() => randomBytes(16).toString("hex"));
+      return reply({results:planned.results});
+    }
+    if (input.op === "import") {
+      const planned = await importLeads(input.rows);
+      return reply({results:planned.results, created:planned.created});
+    }
     if (input.op === "logout") {
       await update<Access>("access", old => {
         const sessions = { ...old?.sessions };
@@ -112,12 +146,23 @@ export async function POST(req: NextRequest) {
         throw new RequestError(409, "This lead changed in another tab. Reload before editing.");
       }
       const history = [...(old?.history || [])];
+      const decision = fields.decision ?? old?.decision ?? (old?.stage === "Do not contact" ? "Do not contact" : "Unreviewed");
+      const decisionNote = fields.decisionNote ?? old?.decisionNote ?? "";
+      const suppressed = isSuppressed({stage:fields.stage,decision});
+      if (decision === "Approved" && !suppressed && !decisionNote.trim()) throw new RequestError(400,"Record why this contact is eligible before approving outreach.");
+      if (activity && ["Application","First contact","Follow-up"].includes(activity.action) && suppressed) throw new RequestError(400,"This lead is marked do not contact. Do not log new outreach.");
       if (activity) {
-        history.unshift({ ...activity, stage: fields.stage });
+        history.unshift({ ...activity, stage:suppressed ? "Do not contact" : fields.stage });
         history.sort((a,b) => b.date.localeCompare(a.date));
       }
-      const result = { ...fields, version: fields.version + 1, history,
-        grade: old?.grade || "", draft: old?.draft || "", research: old?.research || "" };
+      // Preserve any metadata an older client does not submit, and never replace history.
+      const result: Lead = { ...old, ...Object.fromEntries(Object.entries(fields).filter(([,value]) => value !== undefined)),
+        id:fields.id,name:fields.name,market:fields.market,segment:fields.segment,contact:fields.contact,url:fields.url,
+        version: fields.version + 1, history, stage:suppressed ? "Do not contact" : fields.stage,
+        next: suppressed ? "Do not contact" : fields.next, due:suppressed ? "" : fields.due,
+        grade:fields.grade ?? old?.grade ?? "", draft:fields.draft ?? old?.draft ?? "", research:fields.research ?? old?.research ?? "",
+        decision:suppressed ? "Do not contact" : decision,decisionNote,
+      };
       if (Buffer.byteLength(JSON.stringify(result)) > 800000) {
         throw new RequestError(413, "This record is full. Archive its history before adding more.");
       }

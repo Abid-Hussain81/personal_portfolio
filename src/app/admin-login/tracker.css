@@ -122,3 +122,28 @@ body:has(.tr dialog[open]) { overflow:hidden; }
   .tr-log { padding:10px; }
   .tr-log .tr-form-grid { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Private pipeline intake and daily progress */
+.tr-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.tr-actions .tr-outline { width:auto; }
+.tr-goal { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:18px 22px; margin-top:22px; }
+.tr-goal p { color:var(--muted-foreground); margin-top:5px; }
+.tr-goal>div:last-child { min-width:140px; text-align:right; }
+.tr-goal progress { display:block; width:100%; margin-top:7px; height:9px; accent-color:#196b4f; }
+.tr .tr-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.tr-review { margin:16px 0; border:1px solid var(--border); padding:15px; border-radius:12px; }
+.tr-review p { margin:7px 0; }
+.tr-review label { margin-top:12px; }
+.tr-import-file { margin:16px 0; }
+.tr-import-summary { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:14px; background:var(--sage-surface); border-radius:10px; margin:14px 0; }
+.tr-import-result { display:flex; align-items:flex-start; gap:10px; padding:12px 0; border-top:1px solid var(--border); overflow-wrap:anywhere; }
+.tr-import-result .tr-pill { flex:none; text-transform:capitalize; }
+.tr-import-result p { margin-top:2px; font-size:13px; }
+.tr-pill[data-intake="new"] { background:#e0f7ed; color:#11634b; }
+.tr-pill[data-intake="invalid"],.tr-pill[data-intake="suppressed"] { background:#fce7e3; color:#a32626; }
+@media(min-width:1200px) { .tr .tr-metrics { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; } .tr .tr-metrics button { padding:17px; } .tr .tr-metrics i { padding:6px; right:10px; top:auto; bottom:10px; } }
+@media(max-width:740px) { .tr .tr-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .tr-goal { flex-direction:column; align-items:stretch; padding:15px; gap:10px; } .tr-goal>div:last-child { text-align:left; } .tr-actions { gap:6px; } .tr-actions .tr-outline { padding:10px 12px; } }
+
+.tr-goal-dates label { font-size:12px; text-align:left; }
+.tr-goal-dates input { padding:6px; margin:3px 0 8px; font-size:13px; }
+.tr-today { max-height:520px; overflow:auto; }
